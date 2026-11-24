@@ -1,0 +1,138 @@
+{
+  "provenance": {
+    "model": "hic",
+    "label": "HIC-iPINN",
+    "version": "new",
+    "checkpoint": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\runs\\hic\\checkpoints\\best_route1.pt",
+    "checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
+    "epoch": 27600,
+    "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",
+    "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
+    "evaluation_protocol_sha256": "059d1da4640329f91fa6996b304cb3b2d4cdb2a0d0dbbd29cd795461180a0ad3"
+  },
+  "validation": {
+    "MAE_m": 0.048306515522723976,
+    "RMSE_m": 0.06809015808433905,
+    "cases": [
+      {
+        "rate_m_d": 2.5,
+        "by_day": [
+          {
+            "day": 1,
+            "n": 6601,
+            "RMSE_m": 0.04729023997888683,
+            "MAE_m": 0.03834858978422552,
+            "max_abs_m": 0.6134078502655029,
+            "bias_m": 0.026132240114793863,
+            "R2": 0.9999970004641608
+          },
+          {
+            "day": 6,
+            "n": 6601,
+            "RMSE_m": 0.055280770495300044,
+            "MAE_m": 0.041136397978919235,
+            "max_abs_m": 0.5039176940917969,
+            "bias_m": -0.0017676653393909622,
+            "R2": 0.9999957657321127
+          },
+          {
+            "day": 11,
+            "n": 6601,
+            "RMSE_m": 0.09228927855502894,
+            "MAE_m": 0.05757943195255883,
+            "max_abs_m": 0.5816307067871094,
+            "bias_m": -0.009591876312769577,
+            "R2": 0.9999878845527597
+          }
+        ],
+        "MAE_m": 0.04568813990523453,
+        "RMSE_m": 0.06495342967640527
+      },
+      {
+        "rate_m_d": 1.5,
+        "by_day": [
+          {
+            "day": 2,
+            "n": 6601,
+            "RMSE_m": 0.043483973555097366,
+            "MAE_m": 0.03458742047332045,
+            "max_abs_m": 0.27095508575439453,
+            "bias_m": 0.021116555103397095,
+            "R2": 0.9999974600493747
+          },
+          {
+            "day": 10,
+            "n": 6601,
+            "RMSE_m": 0.061490120256891025,
+            "MAE_m": 0.044407248658978334,
+            "max_abs_m": 0.4985475540161133,
+            "bias_m": -0.01369118507545596,
+            "R2": 0.9999947492464947
+          },
+          {
+            "day": 18,
+            "n": 6601,
+            "RMSE_m": 0.1087065656648301,
+            "MAE_m": 0.07378000428834149,
+            "max_abs_m": 0.6178227738952558,
+            "bias_m": -0.034922487861233115,
+            "R2": 0.9999831076036676
+          }
+        ],
+        "MAE_m": 0.050924891140213424,
+        "RMSE_m": 0.07122688649227282
+      }
+    ],
+    "stored_selection_MAE_m": 0.048306516052008766
+  },
+  "accuracy": {
+    "pressure_RMSE_m_equal_rate": 0.08876708575786486,
+    "pressure_MAE_m_equal_rate": 0.05841223600249757,
+    "pressure_R2_equal_rate": 0.9999888151039789,
+    "pressure_pooled": {
+      "n": 396060,
+      "RMSE_m": 0.09068219747107681,
+      "MAE_m": 0.05683054781354399,
+      "max_abs_m": 1.1398712609863253,
+      "bias_m": 0.011983710547269698,
+      "R2": 0.9999885649624485
+    },
+    "phreatic_RMSE_m_equal_rate": 0.14546840426135788,
+    "phreatic_RMSE_m_equal_snapshot": 0.12862175658735117,
+    "phreatic_front_RMSE_m_equal_rate": 0.3022112453573884,
+    "snapshots": 60,
+    "pressure_values": 396060
+  },
+  "representative_endpoints": [
+    {
+      "rate_m_d": 0.8,
+      "day": 37,
+      "pressure_RMSE_m": 0.16799456326641463,
+      "phreatic_RMSE_m": 0.30418681418750876,
+      "extrapolation": false
+    },
+    {
+      "rate_m_d": 2.7,
+      "day": 11,
+      "pressure_RMSE_m": 0.11970794324533916,
+      "phreatic_RMSE_m": 0.18654591038462529,
+      "extrapolation": false
+    },
+    {
+      "rate_m_d": 4.5,
+      "day": 7,
+      "pressure_RMSE_m": 0.1961162239657501,
+      "phreatic_RMSE_m": 0.22848612986334202,
+      "extrapolation": true,
+      "water_level_m": 143.5,
+      "included_in_60_snapshot_summary": false
+    },
+    {
+      "rate_m_d": 4.7,
+      "day": 6,
+      "pressure_RMSE_m": 0.1419965282794079,
+      "phreatic_RMSE_m": 0.22004406278824518,
+      "extrapolation": false
+    }
+  ]
+}

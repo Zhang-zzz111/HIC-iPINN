@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-11-13T03:50:32+08:00",
+  "direction": "rise",
+  "level": 0.025,
+  "smoke_only": false,
+  "epochs": 30000,
+  "training_arguments_sha256": "f3f89acf9067ef323983f0ef424130789933c8d42bf06952960c9ff263a3e28e",
+  "source_sha256": "125d3199283ef28fcdf368099e6ccfe48043e1ffe7649a5cfde8f2107d0084dd",
+  "noise_seed": 20261112,
+  "train_seed": 2025,
+  "script_sha256": "8dcef12a71d85f9a2d0ad7d653a89834e6eb271052aa86fb4330d07680605859"
+}

@@ -1,0 +1,59 @@
+{
+  "aggregation": "Arithmetic mean of the four case-specific RMSE values; not all-time or pooled RMSE",
+  "rows": [
+    {
+      "direction": "drawdown",
+      "perturbation_percent": 0,
+      "case_count": 4,
+      "mean_case_pressure_RMSE_m": 0.15645381468922795,
+      "mean_case_phreatic_RMSE_m": 0.2348157293059303,
+      "gain_min": null,
+      "gain_max": null
+    },
+    {
+      "direction": "drawdown",
+      "perturbation_percent": 2.5,
+      "case_count": 4,
+      "mean_case_pressure_RMSE_m": 0.2600204089483747,
+      "mean_case_phreatic_RMSE_m": 0.29020866805092776,
+      "gain_min": 0.3251423824486837,
+      "gain_max": 0.36723133901256916
+    },
+    {
+      "direction": "drawdown",
+      "perturbation_percent": 5,
+      "case_count": 4,
+      "mean_case_pressure_RMSE_m": 0.4476327726568581,
+      "mean_case_phreatic_RMSE_m": 0.294201819081909,
+      "gain_min": 0.3125189505397129,
+      "gain_max": 0.34565033142722545
+    },
+    {
+      "direction": "rise",
+      "perturbation_percent": 0,
+      "case_count": 4,
+      "mean_case_pressure_RMSE_m": 0.39993656892623825,
+      "mean_case_phreatic_RMSE_m": 0.36057193547257677,
+      "gain_min": null,
+      "gain_max": null
+    },
+    {
+      "direction": "rise",
+      "perturbation_percent": 2.5,
+      "case_count": 4,
+      "mean_case_pressure_RMSE_m": 0.6570201591363319,
+      "mean_case_phreatic_RMSE_m": 0.42225523745183247,
+      "gain_min": 0.5173717821169295,
+      "gain_max": 0.6468388426195143
+    },
+    {
+      "direction": "rise",
+      "perturbation_percent": 5,
+      "case_count": 4,
+      "mean_case_pressure_RMSE_m": 1.0637298028587063,
+      "mean_case_phreatic_RMSE_m": 0.4366002584742299,
+      "gain_min": 0.5385164454686787,
+      "gain_max": 0.5985702280848351
+    }
+  ]
+}

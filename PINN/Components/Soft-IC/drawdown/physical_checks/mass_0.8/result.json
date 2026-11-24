@@ -1,0 +1,122 @@
+{
+  "budget": {
+    "start_day": 0.0,
+    "end_day": 37.0,
+    "n_times": 65,
+    "Mass_balance_dimensionless": 0.07204217128474812,
+    "Mass_balance_percent": 7.204217128474812,
+    "absolute_cumulative_net_imbalance_m2": 24.075874574178748,
+    "cumulative_absolute_instantaneous_residual_m2": 48.35569310838253,
+    "cumulative_absolute_terms_m2": 671.2137106092443,
+    "signed_cumulative_imbalance_m2": -24.075874574178748,
+    "integral_storage_rate_m2": -273.6150621442648,
+    "integral_Q_left_m2": 301.8981156896415,
+    "integral_Q_right_m2": -59.48005901662113,
+    "integral_Q_top_m2": -2.734043105379815e-06,
+    "integral_Q_bed_m2": 7.121133631108913
+  },
+  "spatial_check_passed": true,
+  "time_check_passed": true,
+  "space_checks": [
+    {
+      "day": 0.0,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 1.8522542942188272e-07
+    },
+    {
+      "day": 0.37,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 3.414334155395157e-07
+    },
+    {
+      "day": 1.1099999999999999,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 2.86928060332835e-07
+    },
+    {
+      "day": 3.7,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 3.0920772786775705e-07
+    },
+    {
+      "day": 9.25,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 1.1081270879537966e-07
+    },
+    {
+      "day": 18.5,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 5.2713181898561295e-08
+    },
+    {
+      "day": 27.75,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 7.71414864671765e-08
+    },
+    {
+      "day": 37.0,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 4.9362596037795e-07
+    }
+  ],
+  "time_refinements": [
+    {
+      "prefix_intervals": 32,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 37.0,
+        "n_times": 33,
+        "Mass_balance_dimensionless": 0.07214230681165903,
+        "Mass_balance_percent": 7.214230681165904,
+        "absolute_cumulative_net_imbalance_m2": 24.081747764099603,
+        "cumulative_absolute_instantaneous_residual_m2": 48.42396238116354,
+        "cumulative_absolute_terms_m2": 671.2283612940648,
+        "signed_cumulative_imbalance_m2": -24.081747764099603,
+        "integral_storage_rate_m2": -273.61853189715885,
+        "integral_Q_left_m2": 301.8690801312883,
+        "integral_Q_right_m2": -59.48018774120848,
+        "integral_Q_top_m2": -2.733979918219885e-06,
+        "integral_Q_bed_m2": 7.147894476959343
+      },
+      "refinement": null
+    },
+    {
+      "prefix_intervals": 64,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 37.0,
+        "n_times": 65,
+        "Mass_balance_dimensionless": 0.07204217128474812,
+        "Mass_balance_percent": 7.204217128474812,
+        "absolute_cumulative_net_imbalance_m2": 24.075874574178748,
+        "cumulative_absolute_instantaneous_residual_m2": 48.35569310838253,
+        "cumulative_absolute_terms_m2": 671.2137106092443,
+        "signed_cumulative_imbalance_m2": -24.075874574178748,
+        "integral_storage_rate_m2": -273.6150621442648,
+        "integral_Q_left_m2": 301.8981156896415,
+        "integral_Q_right_m2": -59.48005901662113,
+        "integral_Q_top_m2": -2.734043105379815e-06,
+        "integral_Q_bed_m2": 7.121133631108913
+      },
+      "refinement": {
+        "ratio": 0.00010013552691091887,
+        "numerator": 0.00010171018812926645,
+        "denominator": 2.1827153690264684e-05,
+        "signed_net": 8.750104218706037e-06
+      }
+    }
+  ],
+  "spatial_order": 12,
+  "root_probes": 64,
+  "extrapolation": false,
+  "source_checkpoint_sha256": "bd4b7caa427e672692b142114b94cdb8cffc22ca45663e129fe2fefbacd0338e",
+  "new_budget_samples": 79
+}

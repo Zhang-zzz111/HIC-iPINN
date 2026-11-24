@@ -1,0 +1,85 @@
+{
+  "case": "H1",
+  "CV": 0.3,
+  "test_rate_m_d": 2.7,
+  "test_days": "1-11",
+  "theta_r": 0.08,
+  "nodes": 6601,
+  "phreatic_columns": 161,
+  "pressure_head_MAE_all_transient_days_m": 0.041450786956315044,
+  "phreatic_elevation_MAE_all_transient_days_m": 0.03259462054646615,
+  "day11": {
+    "day": 11,
+    "pressure_head_MAE_m": 0.06128788194766759,
+    "phreatic_elevation_MAE_m": 0.03389450394954526
+  },
+  "initial": {
+    "day": 0,
+    "pressure_head_MAE_m": 0.004913959656549458,
+    "phreatic_elevation_MAE_m": 0.007068133938328131
+  },
+  "daily": [
+    {
+      "day": 0,
+      "pressure_head_MAE_m": 0.004913959656549458,
+      "phreatic_elevation_MAE_m": 0.007068133938328131
+    },
+    {
+      "day": 1,
+      "pressure_head_MAE_m": 0.02973154595447563,
+      "phreatic_elevation_MAE_m": 0.016760933556966066
+    },
+    {
+      "day": 2,
+      "pressure_head_MAE_m": 0.03258219411484834,
+      "phreatic_elevation_MAE_m": 0.020926987754784715
+    },
+    {
+      "day": 3,
+      "pressure_head_MAE_m": 0.03535150402636003,
+      "phreatic_elevation_MAE_m": 0.02868438643841987
+    },
+    {
+      "day": 4,
+      "pressure_head_MAE_m": 0.0371742671578016,
+      "phreatic_elevation_MAE_m": 0.03091783214130824
+    },
+    {
+      "day": 5,
+      "pressure_head_MAE_m": 0.038637857528390065,
+      "phreatic_elevation_MAE_m": 0.029982447409112812
+    },
+    {
+      "day": 6,
+      "pressure_head_MAE_m": 0.04034032332750181,
+      "phreatic_elevation_MAE_m": 0.04031440842462975
+    },
+    {
+      "day": 7,
+      "pressure_head_MAE_m": 0.04249031067621427,
+      "phreatic_elevation_MAE_m": 0.033548672210500376
+    },
+    {
+      "day": 8,
+      "pressure_head_MAE_m": 0.04432344216298555,
+      "phreatic_elevation_MAE_m": 0.041484581684246874
+    },
+    {
+      "day": 9,
+      "pressure_head_MAE_m": 0.04560310007877313,
+      "phreatic_elevation_MAE_m": 0.04067596221818962
+    },
+    {
+      "day": 10,
+      "pressure_head_MAE_m": 0.04843622954444749,
+      "phreatic_elevation_MAE_m": 0.041350110223424046
+    },
+    {
+      "day": 11,
+      "pressure_head_MAE_m": 0.06128788194766759,
+      "phreatic_elevation_MAE_m": 0.03389450394954526
+    }
+  ],
+  "line_definition": "Uppermost zero crossing of pressure head, with identical Q1 interpolation on 161 original mesh columns",
+  "test_used_for_training_or_selection": false
+}

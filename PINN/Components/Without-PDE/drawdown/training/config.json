@@ -1,0 +1,16 @@
+{
+  "model": "no_pde",
+  "label": "w/o PDE PINN",
+  "pid": 8536,
+  "started_at": "2026-11-12T18:00:10+08:00",
+  "source_sha256": "4370c4562318a004be42dd2a9a3eccd479fc0e1ce67964d542ed9056e98a5400",
+  "data_bundle_sha256": "987535f22d64d87419f1ad175e983632ce1ad5db52d5dcf15e3fa4426e7a5426",
+  "smoke_only": false,
+  "training_mode": "fresh_original_budget",
+  "seed": 2025,
+  "torch": "2.9.0+cu128",
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cudnn_benchmark": true,
+  "cpu_threads": 8
+}

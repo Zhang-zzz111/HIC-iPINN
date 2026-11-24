@@ -1,0 +1,67 @@
+{
+  "direction": "drawdown",
+  "seed": 2027,
+  "selected_epoch": 28800,
+  "checkpoint": "E:\\ZZy\\HIC_iPINN_Reviewer14_Transfer_20261114\\HIC_iPINN_Reviewer14_Transfer_20261114\\runs\\drawdown\\seed_2027\\checkpoints\\best_route1.pt",
+  "checkpoint_sha256": "b7701f8056a967504b2e034ce86224318aa992c204b93f7398423377ccc59f8d",
+  "overall_equal_rate": {
+    "pressure_MAE_m": 0.06131029445146131,
+    "pressure_RMSE_m": 0.09489575594476193,
+    "pressure_R2": 0.9999870109857161,
+    "phreatic_MAE_m": 0.06622781200553085,
+    "phreatic_RMSE_m": 0.13626628309913905
+  },
+  "by_case": [
+    {
+      "direction": "drawdown",
+      "seed": 2027,
+      "rate_m_d": 0.8,
+      "snapshots": 37,
+      "pressure_MAE_m": 0.06345897112843868,
+      "pressure_RMSE_m": 0.10600283299247322,
+      "pressure_R2": 0.9999843355964609,
+      "phreatic_MAE_m": 0.05562331872216311,
+      "phreatic_RMSE_m": 0.10251380465862936
+    },
+    {
+      "direction": "drawdown",
+      "seed": 2027,
+      "rate_m_d": 2.7,
+      "snapshots": 11,
+      "pressure_MAE_m": 0.0443396748659073,
+      "pressure_RMSE_m": 0.06428649519247467,
+      "pressure_R2": 0.9999942709420158,
+      "phreatic_MAE_m": 0.0428406021714947,
+      "phreatic_RMSE_m": 0.11388421756718796
+    },
+    {
+      "direction": "drawdown",
+      "seed": 2027,
+      "rate_m_d": 4.5,
+      "snapshots": 6,
+      "pressure_MAE_m": 0.06442572285690108,
+      "pressure_RMSE_m": 0.09518882780950297,
+      "pressure_R2": 0.9999874675886028,
+      "phreatic_MAE_m": 0.07796917107027856,
+      "phreatic_RMSE_m": 0.15630133687785805
+    },
+    {
+      "direction": "drawdown",
+      "seed": 2027,
+      "rate_m_d": 4.7,
+      "snapshots": 6,
+      "pressure_MAE_m": 0.07301680895459817,
+      "pressure_RMSE_m": 0.11410486778459686,
+      "pressure_R2": 0.9999819698157846,
+      "phreatic_MAE_m": 0.08847815605818704,
+      "phreatic_RMSE_m": 0.17236577329288083
+    }
+  ],
+  "snapshots": 60,
+  "line_grid": [
+    201,
+    401
+  ],
+  "finished_at": "2026-11-15T02:14:07+08:00",
+  "optimizer_updates": 0
+}

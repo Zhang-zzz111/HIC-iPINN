@@ -1,0 +1,23 @@
+{
+  "model": "soft_ic",
+  "label": "Soft-IC PINN",
+  "pid": 4016,
+  "started_at": "2026-11-12T16:10:58+08:00",
+  "source_sha256": "5f8476013867cc28ec0751c7a56e1aa64a961ded61c53a2b51faafa682dc9543",
+  "data_bundle_sha256": "35c8e2d66016302628ac04a541ee7740e3f9cc2878ed6c1742edd4e323efbc7c",
+  "smoke_only": false,
+  "training_mode": "fresh_original_budget",
+  "seed": 2025,
+  "torch": "2.9.0+cu128",
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cudnn_benchmark": true,
+  "cpu_threads": 8,
+  "status": "training_complete_pending_evaluation",
+  "finished_at": "2026-11-12T16:48:43+08:00",
+  "train_seconds": 2264.2703429996036,
+  "epochs": 30000,
+  "best_epoch": 30000,
+  "best_validation_score": 0.06954183676252099,
+  "saved_model_sha256": "9e996c7ae8eeec96ab9eb960db39311a5bad06b66f630219e5acf4f90109990e"
+}

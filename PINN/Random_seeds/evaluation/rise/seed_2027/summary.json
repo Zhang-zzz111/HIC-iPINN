@@ -1,0 +1,67 @@
+{
+  "direction": "rise",
+  "seed": 2027,
+  "selected_epoch": 29400,
+  "checkpoint": "E:\\ZZy\\HIC_iPINN_Reviewer14_Transfer_20261114\\HIC_iPINN_Reviewer14_Transfer_20261114\\runs\\rise\\seed_2027\\checkpoints\\best_route1.pt",
+  "checkpoint_sha256": "258d23a4701542f6f2f170b975d25ff3879ae6186b6f413e3ae84cf55d5739a0",
+  "overall_equal_rate": {
+    "pressure_MAE_m": 0.09660251181576408,
+    "pressure_RMSE_m": 0.23915307511326706,
+    "pressure_R2": 0.9999257265104974,
+    "phreatic_MAE_m": 0.1138238598571468,
+    "phreatic_RMSE_m": 0.17627180740671575
+  },
+  "by_case": [
+    {
+      "direction": "rise",
+      "seed": 2027,
+      "rate_m_d": 0.8,
+      "snapshots": 37,
+      "pressure_MAE_m": 0.09805426168424902,
+      "pressure_RMSE_m": 0.2442290880447852,
+      "pressure_R2": 0.9999236451148494,
+      "phreatic_MAE_m": 0.13848799373012494,
+      "phreatic_RMSE_m": 0.18913811771079933
+    },
+    {
+      "direction": "rise",
+      "seed": 2027,
+      "rate_m_d": 2.7,
+      "snapshots": 11,
+      "pressure_MAE_m": 0.08047093129904455,
+      "pressure_RMSE_m": 0.22640246825723195,
+      "pressure_R2": 0.9999335145730114,
+      "phreatic_MAE_m": 0.07926464193788663,
+      "phreatic_RMSE_m": 0.11000908713567888
+    },
+    {
+      "direction": "rise",
+      "seed": 2027,
+      "rate_m_d": 4.5,
+      "snapshots": 6,
+      "pressure_MAE_m": 0.100130288056427,
+      "pressure_RMSE_m": 0.23291441403301333,
+      "pressure_R2": 0.9999291866731875,
+      "phreatic_MAE_m": 0.11393884474141175,
+      "phreatic_RMSE_m": 0.19164452003426735
+    },
+    {
+      "direction": "rise",
+      "seed": 2027,
+      "rate_m_d": 4.7,
+      "snapshots": 6,
+      "pressure_MAE_m": 0.10775456622333576,
+      "pressure_RMSE_m": 0.2530663301180377,
+      "pressure_R2": 0.9999165596809412,
+      "phreatic_MAE_m": 0.12360395901916385,
+      "phreatic_RMSE_m": 0.21429550474611742
+    }
+  ],
+  "snapshots": 60,
+  "line_grid": [
+    401,
+    801
+  ],
+  "finished_at": "2026-11-15T01:33:40+08:00",
+  "optimizer_updates": 0
+}

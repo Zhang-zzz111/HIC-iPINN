@@ -1,0 +1,16 @@
+{
+  "model": "hic",
+  "label": "HIC-iPINN",
+  "pid": 6736,
+  "started_at": "2026-11-11T15:20:42+08:00",
+  "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",
+  "data_bundle_sha256": "5d867868c3a021c3c17bf1f949caafec5488339643065cd8aa1202577809e83c",
+  "smoke_only": false,
+  "training_mode": "fresh_original_budget",
+  "seed": 2025,
+  "torch": "2.9.0+cu128",
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cudnn_benchmark": true,
+  "cpu_threads": 8
+}

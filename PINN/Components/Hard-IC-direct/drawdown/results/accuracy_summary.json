@@ -1,0 +1,34 @@
+{
+  "provenance": {
+    "model": "hard_ic_direct",
+    "label": "Hard-IC direct-prediction PINN",
+    "version": "new",
+    "checkpoint": "G:\\UBZ\\Journal of Hydrology\\PINN四变体_仅改出露边界_20261112\\runs\\hard_ic_direct\\checkpoints\\best_route1.pt",
+    "checkpoint_sha256": "c337077d6520f5186bf07d1378e27d987d7f7317d5371ed2837a63264eaed061",
+    "epoch": 30000,
+    "source_sha256": "8c2f7e49252f279f5ab02eadb538bf1b5a7d66e9ad531d688503e3978f1e6391",
+    "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
+    "evaluation_protocol_sha256": "059d1da4640329f91fa6996b304cb3b2d4cdb2a0d0dbbd29cd795461180a0ad3"
+  },
+  "accuracy": {
+    "pressure_RMSE_m_equal_rate": 0.5864142851485331,
+    "pressure_MAE_m_equal_rate": 0.4431526011691328,
+    "pressure_R2_equal_rate": 0.9994585976272705,
+    "pressure_pooled": {
+      "n": 396060,
+      "RMSE_m": 0.494895139373287,
+      "MAE_m": 0.3290016196091599,
+      "max_abs_m": 2.820659637451172,
+      "bias_m": 0.01790672344269653,
+      "R2": 0.9996594194044796
+    },
+    "phreatic_RMSE_m_equal_rate": 0.2791850262458774,
+    "phreatic_RMSE_m_equal_snapshot": 0.20284164307912383,
+    "phreatic_front_RMSE_m_equal_rate": 0.47643180858813694,
+    "snapshots": 60,
+    "pressure_values": 396060
+  },
+  "validation_selection_MAE_m": 0.22102886158149965,
+  "finished_at": "2026-11-12T17:31:48+08:00",
+  "test_used_for_training_or_selection": false
+}

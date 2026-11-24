@@ -1,0 +1,153 @@
+{
+  "direction": "drawdown",
+  "source_file": "G:\\UBZ\\Journal of Hydrology\\XPINN双模型_仅改出露边界_20261112\\续训_9000至30000_20261112\\hic_drawdown_source.py",
+  "train_field_root": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\瞬态渗流场\\训练及验证数据\\压力水头数据",
+  "train_phreatic_root": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\瞬态渗流场\\训练及验证数据\\浸润线数据",
+  "prediction_field_root": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\瞬态渗流场\\预测数据\\压力水头数据",
+  "prediction_phreatic_root": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\瞬态渗流场\\预测数据\\浸润线数据",
+  "amplitude_field_root": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\瞬态渗流场\\外推距离数据\\压力水头数据",
+  "amplitude_phreatic_root": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\瞬态渗流场\\外推距离数据\\浸润线数据",
+  "train_rates": [
+    1.0,
+    2.0,
+    3.0
+  ],
+  "validation_rates": [
+    1.5,
+    2.5
+  ],
+  "prediction_rates": [
+    0.8,
+    2.7,
+    4.5,
+    4.7
+  ],
+  "epochs": 30000,
+  "n_pde": 4000,
+  "n_bc": 1024,
+  "n_field": -1,
+  "field_rates_per_epoch": 3,
+  "phreatic_rates_per_epoch": 2,
+  "phreatic_days_per_rate": 3,
+  "w_left": 20.0,
+  "w_exposed": 15.0,
+  "w_top": 2.0,
+  "w_bed": 2.0,
+  "w_field": 10.0,
+  "w_phreatic": 8.0,
+  "w_ic": 10.0,
+  "w_interface_head": 10.0,
+  "w_interface_flux": 1.0,
+  "kind": "spatial",
+  "method": "XPINN-Spatial",
+  "seed": 2025,
+  "evaluation_seed": 314159,
+  "comparison_protocol_version": "xpinn_fair_alignment_v8_fixed_baseline_selection_20260719",
+  "validation_protocol": {
+    "checkpoint_metric": "pressure-head MAE (metres), matching the existing HIC-iPINN selection rule",
+    "reported_monitor_metrics": [
+      "pressure-head MAE",
+      "phreatic-line MAE"
+    ],
+    "phreatic_line_used_for_selection": false,
+    "best_update_min_time_coverage_fraction": 0.98,
+    "checkpoint_interval_global_updates": 600,
+    "rate_aggregation": "equal arithmetic mean",
+    "prediction_labels_used_for_selection": false,
+    "interface_acceptance": {
+      "best_checkpoint_requires_pass": false,
+      "adjacent_raw_subnetwork_head_mean_tolerance_m": 0.1,
+      "adjacent_raw_subnetwork_head_max_tolerance_m": 0.5,
+      "role": "diagnostic only; never blocks validation-based checkpoint selection",
+      "residual_and_flux_jumps": "recorded for audit; not used as checkpoint score or gate"
+    },
+    "rates": {
+      "1.5": {
+        "rule": "nearest_available_relative_progress",
+        "day_weighting": "equal",
+        "available_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "target_progress_fractions": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "target_days_before_nearest_match": [
+          2,
+          10,
+          18
+        ],
+        "selected_days": [
+          2,
+          10,
+          18
+        ],
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "2.5": {
+        "rule": "nearest_available_relative_progress",
+        "day_weighting": "equal",
+        "available_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "target_progress_fractions": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "target_days_before_nearest_match": [
+          1,
+          6,
+          11
+        ],
+        "selected_days": [
+          1,
+          6,
+          11
+        ],
+        "weights": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

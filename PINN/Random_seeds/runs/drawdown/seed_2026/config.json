@@ -1,0 +1,20 @@
+{
+  "direction": "drawdown",
+  "seed": 2026,
+  "pid": 30576,
+  "started_at": "2026-11-15T00:12:42+08:00",
+  "epochs": 30000,
+  "fresh_training": true,
+  "source_sha256": "8922f832858223503a3b786e442760d9c8ebc9a56bf907743abcca9d057d2ef9",
+  "data_sha256": "5d867868c3a021c3c17bf1f949caafec5488339643065cd8aa1202577809e83c",
+  "steady_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
+  "cuda": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.9.0+cu128",
+  "cpu_threads": 8,
+  "cudnn_benchmark": true,
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Jun 17 2026, 19:47:47) [MSC v.1942 64 bit (AMD64)]",
+  "cuda_runtime": "12.8",
+  "numpy": "2.3.5",
+  "initial_model_sha256": "f67915307a0f6224a7d591eba69daac7a97b22d3f78430d19dc5ea4de1f00c10",
+  "collocation_probe_sha256": "d078ce5a8880f800c39776a30010883ccb96b9c942712ae5d613158153909611"
+}

@@ -1,0 +1,68 @@
+{
+  "direction": "drawdown",
+  "seed": 2025,
+  "selected_epoch": 27600,
+  "checkpoint": "baseline/drawdown/best_route1.pt",
+  "checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
+  "overall_equal_rate": {
+    "pressure_MAE_m": 0.05841223600249757,
+    "pressure_RMSE_m": 0.08876708575786486,
+    "pressure_R2": 0.9999888151039789,
+    "phreatic_MAE_m": 0.07542845002022813,
+    "phreatic_RMSE_m": 0.14546840426135788
+  },
+  "by_case": [
+    {
+      "direction": "drawdown",
+      "seed": 2025,
+      "rate_m_d": 0.8,
+      "snapshots": 37,
+      "pressure_MAE_m": 0.0574876982663993,
+      "pressure_RMSE_m": 0.09459230094814736,
+      "pressure_R2": 0.9999875264377774,
+      "phreatic_MAE_m": 0.06192949746188526,
+      "phreatic_RMSE_m": 0.11685866837347199
+    },
+    {
+      "direction": "drawdown",
+      "seed": 2025,
+      "rate_m_d": 2.7,
+      "snapshots": 11,
+      "pressure_MAE_m": 0.045164111698863904,
+      "pressure_RMSE_m": 0.06708353482013245,
+      "pressure_R2": 0.9999937615658292,
+      "phreatic_MAE_m": 0.04831243189171844,
+      "phreatic_RMSE_m": 0.12068899467816999
+    },
+    {
+      "direction": "drawdown",
+      "seed": 2025,
+      "rate_m_d": 4.5,
+      "snapshots": 6,
+      "pressure_MAE_m": 0.061696583439005144,
+      "pressure_RMSE_m": 0.08947107854615971,
+      "pressure_R2": 0.9999889279501967,
+      "phreatic_MAE_m": 0.09070521722201859,
+      "phreatic_RMSE_m": 0.16582198870816983
+    },
+    {
+      "direction": "drawdown",
+      "seed": 2025,
+      "rate_m_d": 4.7,
+      "snapshots": 6,
+      "pressure_MAE_m": 0.06930055060572193,
+      "pressure_RMSE_m": 0.10392142871701993,
+      "pressure_R2": 0.999985044462112,
+      "phreatic_MAE_m": 0.10076665350529027,
+      "phreatic_RMSE_m": 0.17850396528561974
+    }
+  ],
+  "snapshots": 60,
+  "line_grid": [
+    201,
+    401
+  ],
+  "finished_at": "2026-11-14T20:44:45+08:00",
+  "optimizer_updates": 0,
+  "original_checkpoint_location": "C:\\Users\\Administrator\\Documents\\New project\\HIC_iPINN_seed_repeats_20261114\\baseline\\drawdown\\best_route1.pt"
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+/outputs/
+/GeoStudio/fields/
+/Manuscript/
+/Results/
+/PINN/Gating/Table_E.1.csv
+/PINN/Random_seeds/Table_F.1.csv
+/Stability/Table_G.1.csv

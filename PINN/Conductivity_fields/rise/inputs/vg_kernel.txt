@@ -1,0 +1,27 @@
+def vg_K_mualem(psi: torch.Tensor,
+                Ks: float = VG['Ks'],
+                a_kpa: float = VG['a_kpa'],
+                n: float = VG['n'],
+                m: float = VG['m'],
+                sat_blend_k: float = SAT_BLEND_K,
+                beta_suc: float = SOFTPLUS_BETA_SUC,
+                eps_pow: float = 1e-12) -> torch.Tensor:
+    suction_m = F.softplus(-psi, beta=float(beta_suc))
+    suction_kpa = suction_m * float(KPA_PER_M)
+
+    Y = suction_kpa / float(a_kpa)
+    X = Y.pow(float(n)) + float(eps_pow)
+    Se_unsat = (1.0 + X).pow(-float(m))
+    Se_unsat = torch.clamp(Se_unsat, 0.0, 1.0)
+
+    Se_1m = Se_unsat.pow(1.0 / float(m))
+    term = torch.clamp(1.0 - Se_1m, min=0.0)
+
+    Se_sqrt = (Se_unsat + float(eps_pow)).pow(0.5)
+    term_m = (term + float(eps_pow)).pow(float(m))
+
+    Kr = Se_sqrt * (1.0 - term_m).pow(2)
+    K_unsat = float(Ks) * Kr
+
+    is_sat = torch.sigmoid(float(sat_blend_k) * psi)
+    return float(Ks) * is_sat + (1.0 - is_sat) * K_unsat

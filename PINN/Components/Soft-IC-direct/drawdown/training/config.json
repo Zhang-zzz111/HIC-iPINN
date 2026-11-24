@@ -1,0 +1,16 @@
+{
+  "model": "soft_ic_direct",
+  "label": "Soft-IC direct-prediction PINN",
+  "pid": 31272,
+  "started_at": "2026-11-12T17:31:49+08:00",
+  "source_sha256": "d134f564fcb4a1c1a83aa9eee5542c058875783417791f0fdcc8ecce639ae175",
+  "data_bundle_sha256": "08b54a754deccf6e674cf5cb04a58bedea9f2d55d7ab7ca1ed66db29c509ffba",
+  "smoke_only": false,
+  "training_mode": "fresh_original_budget",
+  "seed": 2025,
+  "torch": "2.9.0+cu128",
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cudnn_benchmark": true,
+  "cpu_threads": 8
+}

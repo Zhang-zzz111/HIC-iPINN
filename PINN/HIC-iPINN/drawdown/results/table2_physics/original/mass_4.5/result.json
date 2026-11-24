@@ -1,0 +1,55 @@
+{
+  "budget": {
+    "start_day": 0.0,
+    "end_day": 7.0,
+    "n_times": 74,
+    "Mass_balance_dimensionless": 0.11751096436970052,
+    "Mass_balance_percent": 11.751096436970052,
+    "absolute_cumulative_net_imbalance_m2": 15.93630988561907,
+    "cumulative_absolute_instantaneous_residual_m2": 22.00150092570073,
+    "cumulative_absolute_terms_m2": 187.22934531012734,
+    "signed_cumulative_imbalance_m2": -15.93630988561907,
+    "integral_storage_rate_m2": -90.34835820385848,
+    "integral_Q_left_m2": 73.79540873716101,
+    "integral_Q_right_m2": -11.231752892684908,
+    "integral_Q_top_m2": -5.809425936398172e-07,
+    "integral_Q_bed_m2": 11.848393054705891
+  },
+  "spatial_check_passed": true,
+  "time_check_passed": true,
+  "extrapolation": true,
+  "continuation_split_day": 6.666666666666667,
+  "original_gate_unchanged": true,
+  "right_limit_offset_days": 9.5367431640625e-07,
+  "spatial_checks": [
+    {
+      "t_days": 6.666666666666667,
+      "right_limit": true,
+      "normalized_difference": 1.1957103809343451e-06
+    },
+    {
+      "t_days": 6.833333333333334,
+      "right_limit": false,
+      "normalized_difference": 9.089804861908837e-08
+    },
+    {
+      "t_days": 7.0,
+      "right_limit": false,
+      "normalized_difference": 2.223127222156701e-06
+    }
+  ],
+  "time_refinements": [
+    {
+      "prefix_intervals": 64,
+      "tail_intervals": 8,
+      "ratio_difference": 2.2772807527826622e-05,
+      "numerator_difference_over_denominator": 2.9226284284294738e-05,
+      "denominator_relative_difference": 5.492872662917403e-05,
+      "signed_net_difference_over_denominator": 0.00010172242792050594
+    }
+  ],
+  "prefix_reused_from": "G:\\UBZ\\Journal of Hydrology\\下降新边界条件_五模型归档_20261111\\evaluation\\hic\\old\\mass\\v_4.5",
+  "prefix_fresh_difference": 0.0,
+  "source_checkpoint_sha256": "2cfc527b533bd83fdd98b92a3e178dc282dcc9147e1c29885308f7a54d7301b5",
+  "new_budget_evaluations_this_run": 13
+}

@@ -1,0 +1,285 @@
+{
+  "train_vs": [
+    -1.0,
+    -2.0,
+    -3.0
+  ],
+  "val_vs": [
+    -1.5,
+    -2.5
+  ],
+  "sample_total_train": 4508,
+  "sample_total_val": 224434,
+  "best_iteration": 4177,
+  "best_score": 5.7508082449700355,
+  "xgboost_params": {
+    "tree_method": "hist",
+    "device": "cuda",
+    "objective": "reg:squarederror",
+    "n_estimators": 5000,
+    "learning_rate": 0.03,
+    "max_depth": 10,
+    "min_child_weight": 8,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 2.0,
+    "max_bin": 256,
+    "random_state": 2025,
+    "early_stopping_rounds": 150
+  },
+  "dataset_summary": {
+    "train_paths": {
+      "-3.0": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降3.0md",
+      "-2.0": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降2.0md",
+      "-1.0": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降1.0md"
+    },
+    "val_paths": {
+      "-2.5": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降2.5md",
+      "-1.5": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降1.5md"
+    },
+    "sparse_overview": [
+      {
+        "v": -3.0,
+        "n_days_full": 11,
+        "n_pts_full": 72611,
+        "n_days_sparse": 11,
+        "n_pts_sparse": 1455,
+        "days_sparse": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "v": -2.0,
+        "n_days_full": 16,
+        "n_pts_full": 105616,
+        "n_days_sparse": 11,
+        "n_pts_sparse": 1462,
+        "days_sparse": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          12,
+          14
+        ]
+      },
+      {
+        "v": -1.0,
+        "n_days_full": 31,
+        "n_pts_full": 204631,
+        "n_days_sparse": 12,
+        "n_pts_sparse": 1591,
+        "days_sparse": [
+          0,
+          2,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          28
+        ]
+      }
+    ],
+    "train_info": {
+      "feature_names": [
+        "x",
+        "z",
+        "day",
+        "v",
+        "x_over_L",
+        "x_rev_over_L",
+        "bed_z",
+        "z_minus_bed",
+        "top_minus_z",
+        "H",
+        "z_minus_H",
+        "day_over_tend"
+      ],
+      "case_summary": [
+        {
+          "v": -3.0,
+          "pressure_samples": 1455,
+          "phreatic_zero_samples": 0,
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "v": -2.0,
+          "pressure_samples": 1462,
+          "phreatic_zero_samples": 0,
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            10,
+            12,
+            14
+          ]
+        },
+        {
+          "v": -1.0,
+          "pressure_samples": 1591,
+          "phreatic_zero_samples": 0,
+          "days": [
+            0,
+            2,
+            3,
+            6,
+            9,
+            12,
+            15,
+            18,
+            21,
+            24,
+            27,
+            28
+          ]
+        }
+      ],
+      "n_total": 4508
+    },
+    "val_info": {
+      "feature_names": [
+        "x",
+        "z",
+        "day",
+        "v",
+        "x_over_L",
+        "x_rev_over_L",
+        "bed_z",
+        "z_minus_bed",
+        "top_minus_z",
+        "H",
+        "z_minus_H",
+        "day_over_tend"
+      ],
+      "case_summary": [
+        {
+          "v": -2.5,
+          "pressure_samples": 85813,
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "v": -1.5,
+          "pressure_samples": 138621,
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "n_total": 224434
+    },
+    "sparse_config": {
+      "SPARSE_POINTS": true,
+      "SPARSE_TRAIN_DAYS": true,
+      "FIELD_X_TARGETS": [
+        1.0,
+        3.0,
+        5.0,
+        8.0,
+        12.0,
+        16.0,
+        20.0,
+        30.0,
+        40.0,
+        60.0,
+        100.0,
+        200.0,
+        300.0,
+        380.0
+      ],
+      "FIELD_X_TOL": 3.0,
+      "FIELD_Z_FRACS": [
+        0.15,
+        0.35,
+        0.55,
+        0.75,
+        0.9
+      ],
+      "SPARSE_DAY_FRACS": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95
+      ]
+    }
+  },
+  "model_path": "G:\\Software\\Pycharm\\Project1\\3.24上升\\xgboost\\XGBoost下降工况输出\\artifacts\\xgboost_model.json"
+}

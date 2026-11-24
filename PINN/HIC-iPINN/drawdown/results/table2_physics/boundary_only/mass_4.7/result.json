@@ -1,0 +1,52 @@
+{
+  "budget": {
+    "start_day": 0.0,
+    "end_day": 6.0,
+    "n_times": 62,
+    "Mass_balance_dimensionless": 0.1454721981324103,
+    "Mass_balance_percent": 14.54721981324103,
+    "absolute_cumulative_net_imbalance_m2": 14.794962360917353,
+    "cumulative_absolute_instantaneous_residual_m2": 22.844971249114053,
+    "cumulative_absolute_terms_m2": 157.04011860960762,
+    "signed_cumulative_imbalance_m2": -14.794962360917353,
+    "integral_storage_rate_m2": -76.29534975340843,
+    "integral_Q_left_m2": 61.521424218648555,
+    "integral_Q_right_m2": -9.620797374206242,
+    "integral_Q_top_m2": -4.842495908515586e-07,
+    "integral_Q_bed_m2": 9.599761032298376
+  },
+  "spatial_check_passed": true,
+  "time_check_passed": true,
+  "endpoint_spatial_difference": 1.819767338938874e-07,
+  "time_refinements": [
+    {
+      "base_intervals": 64,
+      "ratio_difference": 0.00017131849841656166,
+      "numerator_difference_over_denominator": 0.0001568489433887432,
+      "denominator_relative_difference": 9.934911874242685e-05,
+      "signed_net_difference_over_denominator": 8.03336595384504e-05
+    }
+  ],
+  "reused_source": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\evaluation\\hic\\new\\mass\\v_4.7",
+  "source_checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
+  "continuation_split_at_clamp": false,
+  "new_budget_evaluations": 2,
+  "reused_audited_history": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\endpoint_checks\\complete_min\\hic\\new\\mass_4.7\\time_history.json",
+  "reintegrated_this_run": true,
+  "fresh_endpoint_budget": {
+    "t_days": 6.0,
+    "storage_rate_m2_d": -13.11428803873541,
+    "Q_left_m2_d": 14.376328272527028,
+    "Q_right_m2_d": -1.600883714326007,
+    "Q_top_m2_d": -7.868809146225217e-08,
+    "Q_bed_m2_d": 4.499816314456439,
+    "residual_m2_d": 4.160972755233958,
+    "absolute_terms_m2_d": 33.59131641873297,
+    "interior_points": 67704,
+    "spatial_order": 12,
+    "root_probes": 64
+  },
+  "fresh_endpoint_normalized_difference": 0.0,
+  "new_budget_evaluations_this_run": 1,
+  "extrapolation": false
+}

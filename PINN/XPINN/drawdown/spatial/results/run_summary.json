@@ -1,0 +1,25 @@
+{
+  "kind": "spatial",
+  "method": "XPINN-Spatial",
+  "direction": "drawdown",
+  "seed": 2025,
+  "evaluation_seed": 314159,
+  "parameters": 68100,
+  "training_seconds": 15206.114506700076,
+  "device": "cuda",
+  "dtype": "float32",
+  "comparison_protocol_version": "xpinn_fair_alignment_v8_fixed_baseline_selection_20260719",
+  "validation_selected_days": {
+    "1.5": [
+      2,
+      10,
+      18
+    ],
+    "2.5": [
+      1,
+      6,
+      11
+    ]
+  },
+  "prediction_rows": 65
+}

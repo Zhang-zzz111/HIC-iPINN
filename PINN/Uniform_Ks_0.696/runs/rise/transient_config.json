@@ -1,0 +1,31 @@
+{
+  "stage": "transient",
+  "direction": "rise",
+  "source_sha256": "31f7d16f683ce520ed67d0b67849047bed11f954000d335f40ae31038a70d94c",
+  "started": "2026-11-22T16:13:06+08:00",
+  "seed": 2025,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "pytorch": "2.9.0+cu128",
+  "cuda": "12.8",
+  "tmax": 30.0,
+  "steady_sha256": "48cd5ecc15ccc50968871b04691b961cd331ab00b972301eda7413378996e5b5",
+  "dataset_sha256": "6a2682eb9852594fd06e1fd1c80bcd82a2b57afdedaeb9c8a64ca218ded52180",
+  "split_day_counts": {
+    "preloaded_field_cache": {
+      "1.0": 12,
+      "2.0": 11,
+      "3.0": 11
+    },
+    "preloaded_phreatic_cache": {
+      "1.0": 12,
+      "2.0": 11,
+      "3.0": 11
+    },
+    "preloaded_val_field_cache": {
+      "1.5": 21,
+      "2.5": 13
+    }
+  },
+  "original_hyperparameters_verified": true,
+  "epochs": 30000
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "rate_m_d": 4.7,
+    "snapshots": 6,
+    "mean_line_RMSE_m": 1.369471859448406,
+    "mean_front_RMSE_m": 2.9768149018260224
+  },
+  {
+    "rate_m_d": 4.5,
+    "snapshots": 6,
+    "mean_line_RMSE_m": 1.141413383407653,
+    "mean_front_RMSE_m": 2.481295016996668
+  },
+  {
+    "rate_m_d": 2.7,
+    "snapshots": 11,
+    "mean_line_RMSE_m": 0.16286929209970058,
+    "mean_front_RMSE_m": 0.34787063240191707
+  },
+  {
+    "rate_m_d": 0.8,
+    "snapshots": 37,
+    "mean_line_RMSE_m": 0.1578622508150898,
+    "mean_front_RMSE_m": 0.3145957142879737
+  }
+]

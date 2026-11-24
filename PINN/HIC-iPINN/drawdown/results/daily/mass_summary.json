@@ -1,0 +1,148 @@
+{
+  "model": "hic",
+  "label": "HIC-iPINN",
+  "version": "new",
+  "checkpoint": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\runs\\hic\\checkpoints\\best_route1.pt",
+  "checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
+  "epoch": 27600,
+  "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",
+  "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
+  "evaluation_protocol_sha256": "059d1da4640329f91fa6996b304cb3b2d4cdb2a0d0dbbd29cd795461180a0ad3",
+  "cases": [
+    {
+      "model": "hic",
+      "version": "new",
+      "rate_m_d": 0.8,
+      "spatial_order": 12,
+      "root_probes": 64,
+      "spatial_check_passed": true,
+      "time_check_passed": true,
+      "time_intervals": 64,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 37.5,
+        "n_times": 65,
+        "Mass_balance_dimensionless": 0.11135433314613458,
+        "Mass_balance_percent": 11.135433314613458,
+        "absolute_cumulative_net_imbalance_m2": 73.59476565196795,
+        "cumulative_absolute_instantaneous_residual_m2": 76.1963456292793,
+        "cumulative_absolute_terms_m2": 684.2692464359147,
+        "signed_cumulative_imbalance_m2": 73.59476565196795,
+        "integral_storage_rate_m2": -244.7920099258563,
+        "integral_Q_left_m2": 331.2270443234397,
+        "integral_Q_right_m2": -60.5370446793491,
+        "integral_Q_top_m2": -2.6555536837691295e-06,
+        "integral_Q_bed_m2": 47.69677858928731
+      },
+      "last_refinement": {
+        "ratio_difference": 3.760276317708866e-05,
+        "numerator_difference_over_denominator": 1.0284628426725888e-05,
+        "denominator_relative_difference": 0.00024524337895163333,
+        "signed_net_difference_over_denominator": 8.894130199488575e-05
+      },
+      "finished_at": "2026-11-11T15:57:35+08:00"
+    },
+    {
+      "model": "hic",
+      "version": "new",
+      "rate_m_d": 2.7,
+      "spatial_order": 12,
+      "root_probes": 64,
+      "spatial_check_passed": true,
+      "time_check_passed": true,
+      "time_intervals": 64,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 11.11111111111111,
+        "n_times": 65,
+        "Mass_balance_dimensionless": 0.0802673668772776,
+        "Mass_balance_percent": 8.02673668772776,
+        "absolute_cumulative_net_imbalance_m2": 12.501181136398753,
+        "cumulative_absolute_instantaneous_residual_m2": 20.79876374085243,
+        "cumulative_absolute_terms_m2": 259.11855029020796,
+        "signed_cumulative_imbalance_m2": 12.501181136398753,
+        "integral_storage_rate_m2": -105.44789617999932,
+        "integral_Q_left_m2": 118.477823055171,
+        "integral_Q_right_m2": -17.8583629147265,
+        "integral_Q_top_m2": -8.507078768995187e-07,
+        "integral_Q_bed_m2": 17.329618026661436
+      },
+      "last_refinement": {
+        "ratio_difference": 0.00020234770218630072,
+        "numerator_difference_over_denominator": 0.0002048973421169756,
+        "denominator_relative_difference": 3.1684465938475814e-05,
+        "signed_net_difference_over_denominator": 0.0002664251841636387
+      },
+      "finished_at": "2026-11-11T15:57:42+08:00"
+    },
+    {
+      "model": "hic",
+      "version": "new",
+      "rate_m_d": 4.5,
+      "spatial_order": 12,
+      "root_probes": 64,
+      "spatial_check_passed": true,
+      "time_check_passed": true,
+      "time_intervals": 64,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 6.666666666666667,
+        "n_times": 65,
+        "Mass_balance_dimensionless": 0.12713118642942028,
+        "Mass_balance_percent": 12.713118642942028,
+        "absolute_cumulative_net_imbalance_m2": 10.528253847603676,
+        "cumulative_absolute_instantaneous_residual_m2": 22.277887784095615,
+        "cumulative_absolute_terms_m2": 175.2354273549054,
+        "signed_cumulative_imbalance_m2": -10.528253847603676,
+        "integral_storage_rate_m2": -82.19048803258627,
+        "integral_Q_left_m2": 70.66553309484075,
+        "integral_Q_right_m2": -10.689897255914802,
+        "integral_Q_top_m2": -5.33870926903308e-07,
+        "integral_Q_bed_m2": 11.686598879927558
+      },
+      "last_refinement": {
+        "ratio_difference": 3.293775721122105e-05,
+        "numerator_difference_over_denominator": 3.95419274162839e-05,
+        "denominator_relative_difference": 5.1961142455171146e-05,
+        "signed_net_difference_over_denominator": 0.00016965028156363854
+      },
+      "finished_at": "2026-11-11T15:57:48+08:00"
+    },
+    {
+      "model": "hic",
+      "version": "new",
+      "rate_m_d": 4.7,
+      "spatial_order": 12,
+      "root_probes": 64,
+      "spatial_check_passed": true,
+      "time_check_passed": true,
+      "time_intervals": 64,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 6.382978723404255,
+        "n_times": 65,
+        "Mass_balance_dimensionless": 0.14293634968283309,
+        "Mass_balance_percent": 14.293634968283309,
+        "absolute_cumulative_net_imbalance_m2": 13.325516306195492,
+        "cumulative_absolute_instantaneous_residual_m2": 24.31441730383591,
+        "cumulative_absolute_terms_m2": 170.10660589687717,
+        "signed_cumulative_imbalance_m2": -13.325516306195492,
+        "integral_storage_rate_m2": -81.48079076754003,
+        "integral_Q_left_m2": 66.9503287317406,
+        "integral_Q_right_m2": -10.233876946552975,
+        "integral_Q_top_m2": -5.140451389358081e-07,
+        "integral_Q_bed_m2": 11.438823190202065
+      },
+      "last_refinement": {
+        "ratio_difference": 9.717932673580787e-05,
+        "numerator_difference_over_denominator": 8.495851149240043e-05,
+        "denominator_relative_difference": 8.544021341033394e-05,
+        "signed_net_difference_over_denominator": 0.00013400526066354788
+      },
+      "finished_at": "2026-11-11T15:57:54+08:00"
+    }
+  ],
+  "mass_balance_dimensionless_equal_rate": 0.11542230903391638,
+  "all_convergence_checks_passed": true,
+  "finished_at": "2026-11-11T15:57:54+08:00"
+}

@@ -1,0 +1,41 @@
+{
+  "direction": "rise",
+  "level": 0.0,
+  "origin": "existing_verified_HIC_iPINN_checkpoint",
+  "optimizer_updates": 0,
+  "original_checkpoint": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\checkpoints111111\\best_route1.pt",
+  "checkpoint_sha256": "1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3",
+  "source_sha256": "125d3199283ef28fcdf368099e6ccfe48043e1ffe7649a5cfde8f2107d0084dd",
+  "best_epoch": 30000,
+  "best_validation_score": 0.06666093803245034,
+  "existing_result_checks": [
+    {
+      "rate": 0.8,
+      "day": 37,
+      "existing_result": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升结果\\库水位上升0.8md预测情况\\压力水头预测\\Day37_with_pred.xlsx",
+      "sha256": "02e2d1e7f25ce05036d5c5b83f6b016e44b337be2a1b42c7f2fce56ffe819967",
+      "prediction_max_difference_m": 7.105427357601002e-15
+    },
+    {
+      "rate": 2.7,
+      "day": 11,
+      "existing_result": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升结果\\库水位上升2.7md预测情况\\压力水头预测\\Day11_with_pred.xlsx",
+      "sha256": "37ca36e8391dc4665f5a2254a0535c1370f0701894cfec1bac831878f51f9200",
+      "prediction_max_difference_m": 7.105427357601002e-15
+    },
+    {
+      "rate": 4.5,
+      "day": 7,
+      "existing_result": "G:\\Software\\Pycharm\\Project1\\3.24上升\\上升修改vg\\外推预测\\库水位上升4.5md预测情况\\压力水头预测\\Day7_with_pred.xlsx",
+      "sha256": "4893103dc8700cbfc505a4a98ec489b9aa755612371227aad0d185d33972fff7",
+      "prediction_max_difference_m": 7.105427357601002e-15
+    },
+    {
+      "rate": 4.7,
+      "day": 6,
+      "existing_result": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升结果\\库水位上升4.7md预测情况\\压力水头预测\\Day6_with_pred.xlsx",
+      "sha256": "8269b6f7e31f81ba7bf667552ca7af368732226897ee4af311eba9d38f9363c8",
+      "prediction_max_difference_m": 7.105427357601002e-15
+    }
+  ]
+}

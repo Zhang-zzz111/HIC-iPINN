@@ -1,0 +1,12 @@
+{
+  "stage": "steady",
+  "direction": "rise",
+  "source_sha256": "51327767a0555f17e3728483041a21a9a6f03596c2ccca7bbb0b9d507923a140",
+  "started": "2026-11-22T16:04:30+08:00",
+  "seed": 2025,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "pytorch": "2.9.0+cu128",
+  "cuda": "12.8",
+  "day0_sha256": "fd91a5753ee76b5cf7b39dfcb1e1d46c090d455aec4d638179ebf1c1e9a3a686",
+  "epochs": 12000
+}

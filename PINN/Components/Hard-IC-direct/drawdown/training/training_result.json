@@ -1,0 +1,23 @@
+{
+  "model": "hard_ic_direct",
+  "label": "Hard-IC direct-prediction PINN",
+  "pid": 22204,
+  "started_at": "2026-11-12T16:49:21+08:00",
+  "source_sha256": "8c2f7e49252f279f5ab02eadb538bf1b5a7d66e9ad531d688503e3978f1e6391",
+  "data_bundle_sha256": "927e2f8f9e20215f9b0482946a2527076129b84b8a3d703f1e59796b6994cbc5",
+  "smoke_only": false,
+  "training_mode": "fresh_original_budget",
+  "seed": 2025,
+  "torch": "2.9.0+cu128",
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "cudnn_benchmark": true,
+  "cpu_threads": 8,
+  "status": "training_complete_pending_evaluation",
+  "finished_at": "2026-11-12T17:31:11+08:00",
+  "train_seconds": 2510.5204356997274,
+  "epochs": 30000,
+  "best_epoch": 30000,
+  "best_validation_score": 0.22102886158149965,
+  "saved_model_sha256": "b3fca1d09bb4af27314d7be0f4c69af0c8132257b64c977e3cf87804e904b987"
+}

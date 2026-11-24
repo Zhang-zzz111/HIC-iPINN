@@ -1,0 +1,134 @@
+{
+  "budget": {
+    "start_day": 0.0,
+    "end_day": 7.0,
+    "n_times": 74,
+    "Mass_balance_dimensionless": 0.45235987625991425,
+    "Mass_balance_percent": 45.23598762599143,
+    "absolute_cumulative_net_imbalance_m2": 144.93683651676102,
+    "cumulative_absolute_instantaneous_residual_m2": 144.93683651676102,
+    "cumulative_absolute_terms_m2": 320.40161854117247,
+    "signed_cumulative_imbalance_m2": -144.93683651676102,
+    "integral_storage_rate_m2": -202.9439739764338,
+    "integral_Q_left_m2": 60.3309808469871,
+    "integral_Q_right_m2": -10.80438020941845,
+    "integral_Q_top_m2": -1.975158200729206e-05,
+    "integral_Q_bed_m2": 8.480556573686119
+  },
+  "spatial_check_passed": true,
+  "time_check_passed": true,
+  "space_checks": [
+    {
+      "day": 0.0,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 1.273548477227654e-07
+    },
+    {
+      "day": 0.07,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 2.9923796672973916e-07
+    },
+    {
+      "day": 0.21,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 1.0495724808557368e-07
+    },
+    {
+      "day": 0.7000000000000001,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 4.739256581224521e-07
+    },
+    {
+      "day": 1.75,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 2.1253553019730773e-07
+    },
+    {
+      "day": 3.5,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 7.999235142859155e-08
+    },
+    {
+      "day": 5.25,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 2.0844946653888756e-07
+    },
+    {
+      "day": 6.666666666666667,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 1.930129049494113e-07
+    },
+    {
+      "day": 6.833333333333334,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 7.964345488728812e-08
+    },
+    {
+      "day": 7.0,
+      "low_order": 8,
+      "high_order": 12,
+      "difference": 1.0020735412446946e-07
+    }
+  ],
+  "time_refinements": [
+    {
+      "prefix_intervals": 32,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 7.0,
+        "n_times": 38,
+        "Mass_balance_dimensionless": 0.4522715104063927,
+        "Mass_balance_percent": 45.22715104063927,
+        "absolute_cumulative_net_imbalance_m2": 144.91464898170625,
+        "cumulative_absolute_instantaneous_residual_m2": 144.91464898170625,
+        "cumulative_absolute_terms_m2": 320.41516135184344,
+        "signed_cumulative_imbalance_m2": -144.91464898170625,
+        "integral_storage_rate_m2": -202.96076702663592,
+        "integral_Q_left_m2": 60.32366021965265,
+        "integral_Q_right_m2": -10.804475901102686,
+        "integral_Q_top_m2": -1.9752518664046516e-05,
+        "integral_Q_bed_m2": 8.5269534788984
+      },
+      "refinement": null
+    },
+    {
+      "prefix_intervals": 64,
+      "budget": {
+        "start_day": 0.0,
+        "end_day": 7.0,
+        "n_times": 74,
+        "Mass_balance_dimensionless": 0.45235987625991425,
+        "Mass_balance_percent": 45.23598762599143,
+        "absolute_cumulative_net_imbalance_m2": 144.93683651676102,
+        "cumulative_absolute_instantaneous_residual_m2": 144.93683651676102,
+        "cumulative_absolute_terms_m2": 320.40161854117247,
+        "signed_cumulative_imbalance_m2": -144.93683651676102,
+        "integral_storage_rate_m2": -202.9439739764338,
+        "integral_Q_left_m2": 60.3309808469871,
+        "integral_Q_right_m2": -10.80438020941845,
+        "integral_Q_top_m2": -1.975158200729206e-05,
+        "integral_Q_bed_m2": 8.480556573686119
+      },
+      "refinement": {
+        "ratio": 8.83658535215659e-05,
+        "numerator": 6.924913536889002e-05,
+        "denominator": 4.2268234263708444e-05,
+        "signed_net": 6.924913536889002e-05
+      }
+    }
+  ],
+  "spatial_order": 12,
+  "root_probes": 64,
+  "extrapolation": true,
+  "source_checkpoint_sha256": "bd530bda722a12f0dc16ccf8b3e0ee2e260f16bfba94b0d3a8e86ed4baa59744",
+  "new_budget_samples": 90
+}

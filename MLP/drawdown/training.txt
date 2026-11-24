@@ -1,0 +1,1842 @@
+D:\Anaconda\envs\DL\python.exe D:\4.14进度\MLP\MLP下降\下降启用浸润线并加速版.py 
+Using device: cuda
+[INFO] Strict pure-MLP baseline: no steady initial field, no physics training strategy.
+[INFO] Auto-scanned training cases: V=5 Vs=[-3.0, -2.5, -2.0, -1.5, -1.0]
+[INFO] Train Vs=[-3.0, -2.0, -1.0]
+[INFO] Val   Vs=[-2.5, -1.5]
+[INFO] Test  Vs=[]
+
+===== 训练集（稀疏采样）=====
+========== 正在加载工况 v = -3.0 m/d 的压力水头数据 ==========
+[INFO] Cached full-field psi snapshots from Excel: 11 day(s), day range [0, 10].
+[INFO] Sparse monitor cache built: 11 day(s), points/day ≈ 132.
+========== 正在加载工况 v = -2.0 m/d 的压力水头数据 ==========
+[INFO] Cached full-field psi snapshots from Excel: 16 day(s), day range [0, 15].
+    [SPARSE] v=-2.0: 16天 → 11天, 选中=[0, 1, 2, 3, 4, 6, 8, 9, 10, 12, 14]
+[INFO] Sparse monitor cache built: 11 day(s), points/day ≈ 133.
+========== 正在加载工况 v = -1.0 m/d 的压力水头数据 ==========
+[INFO] Cached full-field psi snapshots from Excel: 31 day(s), day range [0, 30].
+    [SPARSE] v=-1.0: 31天 → 12天, 选中=[0, 2, 3, 6, 9, 12, 15, 18, 21, 24, 27, 28]
+[INFO] Sparse monitor cache built: 12 day(s), points/day ≈ 133.
+
+===== 验证集（全量数据）=====
+========== 正在加载工况 v = -2.5 m/d 的压力水头数据 ==========
+[INFO] Cached full-field psi snapshots from Excel: 13 day(s), day range [0, 12].
+========== 正在加载工况 v = -1.5 m/d 的压力水头数据 ==========
+[INFO] Cached full-field psi snapshots from Excel: 21 day(s), day range [0, 20].
+
+[INFO] 自动推断全局时间窗口 T_MAX = 30.0 天（train/val/test union）
+
+
+===== 浸润线数据（稀疏采样）=====
+[INFO] Phreatic multi-cache built from folder: V=3 file_used=3 file_skipped=2 total_day_entries=78
+[INFO] Phreatic Vs: [-3.0, -2.0, -1.0]
+    [SPARSE] v=-1.0: 31天 → 12天, 选中=[0, 2, 3, 6, 9, 12, 15, 18, 21, 24, 27, 28]
+    [SPARSE] v=-2.0: 16天 → 11天, 选中=[0, 1, 2, 3, 4, 6, 8, 9, 10, 12, 14]
+[INFO] 浸润线稀疏采样完成: 3个工况, 共34天
+[INFO] Pure MLP supervised training samples: 4508
+[INFO] Phreatic data WILL join training: V=3, total_day_cache=34, w_phreatic=1.000
+[INFO] Pure MLP supervised validation scenarios: [-2.5, -1.5]
+[INFO] Logging every 200 epochs; validating every 600 epochs; early stop patience = 10 validations.
+Ep     1 train_total=4.3882e+02 field_mse=4.3387e+02 phreatic=4.9506e+00 val_score=2.4051e+01 | v=-2.5 d=0 MAE=2.483e+01 ; v=-2.5 d=1 MAE=2.469e+01 ; v=-2.5 d=6 MAE=2.391e+01 ; v=-2.5 d=11 MAE=2.314e+01 ; v=-1.5 d=0 MAE=2.476e+01 ; v=-1.5 d=2 MAE=2.456e+01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep   200 train_total=1.2021e+01 field_mse=1.0315e+01 phreatic=1.7066e+00
+Ep   400 train_total=7.5484e+00 field_mse=7.1428e+00 phreatic=4.0560e-01
+Ep   600 train_total=6.9501e+00 field_mse=6.1655e+00 phreatic=7.8469e-01 val_score=1.9928e+00 | v=-2.5 d=0 MAE=2.166e+00 ; v=-2.5 d=1 MAE=2.030e+00 ; v=-2.5 d=6 MAE=1.847e+00 ; v=-2.5 d=11 MAE=2.101e+00 ; v=-1.5 d=0 MAE=1.952e+00 ; v=-1.5 d=2 MAE=1.920e+00 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep   800 train_total=7.3157e+00 field_mse=6.7845e+00 phreatic=5.3128e-01
+Ep  1000 train_total=5.4279e+00 field_mse=4.7327e+00 phreatic=6.9520e-01
+Ep  1200 train_total=5.4597e+00 field_mse=5.0392e+00 phreatic=4.2057e-01 val_score=1.6398e+00 | v=-2.5 d=0 MAE=1.769e+00 ; v=-2.5 d=1 MAE=1.695e+00 ; v=-2.5 d=6 MAE=1.492e+00 ; v=-2.5 d=11 MAE=1.676e+00 ; v=-1.5 d=0 MAE=1.657e+00 ; v=-1.5 d=2 MAE=1.547e+00 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  1400 train_total=3.7691e+00 field_mse=3.4469e+00 phreatic=3.2215e-01
+Ep  1600 train_total=3.1003e+00 field_mse=2.8533e+00 phreatic=2.4697e-01
+Ep  1800 train_total=3.0722e+00 field_mse=2.7808e+00 phreatic=2.9143e-01 val_score=1.1876e+00 | v=-2.5 d=0 MAE=1.332e+00 ; v=-2.5 d=1 MAE=1.242e+00 ; v=-2.5 d=6 MAE=1.009e+00 ; v=-2.5 d=11 MAE=1.330e+00 ; v=-1.5 d=0 MAE=1.239e+00 ; v=-1.5 d=2 MAE=1.040e+00 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  2000 train_total=2.3028e+00 field_mse=1.9330e+00 phreatic=3.6976e-01
+Ep  2200 train_total=2.5319e+00 field_mse=2.2231e+00 phreatic=3.0876e-01
+Ep  2400 train_total=1.9269e+00 field_mse=1.7086e+00 phreatic=2.1837e-01 val_score=9.9479e-01 | v=-2.5 d=0 MAE=1.174e+00 ; v=-2.5 d=1 MAE=1.099e+00 ; v=-2.5 d=6 MAE=9.276e-01 ; v=-2.5 d=11 MAE=1.068e+00 ; v=-1.5 d=0 MAE=1.059e+00 ; v=-1.5 d=2 MAE=9.283e-01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  2600 train_total=1.7719e+00 field_mse=1.6890e+00 phreatic=8.2866e-02
+Ep  2800 train_total=3.3299e+00 field_mse=2.3343e+00 phreatic=9.9561e-01
+Ep  3000 train_total=1.9030e+00 field_mse=1.4095e+00 phreatic=4.9344e-01 val_score=9.5040e-01 | v=-2.5 d=0 MAE=1.165e+00 ; v=-2.5 d=1 MAE=1.040e+00 ; v=-2.5 d=6 MAE=8.179e-01 ; v=-2.5 d=11 MAE=9.883e-01 ; v=-1.5 d=0 MAE=1.047e+00 ; v=-1.5 d=2 MAE=8.765e-01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  3200 train_total=2.9818e+00 field_mse=2.1545e+00 phreatic=8.2728e-01
+Ep  3400 train_total=1.5657e+00 field_mse=1.3620e+00 phreatic=2.0368e-01
+Ep  3600 train_total=2.1561e+00 field_mse=1.7005e+00 phreatic=4.5555e-01 val_score=9.2141e-01 | v=-2.5 d=0 MAE=1.155e+00 ; v=-2.5 d=1 MAE=1.006e+00 ; v=-2.5 d=6 MAE=6.539e-01 ; v=-2.5 d=11 MAE=9.037e-01 ; v=-1.5 d=0 MAE=1.126e+00 ; v=-1.5 d=2 MAE=8.754e-01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  3800 train_total=2.3992e+00 field_mse=1.6045e+00 phreatic=7.9469e-01
+Ep  4000 train_total=1.8549e+00 field_mse=1.4986e+00 phreatic=3.5627e-01
+Ep  4200 train_total=1.4531e+00 field_mse=1.3333e+00 phreatic=1.1984e-01 val_score=8.4553e-01 | v=-2.5 d=0 MAE=9.853e-01 ; v=-2.5 d=1 MAE=9.531e-01 ; v=-2.5 d=6 MAE=8.826e-01 ; v=-2.5 d=11 MAE=9.344e-01 ; v=-1.5 d=0 MAE=7.798e-01 ; v=-1.5 d=2 MAE=7.310e-01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  4400 train_total=1.6569e+00 field_mse=1.3813e+00 phreatic=2.7563e-01
+Ep  4600 train_total=2.2247e+00 field_mse=1.8828e+00 phreatic=3.4188e-01
+Ep  4800 train_total=1.2378e+00 field_mse=1.1657e+00 phreatic=7.2172e-02 val_score=8.2245e-01 | v=-2.5 d=0 MAE=1.055e+00 ; v=-2.5 d=1 MAE=9.335e-01 ; v=-2.5 d=6 MAE=6.930e-01 ; v=-2.5 d=11 MAE=8.200e-01 ; v=-1.5 d=0 MAE=1.002e+00 ; v=-1.5 d=2 MAE=7.699e-01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  5000 train_total=1.5148e+00 field_mse=1.3865e+00 phreatic=1.2833e-01
+Ep  5200 train_total=1.6050e+00 field_mse=1.3185e+00 phreatic=2.8651e-01
+Ep  5400 train_total=2.2462e+00 field_mse=1.5329e+00 phreatic=7.1332e-01 val_score=9.9885e-01 | v=-2.5 d=0 MAE=1.482e+00 ; v=-2.5 d=1 MAE=1.263e+00 ; v=-2.5 d=6 MAE=6.224e-01 ; v=-2.5 d=11 MAE=9.083e-01 ; v=-1.5 d=0 MAE=1.309e+00 ; v=-1.5 d=2 MAE=9.837e-01 | no_improve=1/10
+Ep  5600 train_total=1.2800e+00 field_mse=1.0767e+00 phreatic=2.0329e-01
+Ep  5800 train_total=2.1641e+00 field_mse=1.6704e+00 phreatic=4.9371e-01
+Ep  6000 train_total=1.0532e+00 field_mse=1.0153e+00 phreatic=3.7890e-02 val_score=7.3454e-01 | v=-2.5 d=0 MAE=8.846e-01 ; v=-2.5 d=1 MAE=7.947e-01 ; v=-2.5 d=6 MAE=6.813e-01 ; v=-2.5 d=11 MAE=8.143e-01 ; v=-1.5 d=0 MAE=7.155e-01 ; v=-1.5 d=2 MAE=6.749e-01 | saved=D:\4.14进度\MLP\MLP下降\checkpoints\best_route1.pt
+Ep  6200 train_total=1.5766e+00 field_mse=1.1688e+00 phreatic=4.0782e-01
+Ep  6400 train_total=1.2666e+00 field_mse=1.0195e+00 phreatic=2.4707e-01
+Ep  6600 train_total=1.2460e+00 field_mse=1.0557e+00 phreatic=1.9026e-01 val_score=7.9337e-01 | v=-2.5 d=0 MAE=1.030e+00 ; v=-2.5 d=1 MAE=8.894e-01 ; v=-2.5 d=6 MAE=5.842e-01 ; v=-2.5 d=11 MAE=8.636e-01 ; v=-1.5 d=0 MAE=7.564e-01 ; v=-1.5 d=2 MAE=6.350e-01 | no_improve=1/10
+Ep  6800 train_total=1.4136e+00 field_mse=1.1879e+00 phreatic=2.2571e-01
+Ep  7000 train_total=1.0634e+00 field_mse=1.0224e+00 phreatic=4.0984e-02
+Ep  7200 train_total=1.6042e+00 field_mse=1.3808e+00 phreatic=2.2338e-01 val_score=9.7313e-01 | v=-2.5 d=0 MAE=1.029e+00 ; v=-2.5 d=1 MAE=8.878e-01 ; v=-2.5 d=6 MAE=6.462e-01 ; v=-2.5 d=11 MAE=1.004e+00 ; v=-1.5 d=0 MAE=1.328e+00 ; v=-1.5 d=2 MAE=1.057e+00 | no_improve=2/10
+Ep  7400 train_total=1.4939e+00 field_mse=1.2109e+00 phreatic=2.8297e-01
+Ep  7600 train_total=1.5490e+00 field_mse=1.1297e+00 phreatic=4.1926e-01
+Ep  7800 train_total=2.3422e+00 field_mse=1.8593e+00 phreatic=4.8286e-01 val_score=9.3663e-01 | v=-2.5 d=0 MAE=1.140e+00 ; v=-2.5 d=1 MAE=9.665e-01 ; v=-2.5 d=6 MAE=6.029e-01 ; v=-2.5 d=11 MAE=9.147e-01 ; v=-1.5 d=0 MAE=1.189e+00 ; v=-1.5 d=2 MAE=9.471e-01 | no_improve=3/10
+Ep  8000 train_total=1.1469e+00 field_mse=9.7846e-01 phreatic=1.6848e-01
+Ep  8200 train_total=1.0498e+00 field_mse=9.7189e-01 phreatic=7.7870e-02
+Ep  8400 train_total=1.0578e+00 field_mse=9.8092e-01 phreatic=7.6890e-02 val_score=8.3260e-01 | v=-2.5 d=0 MAE=1.032e+00 ; v=-2.5 d=1 MAE=8.773e-01 ; v=-2.5 d=6 MAE=5.702e-01 ; v=-2.5 d=11 MAE=8.243e-01 ; v=-1.5 d=0 MAE=9.645e-01 ; v=-1.5 d=2 MAE=7.632e-01 | no_improve=4/10
+Ep  8600 train_total=2.0951e+00 field_mse=1.2517e+00 phreatic=8.4338e-01
+Ep  8800 train_total=1.5918e+00 field_mse=9.7939e-01 phreatic=6.1240e-01
+Ep  9000 train_total=9.4416e-01 field_mse=8.7849e-01 phreatic=6.5676e-02 val_score=8.2902e-01 | v=-2.5 d=0 MAE=9.469e-01 ; v=-2.5 d=1 MAE=8.049e-01 ; v=-2.5 d=6 MAE=5.808e-01 ; v=-2.5 d=11 MAE=9.165e-01 ; v=-1.5 d=0 MAE=9.338e-01 ; v=-1.5 d=2 MAE=7.460e-01 | no_improve=5/10
+Ep  9200 train_total=1.4674e+00 field_mse=1.1765e+00 phreatic=2.9096e-01
+Ep  9400 train_total=9.6647e-01 field_mse=8.9634e-01 phreatic=7.0135e-02
+Ep  9600 train_total=1.2786e+00 field_mse=8.8449e-01 phreatic=3.9414e-01 val_score=7.5041e-01 | v=-2.5 d=0 MAE=8.801e-01 ; v=-2.5 d=1 MAE=7.967e-01 ; v=-2.5 d=6 MAE=5.957e-01 ; v=-2.5 d=11 MAE=7.423e-01 ; v=-1.5 d=0 MAE=7.716e-01 ; v=-1.5 d=2 MAE=7.114e-01 | no_improve=6/10
+Ep  9800 train_total=9.4342e-01 field_mse=8.7265e-01 phreatic=7.0764e-02
+Ep 10000 train_total=9.3740e-01 field_mse=9.0372e-01 phreatic=3.3679e-02
+Ep 10200 train_total=9.3347e-01 field_mse=8.7462e-01 phreatic=5.8848e-02 val_score=1.2287e+00 | v=-2.5 d=0 MAE=1.714e+00 ; v=-2.5 d=1 MAE=1.516e+00 ; v=-2.5 d=6 MAE=9.055e-01 ; v=-2.5 d=11 MAE=1.024e+00 ; v=-1.5 d=0 MAE=1.498e+00 ; v=-1.5 d=2 MAE=1.236e+00 | no_improve=7/10
+Ep 10400 train_total=1.0676e+00 field_mse=9.7317e-01 phreatic=9.4449e-02
+Ep 10600 train_total=1.1690e+00 field_mse=8.2522e-01 phreatic=3.4380e-01
+Ep 10800 train_total=9.2250e-01 field_mse=7.6394e-01 phreatic=1.5856e-01 val_score=8.2447e-01 | v=-2.5 d=0 MAE=1.089e+00 ; v=-2.5 d=1 MAE=9.353e-01 ; v=-2.5 d=6 MAE=6.399e-01 ; v=-2.5 d=11 MAE=8.392e-01 ; v=-1.5 d=0 MAE=8.704e-01 ; v=-1.5 d=2 MAE=7.361e-01 | no_improve=8/10
+Ep 11000 train_total=9.2287e-01 field_mse=8.3452e-01 phreatic=8.8359e-02
+Ep 11200 train_total=1.7335e+00 field_mse=1.4448e+00 phreatic=2.8871e-01
+Ep 11400 train_total=1.2588e+00 field_mse=9.9065e-01 phreatic=2.6816e-01 val_score=9.4973e-01 | v=-2.5 d=0 MAE=1.054e+00 ; v=-2.5 d=1 MAE=9.107e-01 ; v=-2.5 d=6 MAE=6.758e-01 ; v=-2.5 d=11 MAE=9.580e-01 ; v=-1.5 d=0 MAE=1.162e+00 ; v=-1.5 d=2 MAE=9.526e-01 | no_improve=9/10
+Ep 11600 train_total=9.8156e-01 field_mse=9.7186e-01 phreatic=9.7037e-03
+Ep 11800 train_total=9.5996e-01 field_mse=7.9245e-01 phreatic=1.6751e-01
+Ep 12000 train_total=1.1621e+00 field_mse=8.0071e-01 phreatic=3.6141e-01 val_score=8.4243e-01 | v=-2.5 d=0 MAE=9.047e-01 ; v=-2.5 d=1 MAE=7.924e-01 ; v=-2.5 d=6 MAE=7.204e-01 ; v=-2.5 d=11 MAE=1.007e+00 ; v=-1.5 d=0 MAE=8.846e-01 ; v=-1.5 d=2 MAE=7.686e-01 | no_improve=10/10
+[INFO] Early stopping triggered at epoch 12000. Best val_score=7.3454e-01.
+[INFO] Restored best checkpoint: score=7.3454e-01 @Ep6000
+
+[OK] 纯MLP多工况（训练集）联合训练结束。下面开始对未见工况做预测。
+
+[INFO] Found phreatic files: 47
+[INFO] Found pressure case dirs: 41
+[INFO] Matched prediction cases (will run): 41  Cases=[('drawdown', 0.8), ('drawdown', 1.1), ('drawdown', 1.2), ('drawdown', 1.3), ('drawdown', 1.4), ('drawdown', 1.6), ('drawdown', 1.7), ('drawdown', 1.8), ('drawdown', 1.9), ('drawdown', 2.1), ('drawdown', 2.2), ('drawdown', 2.3), ('drawdown', 2.4), ('drawdown', 2.6), ('drawdown', 2.7), ('drawdown', 2.8), ('drawdown', 2.9), ('drawdown', 3.1), ('drawdown', 3.2), ('drawdown', 3.3), ('drawdown', 3.4), ('drawdown', 3.5), ('drawdown', 3.6), ('drawdown', 3.7), ('drawdown', 3.8), ('drawdown', 3.9), ('drawdown', 4.0), ('drawdown', 4.1), ('drawdown', 4.2), ('drawdown', 4.3), ('drawdown', 4.4), ('drawdown', 4.5), ('drawdown', 4.6), ('drawdown', 4.7), ('drawdown', 4.8), ('drawdown', 4.9), ('drawdown', 5.0), ('drawdown', 5.3), ('drawdown', 5.5), ('drawdown', 5.7), ('drawdown', 5.9)]
+[WARN] These phreatic files have NO pressure folder: [('drawdown', 1.0), ('drawdown', 1.5), ('drawdown', 2.0), ('drawdown', 2.5), ('drawdown', 3.0), ('drawdown', 5.1)]
+
+================================================================================
+[CASE] 库水位下降0.8md
+       signed_v    = -0.8
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降0.8.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降0.8md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况
+[INFO] Drawdown day cap = floor(30/0.8) = 37
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=69)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=38)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=8.2475e-01 RMSE=1.4339e+00 MAX=8.1131e+00 R2=0.9973
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.7284e-01 RMSE=1.3486e+00 MAX=7.8206e+00 R2=0.9976
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.4015e-01 RMSE=1.2729e+00 MAX=7.5328e+00 R2=0.9978
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.1795e-01 RMSE=1.2053e+00 MAX=7.2509e+00 R2=0.9981
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0168e-01 RMSE=1.1448e+00 MAX=6.9761e+00 R2=0.9982
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.8509e-01 RMSE=1.0907e+00 MAX=6.7097e+00 R2=0.9984
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.6853e-01 RMSE=1.0424e+00 MAX=6.4528e+00 R2=0.9985
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.5214e-01 RMSE=9.9922e-01 MAX=6.2066e+00 R2=0.9986
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.3755e-01 RMSE=9.6102e-01 MAX=5.9721e+00 R2=0.9987
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.2660e-01 RMSE=9.2804e-01 MAX=5.7503e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.2128e-01 RMSE=8.9987e-01 MAX=5.5423e+00 R2=0.9989
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.1987e-01 RMSE=8.7685e-01 MAX=5.3490e+00 R2=0.9989
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.2063e-01 RMSE=8.5942e-01 MAX=5.1712e+00 R2=0.9990
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.2296e-01 RMSE=8.4744e-01 MAX=5.0097e+00 R2=0.9990
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=6.2722e-01 RMSE=8.4083e-01 MAX=4.8654e+00 R2=0.9990
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=6.3335e-01 RMSE=8.3974e-01 MAX=4.7389e+00 R2=0.9990
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=6.4160e-01 RMSE=8.4381e-01 MAX=4.6310e+00 R2=0.9990
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=6.5257e-01 RMSE=8.5243e-01 MAX=4.5422e+00 R2=0.9990
+[PRESS] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=6.6568e-01 RMSE=8.6536e-01 MAX=4.4731e+00 R2=0.9990
+[PRESS] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day19_with_pred.xlsx | MAE=6.8180e-01 RMSE=8.8210e-01 MAX=4.4244e+00 R2=0.9989
+[PRESS] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day20_with_pred.xlsx | MAE=7.0069e-01 RMSE=9.0226e-01 MAX=4.3965e+00 R2=0.9989
+[PRESS] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day21_with_pred.xlsx | MAE=7.2482e-01 RMSE=9.2572e-01 MAX=4.3898e+00 R2=0.9988
+[PRESS] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day22_with_pred.xlsx | MAE=7.5354e-01 RMSE=9.5262e-01 MAX=4.5856e+00 R2=0.9987
+[PRESS] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day23_with_pred.xlsx | MAE=7.8586e-01 RMSE=9.8341e-01 MAX=4.8382e+00 R2=0.9986
+[PRESS] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day24_with_pred.xlsx | MAE=8.2116e-01 RMSE=1.0189e+00 MAX=5.0922e+00 R2=0.9985
+[PRESS] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day25_with_pred.xlsx | MAE=8.5923e-01 RMSE=1.0601e+00 MAX=5.3465e+00 R2=0.9984
+[PRESS] Day 26 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day26_with_pred.xlsx | MAE=9.0107e-01 RMSE=1.1087e+00 MAX=5.6002e+00 R2=0.9983
+[PRESS] Day 27 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day27_with_pred.xlsx | MAE=9.4760e-01 RMSE=1.1663e+00 MAX=5.8523e+00 R2=0.9981
+[PRESS] Day 28 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day28_with_pred.xlsx | MAE=1.0012e+00 RMSE=1.2347e+00 MAX=6.1018e+00 R2=0.9978
+[PRESS] Day 29 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day29_with_pred.xlsx | MAE=1.0636e+00 RMSE=1.3159e+00 MAX=6.3479e+00 R2=0.9975
+[PRESS] Day 30 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day30_with_pred.xlsx | MAE=1.1383e+00 RMSE=1.4113e+00 MAX=6.5900e+00 R2=0.9971
+[PRESS] Day 31 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day31_with_pred.xlsx | MAE=1.1321e+00 RMSE=1.4006e+00 MAX=6.5842e+00 R2=0.9972
+[PRESS] Day 32 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day32_with_pred.xlsx | MAE=1.1348e+00 RMSE=1.4027e+00 MAX=6.5785e+00 R2=0.9972
+[PRESS] Day 33 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day33_with_pred.xlsx | MAE=1.1455e+00 RMSE=1.4173e+00 MAX=6.5730e+00 R2=0.9971
+[PRESS] Day 34 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day34_with_pred.xlsx | MAE=1.1639e+00 RMSE=1.4441e+00 MAX=6.5674e+00 R2=0.9970
+[PRESS] Day 35 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day35_with_pred.xlsx | MAE=1.1893e+00 RMSE=1.4813e+00 MAX=6.5620e+00 R2=0.9968
+[PRESS] Day 36 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day36_with_pred.xlsx | MAE=1.2216e+00 RMSE=1.5277e+00 MAX=6.8422e+00 R2=0.9966
+[PRESS] Day 37 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\压力水头预测\Day37_with_pred.xlsx | MAE=1.2606e+00 RMSE=1.5830e+00 MAX=7.6422e+00 R2=0.9964
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day17_psi_phreatic.png
+[PHRE] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[FIG ] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day18_psi_phreatic.png
+[PHRE] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day19.xlsx
+[FIG ] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day19_psi_phreatic.png
+[PHRE] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day20.xlsx
+[FIG ] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day20_psi_phreatic.png
+[PHRE] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day21.xlsx
+[FIG ] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day21_psi_phreatic.png
+[PHRE] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day22.xlsx
+[FIG ] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day22_psi_phreatic.png
+[PHRE] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day23.xlsx
+[FIG ] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day23_psi_phreatic.png
+[PHRE] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day24.xlsx
+[FIG ] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day24_psi_phreatic.png
+[PHRE] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day25.xlsx
+[FIG ] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day25_psi_phreatic.png
+[PHRE] Day 26 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day26.xlsx
+[FIG ] Day 26 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day26_psi_phreatic.png
+[PHRE] Day 27 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day27.xlsx
+[FIG ] Day 27 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day27_psi_phreatic.png
+[PHRE] Day 28 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day28.xlsx
+[FIG ] Day 28 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day28_psi_phreatic.png
+[PHRE] Day 29 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day29.xlsx
+[FIG ] Day 29 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day29_psi_phreatic.png
+[PHRE] Day 30 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day30.xlsx
+[FIG ] Day 30 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day30_psi_phreatic.png
+[PHRE] Day 31 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day31.xlsx
+[FIG ] Day 31 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day31_psi_phreatic.png
+[PHRE] Day 32 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day32.xlsx
+[FIG ] Day 32 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day32_psi_phreatic.png
+[PHRE] Day 33 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day33.xlsx
+[FIG ] Day 33 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day33_psi_phreatic.png
+[PHRE] Day 34 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day34.xlsx
+[FIG ] Day 34 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day34_psi_phreatic.png
+[PHRE] Day 35 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day35.xlsx
+[FIG ] Day 35 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day35_psi_phreatic.png
+[PHRE] Day 36 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day36.xlsx
+[FIG ] Day 36 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day36_psi_phreatic.png
+[PHRE] Day 37 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\浸润线预测\PRED_phreatic_Day37.xlsx
+[FIG ] Day 37 -> D:\4.14进度\MLP\MLP下降\库水位下降0.8md预测情况\figures\Day37_psi_phreatic.png
+[DONE] case 库水位下降0.8md finished.
+
+================================================================================
+[CASE] 库水位下降1.1md
+       signed_v    = -1.1
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.1.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.1md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况
+[INFO] Drawdown day cap = floor(30/1.1) = 27
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=51)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=28)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.4049e-01 RMSE=1.2903e+00 MAX=7.5132e+00 R2=0.9978
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.9388e-01 RMSE=1.2160e+00 MAX=7.2488e+00 R2=0.9980
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.8585e-01 RMSE=1.1551e+00 MAX=6.9884e+00 R2=0.9982
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.8830e-01 RMSE=1.1050e+00 MAX=6.7332e+00 R2=0.9984
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9110e-01 RMSE=1.0633e+00 MAX=6.4844e+00 R2=0.9985
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.9065e-01 RMSE=1.0279e+00 MAX=6.2434e+00 R2=0.9986
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.8682e-01 RMSE=9.9665e-01 MAX=6.0111e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.7916e-01 RMSE=9.6872e-01 MAX=5.7889e+00 R2=0.9987
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.6875e-01 RMSE=9.4305e-01 MAX=5.5777e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.5704e-01 RMSE=9.1925e-01 MAX=5.3786e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.4582e-01 RMSE=8.9757e-01 MAX=5.1926e+00 R2=0.9989
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.3619e-01 RMSE=8.7807e-01 MAX=5.0206e+00 R2=0.9989
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.2800e-01 RMSE=8.6166e-01 MAX=4.8636e+00 R2=0.9990
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.2212e-01 RMSE=8.4898e-01 MAX=4.7223e+00 R2=0.9990
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=6.1836e-01 RMSE=8.4086e-01 MAX=4.5975e+00 R2=0.9990
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=6.1742e-01 RMSE=8.3782e-01 MAX=4.4900e+00 R2=0.9990
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=6.2000e-01 RMSE=8.4070e-01 MAX=4.4004e+00 R2=0.9990
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=6.2558e-01 RMSE=8.4931e-01 MAX=4.3295e+00 R2=0.9990
+[PRESS] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=6.3484e-01 RMSE=8.6401e-01 MAX=4.5162e+00 R2=0.9990
+[PRESS] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day19_with_pred.xlsx | MAE=6.4746e-01 RMSE=8.8408e-01 MAX=4.7823e+00 R2=0.9989
+[PRESS] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day20_with_pred.xlsx | MAE=6.6338e-01 RMSE=9.0882e-01 MAX=5.0499e+00 R2=0.9988
+[PRESS] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day21_with_pred.xlsx | MAE=6.8287e-01 RMSE=9.3915e-01 MAX=5.3181e+00 R2=0.9988
+[PRESS] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day22_with_pred.xlsx | MAE=7.0605e-01 RMSE=9.7278e-01 MAX=5.5856e+00 R2=0.9987
+[PRESS] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day23_with_pred.xlsx | MAE=7.3555e-01 RMSE=1.0107e+00 MAX=5.8514e+00 R2=0.9985
+[PRESS] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day24_with_pred.xlsx | MAE=7.6988e-01 RMSE=1.0526e+00 MAX=6.1142e+00 R2=0.9984
+[PRESS] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day25_with_pred.xlsx | MAE=8.0673e-01 RMSE=1.0977e+00 MAX=6.3729e+00 R2=0.9983
+[PRESS] Day 26 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day26_with_pred.xlsx | MAE=8.4740e-01 RMSE=1.1488e+00 MAX=6.6266e+00 R2=0.9981
+[PRESS] Day 27 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\压力水头预测\Day27_with_pred.xlsx | MAE=8.9172e-01 RMSE=1.2050e+00 MAX=6.8740e+00 R2=0.9979
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day17_psi_phreatic.png
+[PHRE] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[FIG ] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day18_psi_phreatic.png
+[PHRE] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day19.xlsx
+[FIG ] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day19_psi_phreatic.png
+[PHRE] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day20.xlsx
+[FIG ] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day20_psi_phreatic.png
+[PHRE] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day21.xlsx
+[FIG ] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day21_psi_phreatic.png
+[PHRE] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day22.xlsx
+[FIG ] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day22_psi_phreatic.png
+[PHRE] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day23.xlsx
+[FIG ] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day23_psi_phreatic.png
+[PHRE] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day24.xlsx
+[FIG ] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day24_psi_phreatic.png
+[PHRE] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day25.xlsx
+[FIG ] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day25_psi_phreatic.png
+[PHRE] Day 26 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day26.xlsx
+[FIG ] Day 26 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day26_psi_phreatic.png
+[PHRE] Day 27 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\浸润线预测\PRED_phreatic_Day27.xlsx
+[FIG ] Day 27 -> D:\4.14进度\MLP\MLP下降\库水位下降1.1md预测情况\figures\Day27_psi_phreatic.png
+[DONE] case 库水位下降1.1md finished.
+
+================================================================================
+[CASE] 库水位下降1.2md
+       signed_v    = -1.2
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.2.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.2md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况
+[INFO] Drawdown day cap = floor(30/1.2) = 25
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=46)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=26)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.2388e-01 RMSE=1.2577e+00 MAX=7.3259e+00 R2=0.9979
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.8207e-01 RMSE=1.1860e+00 MAX=7.0713e+00 R2=0.9981
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.7916e-01 RMSE=1.1295e+00 MAX=6.8204e+00 R2=0.9983
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.8613e-01 RMSE=1.0846e+00 MAX=6.5746e+00 R2=0.9984
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9301e-01 RMSE=1.0487e+00 MAX=6.3350e+00 R2=0.9985
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.9632e-01 RMSE=1.0183e+00 MAX=6.1028e+00 R2=0.9986
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.9501e-01 RMSE=9.9163e-01 MAX=5.8792e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.8806e-01 RMSE=9.6639e-01 MAX=5.6654e+00 R2=0.9987
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.7735e-01 RMSE=9.4191e-01 MAX=5.4624e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.6313e-01 RMSE=9.1744e-01 MAX=5.2713e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.4750e-01 RMSE=8.9303e-01 MAX=5.0931e+00 R2=0.9989
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.3158e-01 RMSE=8.6908e-01 MAX=4.9286e+00 R2=0.9990
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.1591e-01 RMSE=8.4649e-01 MAX=4.7789e+00 R2=0.9990
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.0139e-01 RMSE=8.2630e-01 MAX=4.6447e+00 R2=0.9990
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=5.8850e-01 RMSE=8.1000e-01 MAX=4.5268e+00 R2=0.9991
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=5.7902e-01 RMSE=7.9875e-01 MAX=4.4259e+00 R2=0.9991
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=5.7373e-01 RMSE=7.9379e-01 MAX=4.3428e+00 R2=0.9991
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=5.7397e-01 RMSE=7.9610e-01 MAX=4.5315e+00 R2=0.9991
+[PRESS] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=5.8067e-01 RMSE=8.0613e-01 MAX=4.8048e+00 R2=0.9991
+[PRESS] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day19_with_pred.xlsx | MAE=5.9321e-01 RMSE=8.2397e-01 MAX=5.0793e+00 R2=0.9990
+[PRESS] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day20_with_pred.xlsx | MAE=6.1038e-01 RMSE=8.4935e-01 MAX=5.3542e+00 R2=0.9990
+[PRESS] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day21_with_pred.xlsx | MAE=6.3216e-01 RMSE=8.8163e-01 MAX=5.6282e+00 R2=0.9989
+[PRESS] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day22_with_pred.xlsx | MAE=6.5879e-01 RMSE=9.2025e-01 MAX=5.9002e+00 R2=0.9988
+[PRESS] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day23_with_pred.xlsx | MAE=6.9307e-01 RMSE=9.6450e-01 MAX=6.1690e+00 R2=0.9987
+[PRESS] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day24_with_pred.xlsx | MAE=7.3212e-01 RMSE=1.0139e+00 MAX=6.4333e+00 R2=0.9985
+[PRESS] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\压力水头预测\Day25_with_pred.xlsx | MAE=7.7408e-01 RMSE=1.0682e+00 MAX=6.6921e+00 R2=0.9984
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day17_psi_phreatic.png
+[PHRE] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[FIG ] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day18_psi_phreatic.png
+[PHRE] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day19.xlsx
+[FIG ] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day19_psi_phreatic.png
+[PHRE] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day20.xlsx
+[FIG ] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day20_psi_phreatic.png
+[PHRE] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day21.xlsx
+[FIG ] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day21_psi_phreatic.png
+[PHRE] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day22.xlsx
+[FIG ] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day22_psi_phreatic.png
+[PHRE] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day23.xlsx
+[FIG ] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day23_psi_phreatic.png
+[PHRE] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day24.xlsx
+[FIG ] Day 24 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day24_psi_phreatic.png
+[PHRE] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\浸润线预测\PRED_phreatic_Day25.xlsx
+[FIG ] Day 25 -> D:\4.14进度\MLP\MLP下降\库水位下降1.2md预测情况\figures\Day25_psi_phreatic.png
+[DONE] case 库水位下降1.2md finished.
+
+================================================================================
+[CASE] 库水位下降1.3md
+       signed_v    = -1.3
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.3.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.3md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况
+[INFO] Drawdown day cap = floor(30/1.3) = 23
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=41)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=24)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.1471e-01 RMSE=1.2331e+00 MAX=7.1455e+00 R2=0.9980
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.7619e-01 RMSE=1.1616e+00 MAX=6.9008e+00 R2=0.9982
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.7528e-01 RMSE=1.1072e+00 MAX=6.6596e+00 R2=0.9984
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.8474e-01 RMSE=1.0656e+00 MAX=6.4233e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9507e-01 RMSE=1.0337e+00 MAX=6.1930e+00 R2=0.9986
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.0106e-01 RMSE=1.0074e+00 MAX=5.9700e+00 R2=0.9986
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.0233e-01 RMSE=9.8467e-01 MAX=5.7553e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.9766e-01 RMSE=9.6279e-01 MAX=5.5501e+00 R2=0.9987
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.8766e-01 RMSE=9.4121e-01 MAX=5.3556e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.7299e-01 RMSE=9.1870e-01 MAX=5.1726e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.5517e-01 RMSE=8.9576e-01 MAX=5.0023e+00 R2=0.9989
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.3640e-01 RMSE=8.7284e-01 MAX=4.8456e+00 R2=0.9989
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.1750e-01 RMSE=8.5095e-01 MAX=4.7034e+00 R2=0.9990
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=5.9977e-01 RMSE=8.3167e-01 MAX=4.5764e+00 R2=0.9990
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=5.8439e-01 RMSE=8.1641e-01 MAX=4.4655e+00 R2=0.9991
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=5.7296e-01 RMSE=8.0700e-01 MAX=4.3714e+00 R2=0.9991
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=5.6767e-01 RMSE=8.0480e-01 MAX=4.5296e+00 R2=0.9991
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=5.7209e-01 RMSE=8.1103e-01 MAX=4.8113e+00 R2=0.9991
+[PRESS] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=5.8381e-01 RMSE=8.2614e-01 MAX=5.0940e+00 R2=0.9990
+[PRESS] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day19_with_pred.xlsx | MAE=6.0045e-01 RMSE=8.5020e-01 MAX=5.3767e+00 R2=0.9990
+[PRESS] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day20_with_pred.xlsx | MAE=6.2245e-01 RMSE=8.8264e-01 MAX=5.6583e+00 R2=0.9989
+[PRESS] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day21_with_pred.xlsx | MAE=6.4807e-01 RMSE=9.2254e-01 MAX=5.9377e+00 R2=0.9988
+[PRESS] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day22_with_pred.xlsx | MAE=6.7727e-01 RMSE=9.6913e-01 MAX=6.2136e+00 R2=0.9986
+[PRESS] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\压力水头预测\Day23_with_pred.xlsx | MAE=7.1258e-01 RMSE=1.0210e+00 MAX=6.4848e+00 R2=0.9985
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day17_psi_phreatic.png
+[PHRE] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[FIG ] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day18_psi_phreatic.png
+[PHRE] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day19.xlsx
+[FIG ] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day19_psi_phreatic.png
+[PHRE] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day20.xlsx
+[FIG ] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day20_psi_phreatic.png
+[PHRE] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day21.xlsx
+[FIG ] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day21_psi_phreatic.png
+[PHRE] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day22.xlsx
+[FIG ] Day 22 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day22_psi_phreatic.png
+[PHRE] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\浸润线预测\PRED_phreatic_Day23.xlsx
+[FIG ] Day 23 -> D:\4.14进度\MLP\MLP下降\库水位下降1.3md预测情况\figures\Day23_psi_phreatic.png
+[DONE] case 库水位下降1.3md finished.
+
+================================================================================
+[CASE] 库水位下降1.4md
+       signed_v    = -1.4
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.4.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.4md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况
+[INFO] Drawdown day cap = floor(30/1.4) = 21
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=39)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=22)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.1243e-01 RMSE=1.2162e+00 MAX=6.9721e+00 R2=0.9980
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.7477e-01 RMSE=1.1437e+00 MAX=6.7375e+00 R2=0.9983
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.7402e-01 RMSE=1.0899e+00 MAX=6.5062e+00 R2=0.9984
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.8510e-01 RMSE=1.0505e+00 MAX=6.2796e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9730e-01 RMSE=1.0213e+00 MAX=6.0588e+00 R2=0.9986
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.0584e-01 RMSE=9.9826e-01 MAX=5.8451e+00 R2=0.9986
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.0939e-01 RMSE=9.7851e-01 MAX=5.6395e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.0603e-01 RMSE=9.5982e-01 MAX=5.4431e+00 R2=0.9987
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.9636e-01 RMSE=9.4045e-01 MAX=5.2572e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.8120e-01 RMSE=9.2039e-01 MAX=5.0826e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.6154e-01 RMSE=8.9909e-01 MAX=4.9205e+00 R2=0.9989
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.3984e-01 RMSE=8.7798e-01 MAX=4.7717e+00 R2=0.9989
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.1826e-01 RMSE=8.5803e-01 MAX=4.6371e+00 R2=0.9990
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=5.9810e-01 RMSE=8.4106e-01 MAX=4.5175e+00 R2=0.9990
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=5.8192e-01 RMSE=8.2906e-01 MAX=4.4138e+00 R2=0.9990
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=5.7297e-01 RMSE=8.2383e-01 MAX=4.4964e+00 R2=0.9990
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=5.7518e-01 RMSE=8.2717e-01 MAX=4.7873e+00 R2=0.9990
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=5.8711e-01 RMSE=8.4010e-01 MAX=5.0788e+00 R2=0.9990
+[PRESS] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=6.0608e-01 RMSE=8.6313e-01 MAX=5.3701e+00 R2=0.9989
+[PRESS] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day19_with_pred.xlsx | MAE=6.3226e-01 RMSE=8.9595e-01 MAX=5.6601e+00 R2=0.9989
+[PRESS] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day20_with_pred.xlsx | MAE=6.6176e-01 RMSE=9.3774e-01 MAX=5.9477e+00 R2=0.9987
+[PRESS] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\压力水头预测\Day21_with_pred.xlsx | MAE=6.9312e-01 RMSE=9.8723e-01 MAX=6.2316e+00 R2=0.9986
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day17_psi_phreatic.png
+[PHRE] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[FIG ] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day18_psi_phreatic.png
+[PHRE] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day19.xlsx
+[FIG ] Day 19 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day19_psi_phreatic.png
+[PHRE] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day20.xlsx
+[FIG ] Day 20 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day20_psi_phreatic.png
+[PHRE] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\浸润线预测\PRED_phreatic_Day21.xlsx
+[FIG ] Day 21 -> D:\4.14进度\MLP\MLP下降\库水位下降1.4md预测情况\figures\Day21_psi_phreatic.png
+[DONE] case 库水位下降1.4md finished.
+
+================================================================================
+[CASE] 库水位下降1.6md
+       signed_v    = -1.6
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.6.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.6md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况
+[INFO] Drawdown day cap = floor(30/1.6) = 18
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=35)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=19)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.2335e-01 RMSE=1.2045e+00 MAX=6.6475e+00 R2=0.9981
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.8288e-01 RMSE=1.1257e+00 MAX=6.4334e+00 R2=0.9983
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.7786e-01 RMSE=1.0692e+00 MAX=6.2225e+00 R2=0.9985
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.8863e-01 RMSE=1.0301e+00 MAX=6.0158e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0245e-01 RMSE=1.0029e+00 MAX=5.8145e+00 R2=0.9986
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.1393e-01 RMSE=9.8350e-01 MAX=5.6198e+00 R2=0.9987
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.1905e-01 RMSE=9.6774e-01 MAX=5.4329e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.1693e-01 RMSE=9.5310e-01 MAX=5.2548e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.0715e-01 RMSE=9.3835e-01 MAX=5.0866e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.9065e-01 RMSE=9.2273e-01 MAX=4.9293e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.6910e-01 RMSE=9.0673e-01 MAX=4.7839e+00 R2=0.9989
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.4483e-01 RMSE=8.9224e-01 MAX=4.6514e+00 R2=0.9989
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.2218e-01 RMSE=8.8027e-01 MAX=4.5325e+00 R2=0.9989
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.0578e-01 RMSE=8.7389e-01 MAX=4.4282e+00 R2=0.9989
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=5.9917e-01 RMSE=8.7524e-01 MAX=4.6635e+00 R2=0.9989
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=6.0685e-01 RMSE=8.8642e-01 MAX=4.9756e+00 R2=0.9989
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=6.2691e-01 RMSE=9.0907e-01 MAX=5.2870e+00 R2=0.9988
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=6.5641e-01 RMSE=9.4349e-01 MAX=5.5966e+00 R2=0.9987
+[PRESS] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=6.9567e-01 RMSE=9.8997e-01 MAX=5.9033e+00 R2=0.9986
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day17_psi_phreatic.png
+[PHRE] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[FIG ] Day 18 -> D:\4.14进度\MLP\MLP下降\库水位下降1.6md预测情况\figures\Day18_psi_phreatic.png
+[DONE] case 库水位下降1.6md finished.
+
+================================================================================
+[CASE] 库水位下降1.7md
+       signed_v    = -1.7
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.7.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.7md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况
+[INFO] Drawdown day cap = floor(30/1.7) = 17
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=33)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=18)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.3525e-01 RMSE=1.2085e+00 MAX=6.4968e+00 R2=0.9981
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.9114e-01 RMSE=1.1247e+00 MAX=6.2932e+00 R2=0.9983
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.8232e-01 RMSE=1.0648e+00 MAX=6.0926e+00 R2=0.9985
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.9118e-01 RMSE=1.0240e+00 MAX=5.8960e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0441e-01 RMSE=9.9609e-01 MAX=5.7047e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.1568e-01 RMSE=9.7686e-01 MAX=5.5198e+00 R2=0.9987
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.2101e-01 RMSE=9.6219e-01 MAX=5.3425e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.1937e-01 RMSE=9.4908e-01 MAX=5.1737e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.0926e-01 RMSE=9.3610e-01 MAX=5.0146e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.9261e-01 RMSE=9.2350e-01 MAX=4.8662e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.7106e-01 RMSE=9.1131e-01 MAX=4.7294e+00 R2=0.9988
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.4826e-01 RMSE=9.0143e-01 MAX=4.6052e+00 R2=0.9989
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.2958e-01 RMSE=8.9635e-01 MAX=4.4945e+00 R2=0.9989
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.1882e-01 RMSE=8.9831e-01 MAX=4.5636e+00 R2=0.9989
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=6.2120e-01 RMSE=9.0995e-01 MAX=4.8877e+00 R2=0.9988
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=6.3850e-01 RMSE=9.3323e-01 MAX=5.2105e+00 R2=0.9988
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=6.6841e-01 RMSE=9.6906e-01 MAX=5.5312e+00 R2=0.9987
+[PRESS] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=7.0862e-01 RMSE=1.0180e+00 MAX=5.8531e+00 R2=0.9985
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day16_psi_phreatic.png
+[PHRE] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[FIG ] Day 17 -> D:\4.14进度\MLP\MLP下降\库水位下降1.7md预测情况\figures\Day17_psi_phreatic.png
+[DONE] case 库水位下降1.7md finished.
+
+================================================================================
+[CASE] 库水位下降1.8md
+       signed_v    = -1.8
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.8.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.8md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况
+[INFO] Drawdown day cap = floor(30/1.8) = 16
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=31)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=17)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.5000e-01 RMSE=1.2181e+00 MAX=6.3541e+00 R2=0.9980
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.0122e-01 RMSE=1.1283e+00 MAX=6.1611e+00 R2=0.9983
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.8774e-01 RMSE=1.0638e+00 MAX=5.9709e+00 R2=0.9985
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.9405e-01 RMSE=1.0199e+00 MAX=5.7846e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0548e-01 RMSE=9.9050e-01 MAX=5.6034e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.1581e-01 RMSE=9.7055e-01 MAX=5.4285e+00 R2=0.9987
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.2099e-01 RMSE=9.5609e-01 MAX=5.2608e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.1955e-01 RMSE=9.4445e-01 MAX=5.1015e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.0959e-01 RMSE=9.3356e-01 MAX=4.9517e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.9319e-01 RMSE=9.2375e-01 MAX=4.8123e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.7299e-01 RMSE=9.1644e-01 MAX=4.6843e+00 R2=0.9988
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.5430e-01 RMSE=9.1308e-01 MAX=4.5685e+00 R2=0.9988
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.4177e-01 RMSE=9.1627e-01 MAX=4.4660e+00 R2=0.9988
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.3997e-01 RMSE=9.2891e-01 MAX=4.7745e+00 R2=0.9988
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=6.5159e-01 RMSE=9.5305e-01 MAX=5.1097e+00 R2=0.9987
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=6.7924e-01 RMSE=9.9058e-01 MAX=5.4425e+00 R2=0.9986
+[PRESS] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=7.2024e-01 RMSE=1.0419e+00 MAX=5.7914e+00 R2=0.9984
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day15_psi_phreatic.png
+[PHRE] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[FIG ] Day 16 -> D:\4.14进度\MLP\MLP下降\库水位下降1.8md预测情况\figures\Day16_psi_phreatic.png
+[DONE] case 库水位下降1.8md finished.
+
+================================================================================
+[CASE] 库水位下降1.9md
+       signed_v    = -1.9
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降1.9.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降1.9md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况
+[INFO] Drawdown day cap = floor(30/1.9) = 15
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=29)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=16)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=7.6708e-01 RMSE=1.2324e+00 MAX=6.2197e+00 R2=0.9980
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.1272e-01 RMSE=1.1357e+00 MAX=6.0374e+00 R2=0.9983
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=6.9409e-01 RMSE=1.0658e+00 MAX=5.8577e+00 R2=0.9985
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=6.9678e-01 RMSE=1.0177e+00 MAX=5.6818e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0561e-01 RMSE=9.8591e-01 MAX=5.5108e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.1445e-01 RMSE=9.6445e-01 MAX=5.3459e+00 R2=0.9987
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.1900e-01 RMSE=9.4964e-01 MAX=5.1880e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.1726e-01 RMSE=9.3859e-01 MAX=5.0384e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.0804e-01 RMSE=9.3043e-01 MAX=4.8979e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.9319e-01 RMSE=9.2448e-01 MAX=4.7676e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.7630e-01 RMSE=9.2260e-01 MAX=4.6485e+00 R2=0.9988
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.6414e-01 RMSE=9.2718e-01 MAX=4.5414e+00 R2=0.9988
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=6.6028e-01 RMSE=9.4077e-01 MAX=4.6351e+00 R2=0.9987
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=6.6890e-01 RMSE=9.6590e-01 MAX=4.9840e+00 R2=0.9987
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=6.9101e-01 RMSE=1.0050e+00 MAX=5.3300e+00 R2=0.9986
+[PRESS] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=7.3085e-01 RMSE=1.0585e+00 MAX=5.6723e+00 R2=0.9984
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day14_psi_phreatic.png
+[PHRE] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[FIG ] Day 15 -> D:\4.14进度\MLP\MLP下降\库水位下降1.9md预测情况\figures\Day15_psi_phreatic.png
+[DONE] case 库水位下降1.9md finished.
+
+================================================================================
+[CASE] 库水位下降2.1md
+       signed_v    = -2.1
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.1.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.1md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况
+[INFO] Drawdown day cap = floor(30/2.1) = 14
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=27)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=15)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=8.0564e-01 RMSE=1.2717e+00 MAX=5.9766e+00 R2=0.9978
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.3834e-01 RMSE=1.1595e+00 MAX=5.8157e+00 R2=0.9982
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.0858e-01 RMSE=1.0763e+00 MAX=5.6573e+00 R2=0.9984
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.0111e-01 RMSE=1.0175e+00 MAX=5.5024e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0234e-01 RMSE=9.7781e-01 MAX=5.3521e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.0680e-01 RMSE=9.5178e-01 MAX=5.2076e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.0972e-01 RMSE=9.3575e-01 MAX=5.0697e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.0818e-01 RMSE=9.2643e-01 MAX=4.9396e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.0189e-01 RMSE=9.2323e-01 MAX=4.8182e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.9446e-01 RMSE=9.2745e-01 MAX=4.7065e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=6.9153e-01 RMSE=9.4085e-01 MAX=4.6054e+00 R2=0.9988
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=6.9921e-01 RMSE=9.6607e-01 MAX=4.6457e+00 R2=0.9987
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=7.1842e-01 RMSE=1.0055e+00 MAX=5.0209e+00 R2=0.9986
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=7.4998e-01 RMSE=1.0614e+00 MAX=5.3917e+00 R2=0.9984
+[PRESS] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=7.9857e-01 RMSE=1.1342e+00 MAX=5.7623e+00 R2=0.9982
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day13_psi_phreatic.png
+[PHRE] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[FIG ] Day 14 -> D:\4.14进度\MLP\MLP下降\库水位下降2.1md预测情况\figures\Day14_psi_phreatic.png
+[DONE] case 库水位下降2.1md finished.
+
+================================================================================
+[CASE] 库水位下降2.2md
+       signed_v    = -2.2
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.2.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.2md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况
+[INFO] Drawdown day cap = floor(30/2.2) = 13
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=26)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=14)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=8.2580e-01 RMSE=1.2950e+00 MAX=5.8683e+00 R2=0.9978
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.5213e-01 RMSE=1.1746e+00 MAX=5.7182e+00 R2=0.9982
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.1617e-01 RMSE=1.0840e+00 MAX=5.5705e+00 R2=0.9984
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.0286e-01 RMSE=1.0190e+00 MAX=5.4262e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9948e-01 RMSE=9.7451e-01 MAX=5.2864e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.0097e-01 RMSE=9.4541e-01 MAX=5.1521e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.0279e-01 RMSE=9.2797e-01 MAX=5.0244e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.0226e-01 RMSE=9.1998e-01 MAX=4.9041e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.9897e-01 RMSE=9.2072e-01 MAX=4.7924e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.9734e-01 RMSE=9.3124e-01 MAX=4.6901e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=7.0435e-01 RMSE=9.5405e-01 MAX=4.5982e+00 R2=0.9987
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=7.2341e-01 RMSE=9.9188e-01 MAX=4.8191e+00 R2=0.9986
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=7.5415e-01 RMSE=1.0468e+00 MAX=5.2053e+00 R2=0.9984
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=7.9804e-01 RMSE=1.1199e+00 MAX=5.5859e+00 R2=0.9982
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.2md预测情况\figures\Day13_psi_phreatic.png
+[DONE] case 库水位下降2.2md finished.
+
+================================================================================
+[CASE] 库水位下降2.3md
+       signed_v    = -2.3
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.3.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.3md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况
+[INFO] Drawdown day cap = floor(30/2.3) = 13
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=24)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=14)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=8.4597e-01 RMSE=1.3197e+00 MAX=5.8074e+00 R2=0.9977
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.6625e-01 RMSE=1.1909e+00 MAX=5.6298e+00 R2=0.9981
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.2388e-01 RMSE=1.0928e+00 MAX=5.4928e+00 R2=0.9984
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.0442e-01 RMSE=1.0212e+00 MAX=5.3592e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9612e-01 RMSE=9.7166e-01 MAX=5.2299e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.9431e-01 RMSE=9.3933e-01 MAX=5.1059e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.9518e-01 RMSE=9.2058e-01 MAX=4.9884e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.9606e-01 RMSE=9.1390e-01 MAX=4.8781e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.9701e-01 RMSE=9.1894e-01 MAX=4.7761e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=7.0265e-01 RMSE=9.3717e-01 MAX=4.6833e+00 R2=0.9988
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=7.2054e-01 RMSE=9.7103e-01 MAX=4.6006e+00 R2=0.9987
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=7.5058e-01 RMSE=1.0227e+00 MAX=4.9870e+00 R2=0.9985
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=7.9333e-01 RMSE=1.0941e+00 MAX=5.3873e+00 R2=0.9983
+[PRESS] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=8.4986e-01 RMSE=1.1852e+00 MAX=5.8356e+00 R2=0.9980
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day12_psi_phreatic.png
+[PHRE] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[FIG ] Day 13 -> D:\4.14进度\MLP\MLP下降\库水位下降2.3md预测情况\figures\Day13_psi_phreatic.png
+[DONE] case 库水位下降2.3md finished.
+
+================================================================================
+[CASE] 库水位下降2.4md
+       signed_v    = -2.4
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.4.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.4md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况
+[INFO] Drawdown day cap = floor(30/2.4) = 12
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=23)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=13)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=8.6569e-01 RMSE=1.3451e+00 MAX=6.0514e+00 R2=0.9976
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.8056e-01 RMSE=1.2080e+00 MAX=5.5506e+00 R2=0.9980
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.3153e-01 RMSE=1.1023e+00 MAX=5.4244e+00 R2=0.9984
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.0584e-01 RMSE=1.0240e+00 MAX=5.3014e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.9267e-01 RMSE=9.6923e-01 MAX=5.1827e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.8728e-01 RMSE=9.3366e-01 MAX=5.0692e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.8783e-01 RMSE=9.1401e-01 MAX=4.9618e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.9082e-01 RMSE=9.0909e-01 MAX=4.8616e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.9654e-01 RMSE=9.1926e-01 MAX=4.7694e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=7.1153e-01 RMSE=9.4616e-01 MAX=4.6862e+00 R2=0.9987
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=7.4015e-01 RMSE=9.9219e-01 MAX=4.7401e+00 R2=0.9986
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=7.8118e-01 RMSE=1.0591e+00 MAX=5.1530e+00 R2=0.9984
+[PRESS] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=8.3603e-01 RMSE=1.1479e+00 MAX=5.6213e+00 R2=0.9981
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day11_psi_phreatic.png
+[PHRE] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[FIG ] Day 12 -> D:\4.14进度\MLP\MLP下降\库水位下降2.4md预测情况\figures\Day12_psi_phreatic.png
+[DONE] case 库水位下降2.4md finished.
+
+================================================================================
+[CASE] 库水位下降2.6md
+       signed_v    = -2.6
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.6.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.6md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况
+[INFO] Drawdown day cap = floor(30/2.6) = 11
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=22)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (n=12)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=9.0263e-01 RMSE=1.3960e+00 MAX=6.5775e+00 R2=0.9974
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.0849e-01 RMSE=1.2428e+00 MAX=5.4208e+00 R2=0.9979
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.4745e-01 RMSE=1.1219e+00 MAX=5.3160e+00 R2=0.9983
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.0940e-01 RMSE=1.0305e+00 MAX=5.2144e+00 R2=0.9986
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.8663e-01 RMSE=9.6552e-01 MAX=5.1168e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.7483e-01 RMSE=9.2402e-01 MAX=5.0242e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.7604e-01 RMSE=9.0398e-01 MAX=4.9374e+00 R2=0.9989
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.8575e-01 RMSE=9.0504e-01 MAX=4.8573e+00 R2=0.9989
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.0540e-01 RMSE=9.2849e-01 MAX=4.7848e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=7.3829e-01 RMSE=9.7619e-01 MAX=4.7208e+00 R2=0.9987
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=7.8734e-01 RMSE=1.0496e+00 MAX=5.0624e+00 R2=0.9984
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=8.5156e-01 RMSE=1.1493e+00 MAX=5.5610e+00 R2=0.9981
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.6md预测情况\figures\Day11_psi_phreatic.png
+[DONE] case 库水位下降2.6md finished.
+
+================================================================================
+[CASE] 库水位下降2.7md
+       signed_v    = -2.7
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.7.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.7md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况
+[INFO] Drawdown day cap = floor(30/2.7) = 11
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=21)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (n=12)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=9.1957e-01 RMSE=1.4207e+00 MAX=6.8592e+00 R2=0.9973
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.2192e-01 RMSE=1.2599e+00 MAX=5.4836e+00 R2=0.9979
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.5583e-01 RMSE=1.1318e+00 MAX=5.2763e+00 R2=0.9983
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.1246e-01 RMSE=1.0342e+00 MAX=5.1853e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.8540e-01 RMSE=9.6460e-01 MAX=5.0983e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.7099e-01 RMSE=9.2085e-01 MAX=5.0161e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.7366e-01 RMSE=9.0164e-01 MAX=4.9396e+00 R2=0.9989
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.8844e-01 RMSE=9.0720e-01 MAX=4.8696e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.1456e-01 RMSE=9.3895e-01 MAX=4.8070e+00 R2=0.9988
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=7.5623e-01 RMSE=9.9857e-01 MAX=4.7535e+00 R2=0.9986
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=8.1524e-01 RMSE=1.0867e+00 MAX=5.2382e+00 R2=0.9983
+[PRESS] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=8.9074e-01 RMSE=1.2029e+00 MAX=5.7450e+00 R2=0.9979
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day10_psi_phreatic.png
+[PHRE] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[FIG ] Day 11 -> D:\4.14进度\MLP\MLP下降\库水位下降2.7md预测情况\figures\Day11_psi_phreatic.png
+[DONE] case 库水位下降2.7md finished.
+
+================================================================================
+[CASE] 库水位下降2.8md
+       signed_v    = -2.8
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.8.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.8md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况
+[INFO] Drawdown day cap = floor(30/2.8) = 10
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=20)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (n=11)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=9.3554e-01 RMSE=1.4446e+00 MAX=7.1534e+00 R2=0.9972
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.3489e-01 RMSE=1.2765e+00 MAX=5.7210e+00 R2=0.9978
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.6446e-01 RMSE=1.1416e+00 MAX=5.2464e+00 R2=0.9982
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.1674e-01 RMSE=1.0384e+00 MAX=5.1661e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.8611e-01 RMSE=9.6485e-01 MAX=5.0896e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.7076e-01 RMSE=9.1963e-01 MAX=5.0178e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.7547e-01 RMSE=9.0222e-01 MAX=4.9516e+00 R2=0.9989
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=6.9458e-01 RMSE=9.1330e-01 MAX=4.8917e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.2678e-01 RMSE=9.5424e-01 MAX=4.8495e+00 R2=0.9987
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=7.7694e-01 RMSE=1.0263e+00 MAX=4.8948e+00 R2=0.9985
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=8.4598e-01 RMSE=1.1295e+00 MAX=5.4090e+00 R2=0.9982
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.8md预测情况\figures\Day10_psi_phreatic.png
+[DONE] case 库水位下降2.8md finished.
+
+================================================================================
+[CASE] 库水位下降2.9md
+       signed_v    = -2.9
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降2.9.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降2.9md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况
+[INFO] Drawdown day cap = floor(30/2.9) = 10
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=19)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (n=11)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=9.5050e-01 RMSE=1.4674e+00 MAX=7.4596e+00 R2=0.9971
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.4745e-01 RMSE=1.2925e+00 MAX=5.9695e+00 R2=0.9978
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.7355e-01 RMSE=1.1515e+00 MAX=5.2263e+00 R2=0.9982
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.2234e-01 RMSE=1.0433e+00 MAX=5.1566e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=6.8952e-01 RMSE=9.6668e-01 MAX=5.0907e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.7444e-01 RMSE=9.2092e-01 MAX=5.0293e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=6.8110e-01 RMSE=9.0639e-01 MAX=4.9733e+00 R2=0.9989
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.0421e-01 RMSE=9.2378e-01 MAX=4.9234e+00 R2=0.9988
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.4266e-01 RMSE=9.7478e-01 MAX=4.8806e+00 R2=0.9987
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=8.0086e-01 RMSE=1.0601e+00 MAX=5.0423e+00 R2=0.9984
+[PRESS] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=8.8023e-01 RMSE=1.1787e+00 MAX=5.5778e+00 R2=0.9980
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day9_psi_phreatic.png
+[PHRE] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[FIG ] Day 10 -> D:\4.14进度\MLP\MLP下降\库水位下降2.9md预测情况\figures\Day10_psi_phreatic.png
+[DONE] case 库水位下降2.9md finished.
+
+================================================================================
+[CASE] 库水位下降3.1md
+       signed_v    = -3.1
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.1.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.1md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况
+[INFO] Drawdown day cap = floor(30/3.1) = 9
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=20)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (n=10)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=9.7827e-01 RMSE=1.5104e+00 MAX=8.1075e+00 R2=0.9970
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.7175e-01 RMSE=1.3234e+00 MAX=6.4984e+00 R2=0.9976
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.9350e-01 RMSE=1.1719e+00 MAX=5.2164e+00 R2=0.9981
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.3849e-01 RMSE=1.0561e+00 MAX=5.1676e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.0554e-01 RMSE=9.7637e-01 MAX=5.1225e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=6.9318e-01 RMSE=9.3276e-01 MAX=5.0818e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.0396e-01 RMSE=9.2703e-01 MAX=5.0461e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.3555e-01 RMSE=9.6081e-01 MAX=5.0163e+00 R2=0.9987
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=7.8529e-01 RMSE=1.0343e+00 MAX=5.1476e+00 R2=0.9985
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=8.5893e-01 RMSE=1.1462e+00 MAX=5.3579e+00 R2=0.9981
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.1md预测情况\figures\Day9_psi_phreatic.png
+[DONE] case 库水位下降3.1md finished.
+
+================================================================================
+[CASE] 库水位下降3.2md
+       signed_v    = -3.2
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.2.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.2md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况
+[INFO] Drawdown day cap = floor(30/3.2) = 9
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=18)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (n=10)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=9.9124e-01 RMSE=1.5309e+00 MAX=8.4485e+00 R2=0.9969
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.8404e-01 RMSE=1.3387e+00 MAX=6.7778e+00 R2=0.9976
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.0480e-01 RMSE=1.1830e+00 MAX=5.2266e+00 R2=0.9981
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.4988e-01 RMSE=1.0649e+00 MAX=5.1882e+00 R2=0.9985
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.1853e-01 RMSE=9.8498e-01 MAX=5.1534e+00 R2=0.9987
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.0875e-01 RMSE=9.4447e-01 MAX=5.1229e+00 R2=0.9988
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.2172e-01 RMSE=9.4534e-01 MAX=5.0973e+00 R2=0.9988
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.5774e-01 RMSE=9.8859e-01 MAX=5.1755e+00 R2=0.9986
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=8.1287e-01 RMSE=1.0737e+00 MAX=5.0637e+00 R2=0.9984
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=8.9381e-01 RMSE=1.1989e+00 MAX=5.5056e+00 R2=0.9980
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.2md预测情况\figures\Day9_psi_phreatic.png
+[DONE] case 库水位下降3.2md finished.
+
+================================================================================
+[CASE] 库水位下降3.3md
+       signed_v    = -3.3
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.3.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.3md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况
+[INFO] Drawdown day cap = floor(30/3.3) = 9
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=17)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (n=10)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.0042e+00 RMSE=1.5512e+00 MAX=8.8004e+00 R2=0.9968
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=8.9680e-01 RMSE=1.3544e+00 MAX=7.0665e+00 R2=0.9975
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.1748e-01 RMSE=1.1953e+00 MAX=5.4187e+00 R2=0.9981
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.6392e-01 RMSE=1.0758e+00 MAX=5.2190e+00 R2=0.9984
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.3528e-01 RMSE=9.9704e-01 MAX=5.1943e+00 R2=0.9986
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.2839e-01 RMSE=9.6111e-01 MAX=5.1739e+00 R2=0.9987
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.4402e-01 RMSE=9.6967e-01 MAX=5.1583e+00 R2=0.9987
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=7.8457e-01 RMSE=1.0228e+00 MAX=5.1482e+00 R2=0.9985
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=8.4499e-01 RMSE=1.1199e+00 MAX=5.1493e+00 R2=0.9982
+[PRESS] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=9.3278e-01 RMSE=1.2576e+00 MAX=5.6539e+00 R2=0.9977
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day8_psi_phreatic.png
+[PHRE] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[FIG ] Day  9 -> D:\4.14进度\MLP\MLP下降\库水位下降3.3md预测情况\figures\Day9_psi_phreatic.png
+[DONE] case 库水位下降3.3md finished.
+
+================================================================================
+[CASE] 库水位下降3.4md
+       signed_v    = -3.4
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.4.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.4md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况
+[INFO] Drawdown day cap = floor(30/3.4) = 8
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=17)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8] (n=9)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.0173e+00 RMSE=1.5719e+00 MAX=9.1628e+00 R2=0.9967
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=9.1048e-01 RMSE=1.3710e+00 MAX=7.3640e+00 R2=0.9975
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.3204e-01 RMSE=1.2094e+00 MAX=5.6520e+00 R2=0.9980
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.8099e-01 RMSE=1.0895e+00 MAX=5.2599e+00 R2=0.9984
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.5604e-01 RMSE=1.0133e+00 MAX=5.2454e+00 R2=0.9986
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.5219e-01 RMSE=9.8326e-01 MAX=5.2349e+00 R2=0.9987
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=7.7111e-01 RMSE=1.0003e+00 MAX=5.2292e+00 R2=0.9986
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=8.1615e-01 RMSE=1.0641e+00 MAX=5.2287e+00 R2=0.9984
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=8.8188e-01 RMSE=1.1726e+00 MAX=5.5898e+00 R2=0.9981
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.4md预测情况\figures\Day8_psi_phreatic.png
+[DONE] case 库水位下降3.4md finished.
+
+================================================================================
+[CASE] 库水位下降3.5md
+       signed_v    = -3.5
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.5.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.5md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况
+[INFO] Drawdown day cap = floor(30/3.5) = 8
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=16)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8] (n=9)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.0308e+00 RMSE=1.5934e+00 MAX=9.5352e+00 R2=0.9966
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=9.2560e-01 RMSE=1.3892e+00 MAX=7.6696e+00 R2=0.9974
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.4937e-01 RMSE=1.2258e+00 MAX=5.8911e+00 R2=0.9980
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=8.0183e-01 RMSE=1.1067e+00 MAX=5.3111e+00 R2=0.9983
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=7.8083e-01 RMSE=1.0345e+00 MAX=5.3065e+00 R2=0.9985
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=7.8040e-01 RMSE=1.0115e+00 MAX=5.3060e+00 R2=0.9986
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=8.0308e-01 RMSE=1.0377e+00 MAX=5.3100e+00 R2=0.9985
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=8.5265e-01 RMSE=1.1124e+00 MAX=5.4124e+00 R2=0.9983
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=9.2453e-01 RMSE=1.2321e+00 MAX=5.5540e+00 R2=0.9978
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.5md预测情况\figures\Day8_psi_phreatic.png
+[DONE] case 库水位下降3.5md finished.
+
+================================================================================
+[CASE] 库水位下降3.6md
+       signed_v    = -3.6
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.6.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.6md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况
+[INFO] Drawdown day cap = floor(30/3.6) = 8
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=16)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8] (n=9)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.0453e+00 RMSE=1.6166e+00 MAX=9.9171e+00 R2=0.9965
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=9.4281e-01 RMSE=1.4097e+00 MAX=7.9827e+00 R2=0.9973
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.7005e-01 RMSE=1.2455e+00 MAX=6.1355e+00 R2=0.9979
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=8.2702e-01 RMSE=1.1283e+00 MAX=5.3726e+00 R2=0.9983
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=8.0984e-01 RMSE=1.0612e+00 MAX=5.3778e+00 R2=0.9984
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=8.1324e-01 RMSE=1.0461e+00 MAX=5.3870e+00 R2=0.9985
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=8.4002e-01 RMSE=1.0824e+00 MAX=5.4006e+00 R2=0.9984
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=8.9456e-01 RMSE=1.1678e+00 MAX=5.6198e+00 R2=0.9981
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=9.7291e-01 RMSE=1.2984e+00 MAX=5.7222e+00 R2=0.9976
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.6md预测情况\figures\Day8_psi_phreatic.png
+[DONE] case 库水位下降3.6md finished.
+
+================================================================================
+[CASE] 库水位下降3.7md
+       signed_v    = -3.7
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.7.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.7md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况
+[INFO] Drawdown day cap = floor(30/3.7) = 8
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=15)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8] (n=9)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.0618e+00 RMSE=1.6424e+00 MAX=1.0308e+01 R2=0.9964
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=9.6290e-01 RMSE=1.4333e+00 MAX=8.3026e+00 R2=0.9972
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.9452e-01 RMSE=1.2691e+00 MAX=6.3842e+00 R2=0.9978
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=8.5680e-01 RMSE=1.1550e+00 MAX=5.4444e+00 R2=0.9982
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=8.4338e-01 RMSE=1.0942e+00 MAX=5.4593e+00 R2=0.9983
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=8.5056e-01 RMSE=1.0878e+00 MAX=5.4780e+00 R2=0.9983
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=8.8193e-01 RMSE=1.1345e+00 MAX=5.5010e+00 R2=0.9982
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=9.4229e-01 RMSE=1.2304e+00 MAX=5.5288e+00 R2=0.9979
+[PRESS] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=1.0269e+00 RMSE=1.3710e+00 MAX=6.2046e+00 R2=0.9973
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day7_psi_phreatic.png
+[PHRE] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[FIG ] Day  8 -> D:\4.14进度\MLP\MLP下降\库水位下降3.7md预测情况\figures\Day8_psi_phreatic.png
+[DONE] case 库水位下降3.7md finished.
+
+================================================================================
+[CASE] 库水位下降3.8md
+       signed_v    = -3.8
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.8.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.8md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况
+[INFO] Drawdown day cap = floor(30/3.8) = 7
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=15)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7] (n=8)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.0806e+00 RMSE=1.6716e+00 MAX=1.0707e+01 R2=0.9963
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=9.8674e-01 RMSE=1.4611e+00 MAX=8.6288e+00 R2=0.9971
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=9.2400e-01 RMSE=1.2978e+00 MAX=6.6366e+00 R2=0.9977
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=8.9124e-01 RMSE=1.1876e+00 MAX=5.5266e+00 R2=0.9981
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=8.8149e-01 RMSE=1.1339e+00 MAX=5.5510e+00 R2=0.9982
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=8.9260e-01 RMSE=1.1370e+00 MAX=5.5791e+00 R2=0.9982
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=9.2925e-01 RMSE=1.1939e+00 MAX=5.6114e+00 R2=0.9980
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=9.9551e-01 RMSE=1.3000e+00 MAX=5.7856e+00 R2=0.9976
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.8md预测情况\figures\Day7_psi_phreatic.png
+[DONE] case 库水位下降3.8md finished.
+
+================================================================================
+[CASE] 库水位下降3.9md
+       signed_v    = -3.9
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降3.9.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降3.9md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况
+[INFO] Drawdown day cap = floor(30/3.9) = 7
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=15)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7] (n=8)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.1028e+00 RMSE=1.7052e+00 MAX=1.1115e+01 R2=0.9961
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.0150e+00 RMSE=1.4940e+00 MAX=8.9603e+00 R2=0.9970
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=9.5884e-01 RMSE=1.3323e+00 MAX=6.8916e+00 R2=0.9976
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=9.3065e-01 RMSE=1.2271e+00 MAX=5.6192e+00 R2=0.9979
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=9.2434e-01 RMSE=1.1812e+00 MAX=5.6529e+00 R2=0.9981
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=9.3960e-01 RMSE=1.1939e+00 MAX=5.6902e+00 R2=0.9980
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=9.8240e-01 RMSE=1.2610e+00 MAX=5.7315e+00 R2=0.9978
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=1.0545e+00 RMSE=1.3766e+00 MAX=6.2252e+00 R2=0.9973
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降3.9md预测情况\figures\Day7_psi_phreatic.png
+[DONE] case 库水位下降3.9md finished.
+
+================================================================================
+[CASE] 库水位下降4md
+       signed_v    = -4.0
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.0.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.0md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况
+[INFO] Drawdown day cap = floor(30/4) = 7
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=14)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7] (n=8)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.1293e+00 RMSE=1.7444e+00 MAX=1.1529e+01 R2=0.9959
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.0489e+00 RMSE=1.5329e+00 MAX=9.2966e+00 R2=0.9968
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=9.9923e-01 RMSE=1.3737e+00 MAX=7.1486e+00 R2=0.9974
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=9.7494e-01 RMSE=1.2739e+00 MAX=5.7223e+00 R2=0.9978
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=9.7210e-01 RMSE=1.2363e+00 MAX=5.7650e+00 R2=0.9979
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=9.9191e-01 RMSE=1.2587e+00 MAX=5.8113e+00 R2=0.9978
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.0409e+00 RMSE=1.3356e+00 MAX=5.8615e+00 R2=0.9975
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=1.1198e+00 RMSE=1.4601e+00 MAX=6.1842e+00 R2=0.9970
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4md预测情况\figures\Day7_psi_phreatic.png
+[DONE] case 库水位下降4md finished.
+
+================================================================================
+[CASE] 库水位下降4.1md
+       signed_v    = -4.1
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.1.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.1md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况
+[INFO] Drawdown day cap = floor(30/4.1) = 7
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=14)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7] (n=8)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.1615e+00 RMSE=1.7900e+00 MAX=1.1950e+01 R2=0.9957
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.0892e+00 RMSE=1.5789e+00 MAX=9.6369e+00 R2=0.9966
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.0453e+00 RMSE=1.4228e+00 MAX=7.4068e+00 R2=0.9972
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.0242e+00 RMSE=1.3288e+00 MAX=5.8358e+00 R2=0.9976
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.0251e+00 RMSE=1.2997e+00 MAX=5.8874e+00 R2=0.9977
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.0503e+00 RMSE=1.3317e+00 MAX=5.9425e+00 R2=0.9975
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.1053e+00 RMSE=1.4177e+00 MAX=6.0013e+00 R2=0.9972
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=1.1917e+00 RMSE=1.5506e+00 MAX=6.3090e+00 R2=0.9966
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4.1md预测情况\figures\Day7_psi_phreatic.png
+[DONE] case 库水位下降4.1md finished.
+
+================================================================================
+[CASE] 库水位下降4.2md
+       signed_v    = -4.2
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.2.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.2md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况
+[INFO] Drawdown day cap = floor(30/4.2) = 7
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=14)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7] (n=8)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.2003e+00 RMSE=1.8431e+00 MAX=1.2376e+01 R2=0.9955
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.1360e+00 RMSE=1.6329e+00 MAX=9.9804e+00 R2=0.9964
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.0967e+00 RMSE=1.4803e+00 MAX=7.6652e+00 R2=0.9970
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.0787e+00 RMSE=1.3925e+00 MAX=5.9599e+00 R2=0.9973
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.0839e+00 RMSE=1.3718e+00 MAX=6.0201e+00 R2=0.9974
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.1144e+00 RMSE=1.4129e+00 MAX=6.0837e+00 R2=0.9972
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.1761e+00 RMSE=1.5075e+00 MAX=6.1509e+00 R2=0.9968
+[PRESS] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=1.2701e+00 RMSE=1.6479e+00 MAX=6.7835e+00 R2=0.9961
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day6_psi_phreatic.png
+[PHRE] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[FIG ] Day  7 -> D:\4.14进度\MLP\MLP下降\库水位下降4.2md预测情况\figures\Day7_psi_phreatic.png
+[DONE] case 库水位下降4.2md finished.
+
+================================================================================
+[CASE] 库水位下降4.3md
+       signed_v    = -4.3
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.3.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.3md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况
+[INFO] Drawdown day cap = floor(30/4.3) = 6
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=13)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.2464e+00 RMSE=1.9046e+00 MAX=1.2808e+01 R2=0.9952
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.1892e+00 RMSE=1.6956e+00 MAX=1.0326e+01 R2=0.9961
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.1536e+00 RMSE=1.5467e+00 MAX=7.9232e+00 R2=0.9967
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.1392e+00 RMSE=1.4654e+00 MAX=6.0945e+00 R2=0.9970
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.1488e+00 RMSE=1.4526e+00 MAX=6.1631e+00 R2=0.9971
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.1846e+00 RMSE=1.5023e+00 MAX=6.2349e+00 R2=0.9968
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.2537e+00 RMSE=1.6050e+00 MAX=6.3102e+00 R2=0.9964
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.3md预测情况\figures\Day6_psi_phreatic.png
+[DONE] case 库水位下降4.3md finished.
+
+================================================================================
+[CASE] 库水位下降4.4md
+       signed_v    = -4.4
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.4.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.4md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况
+[INFO] Drawdown day cap = floor(30/4.4) = 6
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=13)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.3001e+00 RMSE=1.9752e+00 MAX=1.3245e+01 R2=0.9948
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.2484e+00 RMSE=1.7678e+00 MAX=1.0674e+01 R2=0.9958
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.2165e+00 RMSE=1.6227e+00 MAX=8.1800e+00 R2=0.9964
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.2061e+00 RMSE=1.5477e+00 MAX=6.2396e+00 R2=0.9967
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.2198e+00 RMSE=1.5424e+00 MAX=6.3164e+00 R2=0.9967
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.2617e+00 RMSE=1.6000e+00 MAX=6.3963e+00 R2=0.9964
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.3383e+00 RMSE=1.7100e+00 MAX=6.4794e+00 R2=0.9959
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.4md预测情况\figures\Day6_psi_phreatic.png
+[DONE] case 库水位下降4.4md finished.
+
+================================================================================
+[CASE] 库水位下降4.5md
+       signed_v    = -4.5
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.5.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.5md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况
+[INFO] Drawdown day cap = floor(30/4.5) = 6
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=13)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.3610e+00 RMSE=2.0557e+00 MAX=1.3685e+01 R2=0.9944
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.3140e+00 RMSE=1.8499e+00 MAX=1.1023e+01 R2=0.9954
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.2858e+00 RMSE=1.7087e+00 MAX=8.4348e+00 R2=0.9960
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.2794e+00 RMSE=1.6396e+00 MAX=6.3953e+00 R2=0.9963
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.2977e+00 RMSE=1.6415e+00 MAX=6.4800e+00 R2=0.9962
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.3458e+00 RMSE=1.7060e+00 MAX=6.5676e+00 R2=0.9959
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.4308e+00 RMSE=1.8224e+00 MAX=6.6583e+00 R2=0.9953
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.5md预测情况\figures\Day6_psi_phreatic.png
+[DONE] case 库水位下降4.5md finished.
+
+================================================================================
+[CASE] 库水位下降4.6md
+       signed_v    = -4.6
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.6.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.6md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况
+[INFO] Drawdown day cap = floor(30/4.6) = 6
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (n=12)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.4288e+00 RMSE=2.1464e+00 MAX=1.4128e+01 R2=0.9939
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.3864e+00 RMSE=1.9423e+00 MAX=1.1372e+01 R2=0.9949
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.3624e+00 RMSE=1.8047e+00 MAX=8.6870e+00 R2=0.9956
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.3596e+00 RMSE=1.7411e+00 MAX=6.5616e+00 R2=0.9958
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.3833e+00 RMSE=1.7495e+00 MAX=6.6539e+00 R2=0.9957
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.4381e+00 RMSE=1.8205e+00 MAX=6.7490e+00 R2=0.9953
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.5319e+00 RMSE=1.9424e+00 MAX=6.9626e+00 R2=0.9947
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.6md预测情况\figures\Day6_psi_phreatic.png
+[DONE] case 库水位下降4.6md finished.
+
+================================================================================
+[CASE] 库水位下降4.7md
+       signed_v    = -4.7
+       phreatic_in = D:\进度\下降修改vg函数\预测数据\浸润线数据\下降4.7.csv
+       pressure_in = D:\进度\下降修改vg函数\预测数据\压力水头数据\库水位下降4.7md
+       out_dir     = D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况
+[INFO] Drawdown day cap = floor(30/4.7) = 6
+[INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (n=12)
+[INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
+[PRESS] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=1.5040e+00 RMSE=2.2478e+00 MAX=1.4574e+01 R2=0.9933
+[PRESS] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=1.4666e+00 RMSE=2.0452e+00 MAX=1.1721e+01 R2=0.9944
+[PRESS] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=1.4460e+00 RMSE=1.9109e+00 MAX=8.9359e+00 R2=0.9950
+[PRESS] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=1.4476e+00 RMSE=1.8523e+00 MAX=6.7386e+00 R2=0.9953
+[PRESS] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=1.4766e+00 RMSE=1.8664e+00 MAX=6.8382e+00 R2=0.9951
+[PRESS] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.5391e+00 RMSE=1.9431e+00 MAX=6.9404e+00 R2=0.9947
+[PRESS] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.6425e+00 RMSE=2.0700e+00 MAX=7.0454e+00 R2=0.9939
+[PHRE] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[FIG ] Day  0 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day0_psi_phreatic.png
+[PHRE] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[FIG ] Day  1 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day1_psi_phreatic.png
+[PHRE] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[FIG ] Day  2 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day2_psi_phreatic.png
+[PHRE] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[FIG ] Day  3 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day3_psi_phreatic.png
+[PHRE] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[FIG ] Day  4 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day4_psi_phreatic.png
+[PHRE] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[FIG ] Day  5 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day5_psi_phreatic.png
+[PHRE] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[FIG ] Day  6 -> D:\4.14进度\MLP\MLP下降\库水位下降4.7md预测情况\figures\Day6_psi_phreatic.png
+[DONE] case 库水位下降4.7md finished.
+
+
+[DONE] 全部预测工况处理完毕。
+
+进程已结束，退出代码为 0

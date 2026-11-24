@@ -1,0 +1,52 @@
+{
+  "model": "hic",
+  "label": "HIC-iPINN",
+  "version": "new",
+  "checkpoint": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\runs\\hic\\checkpoints\\best_route1.pt",
+  "checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
+  "epoch": 27600,
+  "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",
+  "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
+  "evaluation_protocol_sha256": "059d1da4640329f91fa6996b304cb3b2d4cdb2a0d0dbbd29cd795461180a0ad3",
+  "pressure_RMSE_m_equal_rate": 0.08876708575786486,
+  "pressure_MAE_m_equal_rate": 0.05841223600249757,
+  "pressure_R2_equal_rate": 0.9999888151039789,
+  "pressure_pooled": {
+    "n": 396060,
+    "RMSE_m": 0.09068219747107681,
+    "MAE_m": 0.05683054781354399,
+    "max_abs_m": 1.1398712609863253,
+    "bias_m": 0.011983710547269698,
+    "R2": 0.9999885649624485
+  },
+  "phreatic_RMSE_m_equal_rate": 0.14546840426135788,
+  "phreatic_RMSE_m_equal_snapshot": 0.12862175658735117,
+  "phreatic_front_RMSE_m_equal_rate": 0.3022112453573884,
+  "snapshots": 60,
+  "pressure_values": 396060,
+  "boundary_transient": {
+    "snapshots": 537,
+    "product_RMS_equal_rate": 0.0015202604257730332,
+    "FB_RMS_equal_rate": 0.002351725887823711,
+    "positive_psi_max_m": 0.6388378143310547,
+    "inward_flux_max_m_d": 0.005847143009305,
+    "negative_pressure_outflow_point_fraction_equal_rate": 0.12874244830502282,
+    "negative_pressure_outflow_share_snapshot_sum": 0.14043117338796512
+  },
+  "boundary_initial": {
+    "snapshots": 40,
+    "product_RMS_equal_rate": 3.08516213274588e-05,
+    "FB_RMS_equal_rate": 0.0010344430649576939,
+    "positive_psi_max_m": 0.014417648315429688,
+    "inward_flux_max_m_d": 0.0,
+    "negative_pressure_outflow_point_fraction_equal_rate": 0.06375,
+    "negative_pressure_outflow_share_snapshot_sum": 0.8728209158484763
+  },
+  "initial_RMSE_vs_frozen_initial_m_equal_rate": 0.0,
+  "PDE_mean_abs_per_day": 0.0005252163176432314,
+  "PDE_RMS_per_day": 0.0036831205542596454,
+  "PDE_p95_abs_per_day": 0.001606559066567569,
+  "status": "fast_evaluation_complete_mass_pending",
+  "elapsed_seconds": 21.60522129992023,
+  "finished_at": "2026-11-11T15:57:27+08:00"
+}

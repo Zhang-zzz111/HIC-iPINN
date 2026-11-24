@@ -1,0 +1,58 @@
+[
+  {
+    "direction": "rise",
+    "perturbation_percent": 5.0,
+    "rate_m_d": 0.8,
+    "day": 37,
+    "pressure_MAE_m": 0.7331255705480674,
+    "pressure_RMSE_m": 1.0886078100482803,
+    "pressure_MaxAE_m": 26.127199064941408,
+    "phreatic_MAE_m": 0.2920722167553519,
+    "phreatic_RMSE_m": 0.45610116528688294,
+    "phreatic_MaxAE_m": 1.936206103515616,
+    "prediction_change_RMSE_m": 0.9976090249171683,
+    "absolute_RMSE_gain": 0.5587109891371288
+  },
+  {
+    "direction": "rise",
+    "perturbation_percent": 5.0,
+    "rate_m_d": 2.7,
+    "day": 11,
+    "pressure_MAE_m": 0.6743463774824294,
+    "pressure_RMSE_m": 1.05525046337601,
+    "pressure_MaxAE_m": 26.049082025756835,
+    "phreatic_MAE_m": 0.16214504082787787,
+    "phreatic_RMSE_m": 0.2699920887463984,
+    "phreatic_MaxAE_m": 2.0289969482421952,
+    "prediction_change_RMSE_m": 0.9615505628331424,
+    "absolute_RMSE_gain": 0.5385164454686787
+  },
+  {
+    "direction": "rise",
+    "perturbation_percent": 5.0,
+    "rate_m_d": 4.5,
+    "day": 7,
+    "pressure_MAE_m": 0.7172277518482933,
+    "pressure_RMSE_m": 1.123415650377495,
+    "pressure_MaxAE_m": 27.822405615234373,
+    "phreatic_MAE_m": 0.2858034347689245,
+    "phreatic_RMSE_m": 0.5371175259485833,
+    "phreatic_MaxAE_m": 2.807592366041831,
+    "prediction_change_RMSE_m": 1.0687798758108886,
+    "absolute_RMSE_gain": 0.5985702280848351
+  },
+  {
+    "direction": "rise",
+    "perturbation_percent": 5.0,
+    "rate_m_d": 4.7,
+    "day": 6,
+    "pressure_MAE_m": 0.6852272293618041,
+    "pressure_RMSE_m": 0.9876452876330403,
+    "pressure_MaxAE_m": 16.881140661621092,
+    "phreatic_MAE_m": 0.2513749190688574,
+    "phreatic_RMSE_m": 0.48319025391505466,
+    "phreatic_MaxAE_m": 2.4796044926503953,
+    "prediction_change_RMSE_m": 1.0134132030379437,
+    "absolute_RMSE_gain": 0.5675621199607408
+  }
+]

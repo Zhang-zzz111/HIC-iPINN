@@ -1,0 +1,49 @@
+{
+  "direction": "drawdown",
+  "level": 0.0,
+  "origin": "existing_verified_HIC_iPINN_checkpoint",
+  "optimizer_updates": 0,
+  "original_checkpoint": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\runs\\hic\\checkpoints\\best_route1.pt",
+  "checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
+  "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",
+  "best_epoch": 27600,
+  "best_validation_score": 0.048306516052008766,
+  "existing_result_checks": [
+    {
+      "rate": 0.8,
+      "day": 37,
+      "existing_result": "C:\\Users\\Administrator\\Documents\\多基线对比PINN\\boundary_only_accuracy_20261112\\boundary_only\\summary.json",
+      "metric_differences": {
+        "pressure_RMSE_m": 0.0,
+        "phreatic_RMSE_m": 0.0
+      }
+    },
+    {
+      "rate": 2.7,
+      "day": 11,
+      "existing_result": "C:\\Users\\Administrator\\Documents\\多基线对比PINN\\boundary_only_accuracy_20261112\\boundary_only\\summary.json",
+      "metric_differences": {
+        "pressure_RMSE_m": 0.0,
+        "phreatic_RMSE_m": 0.0
+      }
+    },
+    {
+      "rate": 4.5,
+      "day": 7,
+      "existing_result": "C:\\Users\\Administrator\\Documents\\多基线对比PINN\\boundary_only_accuracy_20261112\\boundary_only\\summary.json",
+      "metric_differences": {
+        "pressure_RMSE_m": 0.0,
+        "phreatic_RMSE_m": 0.0
+      }
+    },
+    {
+      "rate": 4.7,
+      "day": 6,
+      "existing_result": "C:\\Users\\Administrator\\Documents\\多基线对比PINN\\boundary_only_accuracy_20261112\\boundary_only\\summary.json",
+      "metric_differences": {
+        "pressure_RMSE_m": 0.0,
+        "phreatic_RMSE_m": 0.0
+      }
+    }
+  ]
+}

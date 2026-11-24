@@ -1,0 +1,17 @@
+def display_line(grid,elements,psi):
+    """Same 8-triangle Q1 display subdivision as the verified native extractor."""
+    c=np.column_stack([grid[:,1:],psi])[elements]
+    c=c[(c[:,:,2].min(axis=1)<=0)&(c[:,:,2].max(axis=1)>=0)]
+    ring=np.empty((len(c),8,3));ring[:,::2]=c;ring[:,1::2]=(c+np.roll(c,-1,axis=1))/2
+    center=np.broadcast_to(c.mean(axis=1)[:,None,:],ring.shape)
+    tris=np.stack([center,ring,np.roll(ring,-1,axis=1)],axis=2).reshape(-1,3,3)
+    points=[]
+    for j in range(3):
+        a,b=tris[:,j],tris[:,(j+1)%3]
+        points.append(a[a[:,2]==0,:2])
+        select=a[:,2]*b[:,2]<0;a,b=a[select],b[select]
+        points.append((a+(b-a)*(-a[:,2]/(b[:,2]-a[:,2]))[:,None])[:,:2])
+    pts=np.concatenate(points); xs=np.round(pts[:,0],10)
+    unique,inverse=np.unique(xs,return_inverse=True);zs=np.full(len(unique),-np.inf)
+    np.maximum.at(zs,inverse,pts[:,1]);assert np.isfinite(zs).all()
+    return unique,zs

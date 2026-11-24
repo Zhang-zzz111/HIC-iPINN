@@ -1,0 +1,152 @@
+[
+  {
+    "run_id": "drawdown_exp_alpha0.06_seed2025",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.06,
+    "seed": 2025,
+    "sensitivity_30m_mean_dimensionless": 0.14579418784961123,
+    "manuscript_endpoint_mean_dimensionless": 0.1548974189062809,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.06_seed2026",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.06,
+    "seed": 2026,
+    "sensitivity_30m_mean_dimensionless": 0.08812369928255892,
+    "manuscript_endpoint_mean_dimensionless": 0.09558436526851788,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.06_seed2027",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.06,
+    "seed": 2027,
+    "sensitivity_30m_mean_dimensionless": 0.12793138771616877,
+    "manuscript_endpoint_mean_dimensionless": 0.135479354550884,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.12_seed2025",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.12,
+    "seed": 2025,
+    "sensitivity_30m_mean_dimensionless": 0.09389580422070964,
+    "manuscript_endpoint_mean_dimensionless": 0.09984499084165147,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.12_seed2026",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.12,
+    "seed": 2026,
+    "sensitivity_30m_mean_dimensionless": 0.09801128006499832,
+    "manuscript_endpoint_mean_dimensionless": 0.10407926733753116,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.12_seed2027",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.12,
+    "seed": 2027,
+    "sensitivity_30m_mean_dimensionless": 0.17071908550332468,
+    "manuscript_endpoint_mean_dimensionless": 0.17460852518252779,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.24_seed2025",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.24,
+    "seed": 2025,
+    "sensitivity_30m_mean_dimensionless": 0.09242319025517551,
+    "manuscript_endpoint_mean_dimensionless": 0.09713842026993691,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.24_seed2026",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.24,
+    "seed": 2026,
+    "sensitivity_30m_mean_dimensionless": 0.07154355552273406,
+    "manuscript_endpoint_mean_dimensionless": 0.07891157060643246,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_exp_alpha0.24_seed2027",
+    "direction": "drawdown",
+    "switch": "exp",
+    "alpha": 0.24,
+    "seed": 2027,
+    "sensitivity_30m_mean_dimensionless": 0.09483344414701428,
+    "manuscript_endpoint_mean_dimensionless": 0.10204290157204661,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_rational_alpha0.12_seed2025",
+    "direction": "drawdown",
+    "switch": "rational",
+    "alpha": 0.12,
+    "seed": 2025,
+    "sensitivity_30m_mean_dimensionless": 0.11486973555179744,
+    "manuscript_endpoint_mean_dimensionless": 0.11868762359634906,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_rational_alpha0.12_seed2026",
+    "direction": "drawdown",
+    "switch": "rational",
+    "alpha": 0.12,
+    "seed": 2026,
+    "sensitivity_30m_mean_dimensionless": 0.09268169486473796,
+    "manuscript_endpoint_mean_dimensionless": 0.10003220335944749,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_rational_alpha0.12_seed2027",
+    "direction": "drawdown",
+    "switch": "rational",
+    "alpha": 0.12,
+    "seed": 2027,
+    "sensitivity_30m_mean_dimensionless": 0.14206715955908863,
+    "manuscript_endpoint_mean_dimensionless": 0.14965788587945533,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_tanh_alpha0.12_seed2025",
+    "direction": "drawdown",
+    "switch": "tanh",
+    "alpha": 0.12,
+    "seed": 2025,
+    "sensitivity_30m_mean_dimensionless": 0.112730301125539,
+    "manuscript_endpoint_mean_dimensionless": 0.11532754181708035,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_tanh_alpha0.12_seed2026",
+    "direction": "drawdown",
+    "switch": "tanh",
+    "alpha": 0.12,
+    "seed": 2026,
+    "sensitivity_30m_mean_dimensionless": 0.10667645698668782,
+    "manuscript_endpoint_mean_dimensionless": 0.11133821437160345,
+    "all_space_time_checks_passed": true
+  },
+  {
+    "run_id": "drawdown_tanh_alpha0.12_seed2027",
+    "direction": "drawdown",
+    "switch": "tanh",
+    "alpha": 0.12,
+    "seed": 2027,
+    "sensitivity_30m_mean_dimensionless": 0.09952293432756204,
+    "manuscript_endpoint_mean_dimensionless": 0.1048367080760722,
+    "all_space_time_checks_passed": true
+  }
+]
