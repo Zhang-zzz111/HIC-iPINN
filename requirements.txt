@@ -6,3 +6,4 @@ openpyxl
 scikit-learn
 torch
 xgboost
+pillow
