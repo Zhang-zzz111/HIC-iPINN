@@ -1,0 +1,116 @@
+{
+  "declared_before_recalculation_UTC": "2026-11-12T15:30:28.415953+00:00",
+  "purpose": "Compare downstream fixed-interface FoS obtained from frozen GeoStudio and HIC-iPINN pressure heads under identical idealized mechanical assumptions.",
+  "reference_interface": {
+    "adhesion_kPa": 0,
+    "friction_angle_deg": 15,
+    "interpretation": "Unbonded, rough contact. Zero adhesion is an assumption, not established by the hydraulic model. Friction angle is retained from the earlier literature-based bulk-soil reference as a rough-interface limiting assumption."
+  },
+  "bulk_reference": {
+    "unit_weight_kN_m3": 18.5,
+    "friction_angle_deg": 15.0,
+    "cohesion_kPa": 35,
+    "note": "Bulk cohesion is not assigned to the contact; bulk friction is used only for K0."
+  },
+  "right_boundary": {
+    "type": "far-field soil cut",
+    "effective_lateral_stress": "K0*(gamma*(220-z)-gamma_w*max(195-z,0))",
+    "total_lateral_stress": "effective_lateral_stress + gamma_w*max(195-z,0)",
+    "K0": 0.7411809548974793,
+    "assumption": "Normally consolidated at-rest reference, OCR=1, horizontal equivalent ground surface, no shear traction on the right vertical cut."
+  },
+  "left_boundary": "Reservoir hydrostatic traction below the prescribed reservoir level; exposed segment has no exterior water pressure.",
+  "upper_boundary": "Equivalent flat-topped block at z=220 m, no additional overburden/surcharge. The original manuscript figure shows a hydraulic truncation, not a fully specified mechanical ground surface. Its omitted overburden cannot be recovered from the existing hydraulic inputs.",
+  "basal_interface": "Original line (0,120) to (400,136.06566) m; 2.3 degrees; no slip-surface search.",
+  "hydraulic_invariants": {
+    "active_function": "Van_Genuchten(OutputParam=VolWaterContent,InputParam=PoreWaterPressure,Mv=0,SatWC=0.45,ResWC=0.08,A=10,N=2,SuctionLimit=1000000)",
+    "Ksat_m_d": 0.58,
+    "original_fields_recomputed": false,
+    "paired_nodes": 6601,
+    "original_quadrilaterals": 6400,
+    "basal_nodes": 161
+  },
+  "water_unit_weight_kN_m3": 9.807,
+  "stability_method": "Actual SLOPE/W 8.15.1.11236, simplified Janbu, uniform prescribed planar interface; independent original-geometry force-balance check.",
+  "boundary_resultants": "Automatic exterior water loads corrected separately at left/right to the prescribed reservoir and far-field pore-water resultants. The effective earth-pressure resultant is added separately. Internal basal pore pressure is retained unchanged.",
+  "load_application": "Horizontal resultants applied 1.25 m inside the lateral cut at their physical centroid elevations. Moving a horizontal force horizontally does not alter its moment. Tiny vertical numerical ponding components are removed. No stability parameter is fitted to a FoS.",
+  "geometric_regularization_m": 0.0001,
+  "sensitivity_scope": "Endpoints only; all variants are assumptions/scenarios, not confidence limits. Reference computed at every existing time snapshot.",
+  "variants": [
+    {
+      "key": "reference",
+      "ci": 0.0,
+      "delta": 15.0,
+      "K": 0.7411809548974793,
+      "status": "reference: rough unbonded interface; far-field at-rest stress"
+    },
+    {
+      "key": "delta_10",
+      "ci": 0.0,
+      "delta": 10.0,
+      "K": 0.7411809548974793,
+      "status": "interface-friction sensitivity only"
+    },
+    {
+      "key": "delta_12p5",
+      "ci": 0.0,
+      "delta": 12.5,
+      "K": 0.7411809548974793,
+      "status": "interface-friction sensitivity only"
+    },
+    {
+      "key": "K_0p5",
+      "ci": 0.0,
+      "delta": 15.0,
+      "K": 0.5,
+      "status": "lateral-stress sensitivity only; not a calibrated stress state"
+    },
+    {
+      "key": "K_1p0",
+      "ci": 0.0,
+      "delta": 15.0,
+      "K": 1.0,
+      "status": "lateral-stress sensitivity only; not a calibrated stress state"
+    },
+    {
+      "key": "ci_10",
+      "ci": 10.0,
+      "delta": 15.0,
+      "K": 0.7411809548974793,
+      "status": "interface-adhesion sensitivity only"
+    },
+    {
+      "key": "boundary_only",
+      "ci": 35.0,
+      "delta": 15.0,
+      "K": 0.7411809548974793,
+      "status": "diagnostic: change lateral boundary only"
+    },
+    {
+      "key": "previous",
+      "ci": 35.0,
+      "delta": 15.0,
+      "K": 0.0,
+      "status": "diagnostic: reproduce superseded free-water-face assumption"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mdpi.com/2073-4441/15/9/1745",
+      "role": "Feng et al. (2023), Table 1 silty-clay bulk reference gamma=18.5, c=35, phi=15. Does not measure the present interface."
+    },
+    {
+      "url": "https://www.mdpi.com/2076-3417/14/11/4631",
+      "role": "Zangerl et al. (2024), Section 4.2, c=0 used for idealized pre-existing shear zones. Supports a modelling scenario, not identification of our interface strength."
+    },
+    {
+      "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/010943.pdf",
+      "role": "FHWA GEC6, Section 6.3.2.2, Eq 6-4: K0=(1-sin(phi))*OCR**sin(phi); OCR=1 reference used here."
+    },
+    {
+      "url": "https://files.seequent.com/PDFs/Geostudio-Stability%20Modeling-Oct2022.pdf",
+      "role": "SLOPE/W force-equilibrium formulation and planar slip surface discussion."
+    }
+  ],
+  "scope_limit": "Conditional factor of safety of the specified plane in an idealized mechanical block; not a measured/site-calibrated absolute safety value, a critical-surface search, or a coupled deformation/failure result."
+}

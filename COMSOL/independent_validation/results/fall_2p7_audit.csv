@@ -1,0 +1,6 @@
+% Model,COMSOL_fall_2p7_own_initial_unsolved.mph
+% Version,COMSOL 6.3.0.290
+% Date,"Nov 11 2026, 10:28"
+% Table,表格 5 - 
+% nodes,quads,output_times,initial_mean_adjustment_m,initial_max_adjustment_m,wet_head_max_error_after_day0_m,dry_positive_head_max_after_day0_m,dry_inward_flux_max_after_day0_m_d
+6601,6400,12,6.642325095049346E-6,0.005922354428336338,1.0100975345039842E-4,6.915281417374001E-5,0

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Hydraulic>
+        <KFns Len="1">
+          <KFn>
+            <ID>1</ID>
+            <Name>Smooth spatial VG-Mualem, CV=0.6</Name>
+            <Function>External(OutputParam=XConductivity,InputParam=PoreWaterPressure,Assembly=R11H2,Function=R11Function,Field.Ks=0.58,Field.A=10,Field.N=2)</Function>
+            <Points Len="0" /></KFn>
+        </KFns>
+        <VolWCFns Len="1">
+          <VolWCFn>
+            <ID>1</ID>
+            <Name>坡体</Name>
+            <Function>Van_Genuchten(OutputParam=VolWaterContent,InputParam=PoreWaterPressure,Mv=0,SatWC=0.45,ResWC=0.08,A=10,N=2,SuctionLimit=1000000)</Function>
+            <Points Len="1">
+              <Point X="" Y="" />
+            </Points>
+            <Estimate>FnEstVolWC(OutputParam=VolWaterContent,InputParam=PoreWaterPressure,VolWCEstMethod=SampleMatls,SatWC=0,SampleMatlVolWC=Clay,LiqLimit=0,D10=0,D60=0,Max=1000,Min=0.01,NumPoints=20)</Estimate>
+          </VolWCFn>
+        </VolWCFns>
+      </Hydraulic>
+    

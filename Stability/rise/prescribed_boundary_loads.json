@@ -1,0 +1,914 @@
+[
+  {
+    "analysis": "R0p8_day00_GeoStudio",
+    "left_water_correction_X": 0.00010000000020227162,
+    "left_water_correction_Y": -0.0030646876,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day00_HIC_iPINN",
+    "left_water_correction_X": -6.160199999999804,
+    "left_water_correction_Y": -0.0030585273,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day01_GeoStudio",
+    "left_water_correction_X": -4.0000002627493814e-05,
+    "left_water_correction_Y": -0.0032639657,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day01_HIC_iPINN",
+    "left_water_correction_X": 0.6851599999972677,
+    "left_water_correction_Y": -0.0032646509,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day02_GeoStudio",
+    "left_water_correction_X": -5.999999893901986e-05,
+    "left_water_correction_Y": -0.0034695204,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day02_HIC_iPINN",
+    "left_water_correction_X": 12.101340000001073,
+    "left_water_correction_Y": -0.0034816218,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day03_GeoStudio",
+    "left_water_correction_X": -0.00016000000141502824,
+    "left_water_correction_Y": -0.0036813515,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day03_HIC_iPINN",
+    "left_water_correction_X": 25.134739999998146,
+    "left_water_correction_Y": -0.0037064864,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day04_GeoStudio",
+    "left_water_correction_X": -0.00023999999666557414,
+    "left_water_correction_Y": -0.0038994591,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day04_HIC_iPINN",
+    "left_water_correction_X": 38.06596000000309,
+    "left_water_correction_Y": -0.0039375253,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day05_GeoStudio",
+    "left_water_correction_X": -0.00029999999969732016,
+    "left_water_correction_Y": -0.0041238432,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day05_HIC_iPINN",
+    "left_water_correction_X": 50.32549999999992,
+    "left_water_correction_Y": -0.004174169,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day06_GeoStudio",
+    "left_water_correction_X": -0.0004400000034365803,
+    "left_water_correction_Y": -0.0043545037,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day06_HIC_iPINN",
+    "left_water_correction_X": 61.95675999999639,
+    "left_water_correction_Y": -0.0044164609,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day07_GeoStudio",
+    "left_water_correction_X": -0.0005599999985861359,
+    "left_water_correction_Y": -0.0045914407,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day07_HIC_iPINN",
+    "left_water_correction_X": 73.01744000000144,
+    "left_water_correction_Y": -0.0046644587,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day08_GeoStudio",
+    "left_water_correction_X": -0.0006600000024263863,
+    "left_water_correction_Y": -0.0048346542,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day08_HIC_iPINN",
+    "left_water_correction_X": 83.2652399999979,
+    "left_water_correction_Y": -0.0049179201,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day09_GeoStudio",
+    "left_water_correction_X": -0.0007399999967674376,
+    "left_water_correction_Y": -0.0050841442,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day09_HIC_iPINN",
+    "left_water_correction_X": 92.2254600000033,
+    "left_water_correction_Y": -0.0051763704,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day10_GeoStudio",
+    "left_water_correction_X": -0.0009000000000014552,
+    "left_water_correction_Y": -0.0053399106,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day10_HIC_iPINN",
+    "left_water_correction_X": 99.42050000000017,
+    "left_water_correction_Y": -0.005439332,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day11_GeoStudio",
+    "left_water_correction_X": -0.0009400000044479384,
+    "left_water_correction_Y": -0.0056019536,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day11_HIC_iPINN",
+    "left_water_correction_X": 104.56915999999546,
+    "left_water_correction_Y": -0.0057065237,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day12_GeoStudio",
+    "left_water_correction_X": -0.0010599999986879993,
+    "left_water_correction_Y": -0.005870273,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day12_HIC_iPINN",
+    "left_water_correction_X": 107.66194000000087,
+    "left_water_correction_Y": -0.005977936,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day13_GeoStudio",
+    "left_water_correction_X": -0.001160000001618755,
+    "left_water_correction_Y": -0.0061448689,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day13_HIC_iPINN",
+    "left_water_correction_X": 108.89963999999782,
+    "left_water_correction_Y": -0.0062537697,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day14_GeoStudio",
+    "left_water_correction_X": -0.0013399999952525832,
+    "left_water_correction_Y": -0.0064257412,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day14_HIC_iPINN",
+    "left_water_correction_X": 108.59056000000419,
+    "left_water_correction_Y": -0.0065343331,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day15_GeoStudio",
+    "left_water_correction_X": -0.0015000000003055902,
+    "left_water_correction_Y": -0.00671289,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day15_HIC_iPINN",
+    "left_water_correction_X": 107.04349999999977,
+    "left_water_correction_Y": -0.006819935,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day16_GeoStudio",
+    "left_water_correction_X": -0.0015400000038425787,
+    "left_water_correction_Y": -0.0070063154,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day16_HIC_iPINN",
+    "left_water_correction_X": 104.50665999999546,
+    "left_water_correction_Y": -0.0071108236,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day17_GeoStudio",
+    "left_water_correction_X": -0.0017599999982849113,
+    "left_water_correction_Y": -0.0073060171,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day17_HIC_iPINN",
+    "left_water_correction_X": 101.16324000000168,
+    "left_water_correction_Y": -0.0074071821,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day18_GeoStudio",
+    "left_water_correction_X": -0.0018600000021251617,
+    "left_water_correction_Y": -0.0076119954,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day18_HIC_iPINN",
+    "left_water_correction_X": 97.12923999999839,
+    "left_water_correction_Y": -0.0077091265,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day19_GeoStudio",
+    "left_water_correction_X": -0.00203999999575899,
+    "left_water_correction_Y": -0.0079242501,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day19_HIC_iPINN",
+    "left_water_correction_X": 92.51026000000365,
+    "left_water_correction_Y": -0.0080167624,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day20_GeoStudio",
+    "left_water_correction_X": -0.0020999999997002305,
+    "left_water_correction_Y": -0.0082427814,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day20_HIC_iPINN",
+    "left_water_correction_X": 87.39600000000064,
+    "left_water_correction_Y": -0.0083301795,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day21_GeoStudio",
+    "left_water_correction_X": -0.002340000004551257,
+    "left_water_correction_Y": -0.008567589,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day21_HIC_iPINN",
+    "left_water_correction_X": 81.87195999999494,
+    "left_water_correction_Y": -0.0086494633,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day22_GeoStudio",
+    "left_water_correction_X": -0.0024599999997008126,
+    "left_water_correction_Y": -0.0088986732,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day22_HIC_iPINN",
+    "left_water_correction_X": 76.03254000000015,
+    "left_water_correction_Y": -0.0089747082,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day23_GeoStudio",
+    "left_water_correction_X": -0.0025600000026315683,
+    "left_water_correction_Y": -0.0092360339,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day23_HIC_iPINN",
+    "left_water_correction_X": 69.9519399999972,
+    "left_water_correction_Y": -0.0093059884,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day24_GeoStudio",
+    "left_water_correction_X": -0.002739999994446407,
+    "left_water_correction_Y": -0.009579671,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day24_HIC_iPINN",
+    "left_water_correction_X": 63.68836000000556,
+    "left_water_correction_Y": -0.0096433621,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day25_GeoStudio",
+    "left_water_correction_X": -0.002899999999499414,
+    "left_water_correction_Y": -0.0099295846,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day25_HIC_iPINN",
+    "left_water_correction_X": 57.34109999999964,
+    "left_water_correction_Y": -0.0099869286,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day26_GeoStudio",
+    "left_water_correction_X": -0.002740000007179333,
+    "left_water_correction_Y": -0.010285775,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day26_HIC_iPINN",
+    "left_water_correction_X": 51.11425999999301,
+    "left_water_correction_Y": -0.010336892,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day27_GeoStudio",
+    "left_water_correction_X": -0.00345999999808555,
+    "left_water_correction_Y": -0.010648241,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day27_HIC_iPINN",
+    "left_water_correction_X": 45.46354000000247,
+    "left_water_correction_Y": -0.010693708,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day28_GeoStudio",
+    "left_water_correction_X": -0.0036600000039470615,
+    "left_water_correction_Y": -0.011016984,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day28_HIC_iPINN",
+    "left_water_correction_X": 41.12533999999505,
+    "left_water_correction_Y": -0.011058113,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day29_GeoStudio",
+    "left_water_correction_X": -0.0033399999938410474,
+    "left_water_correction_Y": -0.011392004,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day29_HIC_iPINN",
+    "left_water_correction_X": 39.0956600000045,
+    "left_water_correction_Y": -0.011431103,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day30_GeoStudio",
+    "left_water_correction_X": -0.003500000000713044,
+    "left_water_correction_Y": -0.0117733,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day30_HIC_iPINN",
+    "left_water_correction_X": 40.26850000000013,
+    "left_water_correction_Y": -0.011813572,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day31_GeoStudio",
+    "left_water_correction_X": -0.004140000008192146,
+    "left_water_correction_Y": -0.012160872,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day31_HIC_iPINN",
+    "left_water_correction_X": 44.87085999999181,
+    "left_water_correction_Y": -0.012205747,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day32_GeoStudio",
+    "left_water_correction_X": -0.004259999997884734,
+    "left_water_correction_Y": -0.012554721,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day32_HIC_iPINN",
+    "left_water_correction_X": 51.78274000000238,
+    "left_water_correction_Y": -0.012606508,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day33_GeoStudio",
+    "left_water_correction_X": -0.0038600000025326153,
+    "left_water_correction_Y": -0.012954847,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day33_HIC_iPINN",
+    "left_water_correction_X": 57.928139999998166,
+    "left_water_correction_Y": -0.013012779,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day34_GeoStudio",
+    "left_water_correction_X": -0.004939999995258404,
+    "left_water_correction_Y": -0.013361248,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day34_HIC_iPINN",
+    "left_water_correction_X": 58.09906000000592,
+    "left_water_correction_Y": -0.013419352,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day35_GeoStudio",
+    "left_water_correction_X": -0.004500000000916771,
+    "left_water_correction_Y": -0.013773927,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day35_HIC_iPINN",
+    "left_water_correction_X": 45.19750000000022,
+    "left_water_correction_Y": -0.013819129,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day36_GeoStudio",
+    "left_water_correction_X": -0.004540000007182243,
+    "left_water_correction_Y": -0.014192882,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day36_HIC_iPINN",
+    "left_water_correction_X": 11.052459999993516,
+    "left_water_correction_Y": -0.014203939,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day37_GeoStudio",
+    "left_water_correction_X": -0.005059999997683917,
+    "left_water_correction_Y": -0.014618113,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R0p8_day37_HIC_iPINN",
+    "left_water_correction_X": -52.50205999999707,
+    "left_water_correction_Y": -0.014565616,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day00_GeoStudio",
+    "left_water_correction_X": 0.00010000000020227162,
+    "left_water_correction_Y": -0.0030646876,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day00_HIC_iPINN",
+    "left_water_correction_X": -6.160199999999804,
+    "left_water_correction_Y": -0.0030585273,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day01_GeoStudio",
+    "left_water_correction_X": -0.00021499999729712727,
+    "left_water_correction_Y": -0.0037624063,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day01_HIC_iPINN",
+    "left_water_correction_X": -10.114114999997582,
+    "left_water_correction_Y": -0.0037522924,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day02_GeoStudio",
+    "left_water_correction_X": -0.0006600000015168916,
+    "left_water_correction_Y": -0.0045316179,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day02_HIC_iPINN",
+    "left_water_correction_X": -4.215260000001763,
+    "left_water_correction_Y": -0.0045274033,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day03_GeoStudio",
+    "left_water_correction_X": -0.0011349999986123294,
+    "left_water_correction_Y": -0.0053723225,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day03_HIC_iPINN",
+    "left_water_correction_X": -13.927334999998493,
+    "left_water_correction_Y": -0.0053583963,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day04_GeoStudio",
+    "left_water_correction_X": -0.0016400000040448504,
+    "left_water_correction_Y": -0.0062845201,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day04_HIC_iPINN",
+    "left_water_correction_X": -27.970640000004096,
+    "left_water_correction_Y": -0.0062565511,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day05_GeoStudio",
+    "left_water_correction_X": -0.002274999999826832,
+    "left_water_correction_Y": -0.0072682106,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day05_HIC_iPINN",
+    "left_water_correction_X": -47.52287500000057,
+    "left_water_correction_Y": -0.00722069,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day06_GeoStudio",
+    "left_water_correction_X": -0.0030399999959627166,
+    "left_water_correction_Y": -0.008323394,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day06_HIC_iPINN",
+    "left_water_correction_X": -73.10873999999603,
+    "left_water_correction_Y": -0.0082502883,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day07_GeoStudio",
+    "left_water_correction_X": -0.0038350000031641684,
+    "left_water_correction_Y": -0.0094500704,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day07_HIC_iPINN",
+    "left_water_correction_X": -97.92073500000333,
+    "left_water_correction_Y": -0.0093521535,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day08_GeoStudio",
+    "left_water_correction_X": -0.004459999998289277,
+    "left_water_correction_Y": -0.01064824,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day08_HIC_iPINN",
+    "left_water_correction_X": -108.25245999999788,
+    "left_water_correction_Y": -0.010539992,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day09_GeoStudio",
+    "left_water_correction_X": -0.005715000006603077,
+    "left_water_correction_Y": -0.011917902,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day09_HIC_iPINN",
+    "left_water_correction_X": -90.17571500000668,
+    "left_water_correction_Y": -0.011827732,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day10_GeoStudio",
+    "left_water_correction_X": -0.006999999999607098,
+    "left_water_correction_Y": -0.013259057,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day10_HIC_iPINN",
+    "left_water_correction_X": -48.23899999999958,
+    "left_water_correction_Y": -0.013210825,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day11_GeoStudio",
+    "left_water_correction_X": -0.008314999995491235,
+    "left_water_correction_Y": -0.014671705,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R2p7_day11_HIC_iPINN",
+    "left_water_correction_X": -39.78631499999574,
+    "left_water_correction_Y": -0.014631927,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day00_GeoStudio",
+    "left_water_correction_X": 0.00010000000020227162,
+    "left_water_correction_Y": -0.0030646876,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day00_HIC_iPINN",
+    "left_water_correction_X": -6.160199999999804,
+    "left_water_correction_Y": -0.0030585273,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day01_GeoStudio",
+    "left_water_correction_X": -0.0005149999969944474,
+    "left_water_correction_Y": -0.0043253278,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day01_HIC_iPINN",
+    "left_water_correction_X": -26.443114999997306,
+    "left_water_correction_Y": -0.0042988852,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day02_GeoStudio",
+    "left_water_correction_X": -0.00146000000222557,
+    "left_water_correction_Y": -0.0058026043,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day02_HIC_iPINN",
+    "left_water_correction_X": -31.732260000002498,
+    "left_water_correction_Y": -0.0057708735,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day03_GeoStudio",
+    "left_water_correction_X": -0.0027349999982106965,
+    "left_water_correction_Y": -0.0074965171,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day03_HIC_iPINN",
+    "left_water_correction_X": -34.78473499999836,
+    "left_water_correction_Y": -0.0074617351,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day04_GeoStudio",
+    "left_water_correction_X": -0.004340000004958711,
+    "left_water_correction_Y": -0.0094070662,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day04_HIC_iPINN",
+    "left_water_correction_X": -31.026440000005095,
+    "left_water_correction_Y": -0.0093760441,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day05_GeoStudio",
+    "left_water_correction_X": -0.005875000000742148,
+    "left_water_correction_Y": -0.011534252,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day05_HIC_iPINN",
+    "left_water_correction_X": 3.8741249999984575,
+    "left_water_correction_Y": -0.011538132,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day06_GeoStudio",
+    "left_water_correction_X": -0.008839999994961545,
+    "left_water_correction_Y": -0.013878073,
+    "right_water_correction_X": 6.012376297803712e-05,
+    "right_water_correction_Y": -0.0025602656,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  },
+  {
+    "analysis": "R4p7_day06_HIC_iPINN",
+    "left_water_correction_X": 11.378160000003845,
+    "left_water_correction_Y": -0.01388946,
+    "right_water_correction_X": -0.00023987623671928304,
+    "right_water_correction_Y": -0.002560266,
+    "right_effective_earth_force_kN_m": 46707.04624640281
+  }
+]

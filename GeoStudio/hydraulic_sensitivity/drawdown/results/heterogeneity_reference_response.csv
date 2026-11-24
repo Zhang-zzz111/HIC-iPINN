@@ -1,0 +1,4 @@
+﻿case,CV_Ks,mean_Ks_m_d,theta_r,reference_pressure_head_mean_absolute_change_day11_m,reference_phreatic_elevation_mean_absolute_change_day11_m,initial_pressure_head_mean_absolute_change_m
+H0,0.0,0.58,0.08,0.0,0.0,0.0
+H1,0.3,0.58,0.08,0.3464569913649446,0.613718936794412,0.19748830934706846
+H2,0.6,0.58,0.08,0.6852664308438114,1.102223854899384,0.45263932737464
