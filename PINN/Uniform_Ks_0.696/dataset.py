@@ -3,6 +3,7 @@ import argparse
 import csv
 import importlib.util
 import os
+from pathlib import Path
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -45,7 +46,8 @@ def write_sheet(path, rows):
 
 def quads(direction, ids):
     index = {int(node): i for i, node in enumerate(ids)}
-    els = ET.parse(project_path(direction)).getroot().findall('MeshItems/Elements/EL')
+    project = Path(__file__).resolve().parents[2] / 'GeoStudio/Ks_0.696' / f'{direction}_40_scenarios.xml'
+    els = ET.parse(project).getroot().findall('MeshItems/Elements/EL')
     return np.array([[index[int(j)] for j in el.get('Node').split(',')] for el in els], dtype=int)
 
 

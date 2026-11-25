@@ -1,52 +1,20 @@
 {
+  "rate_m_d": 2.7,
+  "day": 11.11111111111111,
   "budget": {
     "start_day": 0.0,
-    "end_day": 11.0,
-    "n_times": 65,
-    "Mass_balance_dimensionless": 0.07986827425105582,
-    "Mass_balance_percent": 7.986827425105582,
-    "absolute_cumulative_net_imbalance_m2": 12.100049819614068,
-    "cumulative_absolute_instantaneous_residual_m2": 20.397632424067744,
-    "cumulative_absolute_terms_m2": 255.39092481140094,
-    "signed_cumulative_imbalance_m2": 12.100049819614068,
-    "integral_storage_rate_m2": -103.96342605233,
-    "integral_Q_left_m2": 116.89893287316917,
-    "integral_Q_right_m2": -17.67958596906422,
-    "integral_Q_top_m2": -8.430283061244728e-07,
-    "integral_Q_bed_m2": 16.844129810867408
-  },
-  "spatial_check_passed": true,
-  "time_check_passed": true,
-  "endpoint_spatial_difference": 1.5443828475707023e-07,
-  "time_refinements": [
-    {
-      "base_intervals": 64,
-      "ratio_difference": 0.00021927683046608915,
-      "numerator_difference_over_denominator": 0.0002217572171000508,
-      "denominator_relative_difference": 3.0970938684664716e-05,
-      "signed_net_difference_over_denominator": 0.00025644462119604235
-    }
-  ],
-  "reused_source": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\evaluation\\hic\\new\\mass\\v_2.7",
-  "source_checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
-  "continuation_split_at_clamp": false,
-  "new_budget_evaluations": 2,
-  "reused_audited_history": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\endpoint_checks\\complete_min\\hic\\new\\mass_2.7\\time_history.json",
-  "reintegrated_this_run": true,
-  "fresh_endpoint_budget": {
-    "t_days": 11.0,
-    "storage_rate_m2_d": -13.259747385958681,
-    "Q_left_m2_d": 14.243781392229257,
-    "Q_right_m2_d": -1.6089312851934336,
-    "Q_top_m2_d": -6.931170401425855e-08,
-    "Q_bed_m2_d": 4.324185225041359,
-    "residual_m2_d": 3.6992878768067974,
-    "absolute_terms_m2_d": 33.436645357734434,
-    "interior_points": 67632,
-    "spatial_order": 12,
-    "root_probes": 64
-  },
-  "fresh_endpoint_normalized_difference": 0.0,
-  "new_budget_evaluations_this_run": 1,
-  "extrapolation": false
+    "end_day": 11.11111111111111,
+    "n_times": 69,
+    "Mass_balance_dimensionless": 0.08027027366892274,
+    "Mass_balance_percent": 8.027027366892273,
+    "absolute_cumulative_net_imbalance_m2": 12.501929514639976,
+    "cumulative_absolute_instantaneous_residual_m2": 20.79951211909365,
+    "cumulative_absolute_terms_m2": 259.11849017585126,
+    "signed_cumulative_imbalance_m2": 12.501929514639976,
+    "integral_storage_rate_m2": -105.44749208083161,
+    "integral_Q_left_m2": 118.47818967904526,
+    "integral_Q_right_m2": -17.85836276759533,
+    "integral_Q_top_m2": -8.507078048908021e-07,
+    "integral_Q_bed_m2": 17.329595534729467
+  }
 }

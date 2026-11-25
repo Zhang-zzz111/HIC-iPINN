@@ -1,0 +1,19 @@
+{
+  "rate_m_d": 0.8,
+  "day": 37.5,
+  "reservoir_head_m": 145.0,
+  "metrics": {
+    "PDE_global": 0.003388208485909575,
+    "PDE_front": 0.004912063693905962,
+    "PDE_global_signed": 0.00017451897012246082,
+    "PDE_front_signed": -0.0014510168729203361,
+    "Left_exp": 0.007361529350280761,
+    "Left_sub": 0.14678336781734905,
+    "Left_flux": 0.0,
+    "Bottom_flux": 0.03985384628796572,
+    "Top_flux": 3.143161812699247e-09,
+    "Mass_balance": 0.2388283350444767,
+    "Left_flux_negative": 0.004394681021406497,
+    "Right_relative_percent": 1.1288664140193718
+  }
+}

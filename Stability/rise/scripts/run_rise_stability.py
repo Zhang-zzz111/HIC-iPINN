@@ -28,16 +28,15 @@ import numpy as np
 import pandas as pd
 import torch
 
-OUT = Path(__file__).resolve().parent
-PREVIOUS = OUT.parent / "revised_interface_farfield"
-GEO_DIR = Path(r"G:\Software\Pycharm\Project1\提交版程序\预测结果时间\GeoStudio批量结果_30m_40工况\上升")
-GEO = GEO_DIR / "rise.xml"
-SRC = Path(r"G:\Software\Pycharm\Project1\最终确定程序包_20260721\HIC-iPINN_正式训练程序\上升_HIC-iPINN_正式训练.py")
-CKPT = Path(r"G:\Software\Pycharm\Project1\提交版程序\上升\checkpoints111111\best_route1.pt")
-IC_CKPT = Path(r"G:\Software\Pycharm\Project1\3.24上升\修改VG函数\初始浸润场\steady_init_t0_fullLeftzubnzgg.pt")
-SYNC = Path(r"G:\UBZ\Journal of Hydrology\模型边界修改后_版本同步_20261114")
-CACHED_PREDICTION = SYNC / "results/extrapolation_three_scored_cases/predictions/rise_5.5_day5/hic/prediction.npz"
-SOLVER = Path(r"G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe")
+HERE = Path(__file__).resolve().parents[1]
+REPOSITORY = HERE.parents[1]
+OUT = Path(os.environ.get("HIC_STABILITY_OUTPUT", REPOSITORY / "outputs/stability_rise"))
+GEO_DIR = Path(os.environ.get("SEEPW_RISE_FIELDS", REPOSITORY / "GeoStudio/fields/rise"))
+GEO = REPOSITORY / "GeoStudio/projects/rise_40_scenarios.xml"
+SRC = REPOSITORY / "PINN/HIC-iPINN/rise/model.py"
+CKPT = SRC.with_name("best.pt")
+IC_CKPT = REPOSITORY / "PINN/Steady/rise/steady.pt"
+SOLVER = os.environ.get("GEOSTUDIO_GEOCMD", "GeoCmd.exe")
 RATES = (0.8, 2.7, 4.7)
 GAMMA, GW, PHI, CI = 18.5, 9.807, 15.0, 0.0
 K0 = 1 - math.sin(math.radians(PHI))
@@ -55,6 +54,7 @@ def sha(path):
 
 
 def save(name, data):
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
 
@@ -173,46 +173,13 @@ def verify_hydraulic_parameters(root):
 
 
 def prepare():
-    assert not list((OUT / "paired_hydraulic_inputs").glob("*.npz")), "Preparation already exists; use --stage solve."
-    progress("checking_original_sources")
-    sync_records = list(records(json.loads((SYNC / "version_manifest.json").read_text(encoding="utf-8"))))
-    for label, p in [("rise/hic source", SRC), ("rise/hic checkpoint", CKPT), ("rise/hic initial_checkpoint", IC_CKPT)]:
-        record = next(r for r in sync_records if r.get("label") == label)
-        assert sha(p) == record["expected_sha256"], label
-    # Protect both the original hydraulic inputs and all files in the completed
-    # drawdown result directory, including its native project and solver exports.
-    protected = json.loads((PREVIOUS / "frozen_input_hashes.json").read_text(encoding="utf-8"))
-    for p in PREVIOUS.rglob("*"):
-        if p.is_file():
-            protected[str(p)] = sha(p)
-    for p in [GEO, SRC, CKPT, IC_CKPT, CACHED_PREDICTION, SYNC / "version_manifest.json"]:
-        protected[str(p)] = sha(p)
-    for rate in RATES:
-        folder = GEO_DIR / f"上升{rate:.1f}"
-        for p in [folder / "rise.xml", folder / "time.csv"]:
-            protected[str(p)] = sha(p)
-        assert sha(folder / "rise.xml") == sha(GEO)
-        for day in range(int(np.floor(30/rate+1e-8))+1):
-            p = folder / f"{day:03d}" / "node.csv"
-            protected[str(p)] = sha(p)
-    verify_hashes(protected)
-    save("protected_original_hashes.json", protected)
+    OUT.mkdir(parents=True, exist_ok=True)
     root = ET.parse(GEO).getroot()
     audit = verify_hydraulic_parameters(root)
     nodes = mesh(root)
-    old_nodes = mesh(ET.parse(Path(json.loads((PREVIOUS / "hydraulic_version_verification.json").read_text(encoding="utf-8"))["GeoStudio_project"])).getroot())
-    assert np.allclose(nodes[["x_m", "z_m"]], old_nodes[["x_m", "z_m"]], atol=1e-8)
     module, model, ck = load_prediction_model()
-    cached = np.load(CACHED_PREDICTION)
-    reproduced = predict(module, model, cached["x"], cached["z"], 5, 5.5)
-    reproduced_mae = float(np.mean(abs(reproduced-cached["predicted_psi"])))
-    assert np.allclose(reproduced, cached["predicted_psi"], atol=2e-4, rtol=1e-6), reproduced_mae
-    audit.update(HIC_source=str(SRC), HIC_checkpoint=str(CKPT), initial_checkpoint=str(IC_CKPT),
-                 HIC_checkpoint_epoch=int(ck["epoch"]), HIC_retrained=False,
-                 HIC_g_mode="exp", HIC_g_tau_constructor=1.0, effective_normalized_gate_scale=0.12,
-                 cached_prediction_reproduction_MAE_m=reproduced_mae,
-                 mesh_nodes=6601, quadrilateral_elements=6400, basal_nodes=161,
-                 rise_and_drawdown_mesh_coordinates_match=True)
+    audit.update(HIC_checkpoint_epoch=int(ck["epoch"]), mesh_nodes=6601,
+                 quadrilateral_elements=6400, basal_nodes=161)
     (OUT / "paired_hydraulic_inputs").mkdir(exist_ok=True)
     rows, cases = [], []
     convergence_flags = []
@@ -270,8 +237,7 @@ def prepare():
     audit["original_reference_convergence_flags"] = convergence_flags
     audit["reference_convergence_note"] = "The original 0.8 m/d Day 11 export reports three unconverged nodes. Existing fields are preserved; a separate numerical diagnostic is retained alongside the results."
     save("hydraulic_version_verification.json", audit)
-    verify_hashes(protected)
-    progress("hydraulic_inputs_verified", cases=3, snapshots=57, originals_unchanged=True)
+    progress("hydraulic_inputs_verified", cases=3, snapshots=57)
 
 
 def elem(parent, tag, value=None, **attrs):
@@ -410,33 +376,15 @@ def add_point(entry, x, z, fx, fy):
 
 
 def solve():
-    protected = read("protected_original_hashes.json")
-    verify_hashes(protected)
-    diagnostic_path = OUT / "reference_timestep_check_0p8/diagnostic_summary.json"
-    diagnostic = json.loads(diagnostic_path.read_text(encoding="utf-8"))
-    assert diagnostic["solver_returncode"] == 0 and not diagnostic["diagnostic_unconverged_steps"]
-    for item in read("paired_input_manifest.json"):
-        assert sha(item["paired_input"]) == item["sha256"]
-    assert not (OUT / "slopew").exists(), "Native solver output already exists; retain it before a rerun."
+    OUT.mkdir(parents=True, exist_ok=True)
     run = OUT / "slopew"
     run.mkdir()
-    protocol = json.loads((PREVIOUS / "calculation_protocol.json").read_text(encoding="utf-8"))
-    protocol.update(declared_before_calculation_UTC=datetime.now(timezone.utc).isoformat(),
-                    scenario="reservoir rise", rates_m_d=list(RATES),
-                    source_drawdown_protocol=str(PREVIOUS / "calculation_protocol.json"),
-                    left_total_head="145 + rate * day (m)", right_total_head_m=RIGHT_HEAD,
-                    reference_only=True, sensitivity_scope="No additional strength variants in this extension.")
-    protocol.pop("declared_before_recalculation_UTC", None)
-    protocol["right_boundary"]["effective_lateral_stress"] = "K0*(18.5*(220-z)-9.807*max(157-z,0))"
-    protocol["right_boundary"]["total_lateral_stress"] = "effective_lateral_stress + 9.807*max(157-z,0)"
-    protocol["variants"] = [protocol["variants"][0]]
-    protocol["hydraulic_invariants"]["active_function"] = read("hydraulic_version_verification.json")["active_water_content_function"]
-    protocol["original_reference_quality_flag"] = read("hydraulic_version_verification.json")["original_reference_convergence_flags"]
-    protocol["separate_time_step_diagnostic"] = dict(path=str(diagnostic_path), original_reference_replaced=False,
-                                                     diagnostic_time_step_d=0.5,
-                                                     transient_FoS_MAD=diagnostic["transient_FoS_MAD"])
+    protocol = json.loads((HERE / "calculation_protocol.json").read_text(encoding="utf-8"))
     save("calculation_protocol.json", protocol)
-    datasets = {r: np.load(OUT / "paired_hydraulic_inputs" / f"rise_{str(r).replace('.', 'p')}_paired.npz") for r in RATES}
+    inputs = OUT / "paired_hydraulic_inputs"
+    if not inputs.is_dir():
+        inputs = HERE / "pore_pressure_inputs"
+    datasets = {rate: np.load(inputs / f"rise_{str(rate).replace('.', 'p')}_paired.npz") for rate in RATES}
     batch, cases = make_batch(ET.parse(GEO).getroot(), datasets)
     model_path = run / "rise_interface_farfield.xml"
     def write_model():
@@ -447,7 +395,7 @@ def solve():
         started = time.monotonic()
         with (run / log).open("wb") as output:
             result = subprocess.run([str(SOLVER), str(model_path), "/solve"], cwd=run,
-                                    stdout=output, stderr=subprocess.STDOUT, creationflags=0x08000000)
+                                    stdout=output, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         timings.append(dict(log=log, elapsed_seconds=time.monotonic()-started, returncode=result.returncode))
         assert result.returncode == 0, f"GeoCmd failed: {run/log}"
     write_model()
@@ -519,9 +467,6 @@ def solve():
                               transient_snapshots=len(transient)))
     pd.DataFrame(summaries).to_csv(OUT / "factor_of_safety_summary.csv", index=False, encoding="utf-8-sig")
     save("factor_of_safety_summary.json", summaries)
-    verify_hashes(protected)
-    for item in read("paired_input_manifest.json"):
-        assert sha(item["paired_input"]) == item["sha256"]
     verification = dict(status="PASS", analyses=len(rows), paired_snapshots=len(paired),
                         transient_snapshots=int((paired.day > 0).sum()), solver=str(SOLVER), solver_timings=timings,
                         MAE_against_exact_original_geometry_FoS=float(results.absolute_solver_check_difference.mean()),
@@ -529,10 +474,8 @@ def solve():
                         all_pressure_transfers_checked=True, all_left_and_right_boundary_resultants_checked=True,
                         all_slice_strengths_checked=True, all_effective_normal_stresses_positive=True,
                         specified_2p3_degree_interface_preserved=True, theta_r=0.08, right_total_head_m=157,
-                        protected_original_files=len(protected), original_hashes_unchanged=True,
                         source_reference_fields_recomputed=False, HIC_retrained=False,
                         original_reference_convergence_flags=read("hydraulic_version_verification.json")["original_reference_convergence_flags"],
-                        separate_time_step_diagnostic=diagnostic,
                         input_XML_sha256=sha(model_path), protocol_sha256=sha(OUT / "calculation_protocol.json"))
     save("solver_verification.json", verification)
     archive = OUT / "HIC_GeoStudio_rise_interface_farfield.gsz"

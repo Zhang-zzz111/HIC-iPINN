@@ -23,8 +23,7 @@ import torch
 import run_sensitivity as study
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "mass_balance_cumulative"
-DOC = Path(r"C:\Users\Administrator\Desktop\Manuscript.docx")
+OUT = study.OUTPUT / "mass_balance_cumulative"
 SPEEDS = (.8, 2.7, 4.5, 4.7)
 PAPER_DAYS = {.8: 37., 2.7: 11., 4.5: 7., 4.7: 6.}
 # Bracket the narrow constitutive transitions in pressure-head coordinates.
@@ -187,17 +186,23 @@ def cumulative(rows):
                for i,key in enumerate(keys)}}
 
 
+def trial_folder(run_id):
+    trained = study.RUNS / run_id
+    return trained if (trained / 'checkpoints/best_route1.pt').is_file() else ROOT / 'runs' / run_id
+
+
 def load_model(run_id):
-    run = ROOT/'runs'/run_id
-    ck = torch.load(run/'model_with_config.pt', map_location='cpu', weights_only=False)
-    conf=ck['config']; m,_=study.load_source(conf['direction'])
+    run = trial_folder(run_id)
+    ck = torch.load(run / 'checkpoints/best_route1.pt', map_location='cpu', weights_only=False)
+    conf = json.loads((run / 'config.json').read_text(encoding='utf-8'))
+    m, _ = study.load_source(conf['direction'])
     if conf['source_sha256'] != study.sha(ROOT/'sources'/f'hic_{conf["direction"]}.py'):
         raise RuntimeError('Training source differs from checkpoint provenance')
     if conf['steady_sha256'] != study.sha(m.STEADY_CKPT_PATH):
         raise RuntimeError('Initial-field weights differ from checkpoint provenance')
     study.install_switch(m,conf['switch'],conf['alpha'])
-    m.T_MAX=ck['T_MAX']
-    model=m.PINN_SpaceTime(t1=ck['T_MAX']).to(m.device)
+    m.T_MAX = 30.0
+    model=m.PINN_SpaceTime(t1=m.T_MAX).to(m.device)
     model.load_state_dict(ck['model_state'],strict=True)
     model.eval()
     for p in model.parameters():p.requires_grad_(False)
@@ -239,12 +244,11 @@ def verify():
 
 
 def record_basis():
-    # Preserve the approved evaluation definition instead of silently rereading
-    # an independently edited manuscript or changing the hydraulic laws.
-    basis=json.loads((ROOT/'provenance/approved_mass_calculation_basis.json').read_text(encoding='utf-8'))
-    basis['supplementary_study']='Drawdown retrained with boundary-only complementarity loss; rising results reused.'
-    basis['definition_reused_without_change']=True
-    save(OUT/'calculation_basis.json',basis)
+    save(OUT/'calculation_basis.json', {
+        'evaluation': 'Complete 30 m water-level change for each gating case',
+        'numerator': 'Time integral of the absolute instantaneous storage-plus-outflow residual',
+        'denominator': 'Time integral of the absolute storage-change rate plus the four absolute boundary discharges',
+        'outflow_sign': 'positive', 'time_integration': 'trapezoidal'})
 
 
 def pilot(run_id):
@@ -402,7 +406,7 @@ def summarize():
 def worker(run_id):
     tic=time.perf_counter()
     m,model,conf=load_model(run_id)
-    weight_file=ROOT/'runs'/run_id/'model_with_config.pt'
+    weight_file=trial_folder(run_id)/'checkpoints/best_route1.pt'
     weight_hash=study.sha(weight_file)
     source_hash=study.sha(ROOT/'sources'/f'hic_{conf["direction"]}.py')
     for speed in SPEEDS:

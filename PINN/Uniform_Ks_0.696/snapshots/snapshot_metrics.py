@@ -15,17 +15,15 @@ import torch
 from extend_reference import KS, OUT
 from dataset import contour, quads
 from evaluate import load_model
-from experiment import DIRECTIONS, PROJECT, case_name, save_json, sha
+from experiment import DIRECTIONS, case_name, save_json, sha
 
 SCENARIOS = [(8, 37), (27, 11), (47, 6), (45, 7)]
 METRICS = ("pressure_MAE_m", "pressure_RMSE_m", "phreatic_MAE_m", "phreatic_RMSE_m")
 
 
 def install_extrapolation(module, model, direction):
-    if direction == "rise":
-        path = PROJECT / "提交版程序/上升/修改vgpinn外推.py"
-    else:
-        path = PROJECT / "提交版程序/下降/下降修改vg外推.py"
+    path = KS.parent / "HIC-iPINN" / direction / "amplitude.py"
+    if direction == "drawdown":
         module.H_EXTRAP_DH = 36.0
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     reservoir = next(f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == "Hres_of_t_v")
@@ -88,7 +86,7 @@ def main():
     for direction in DIRECTIONS:
         m, model, meta = load_model(direction, "retrained")
         assert meta["K_training_m_d"] == meta["K_reference_m_d"] == .696 and m.SEED == 2025
-        with (KS / "evaluation" / direction / "retrained/metrics_by_day.csv").open(encoding="utf-8-sig") as f:
+        with (KS / "evaluation" / direction / "metrics_by_day.csv").open(encoding="utf-8-sig") as f:
             daily = {(abs(float(r["rate_m_d"])), int(r["day"])): r for r in csv.DictReader(f)}
         details[direction] = dict(model=meta, snapshots=[])
         for case, day in SCENARIOS:

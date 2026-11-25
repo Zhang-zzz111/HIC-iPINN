@@ -782,7 +782,10 @@ class PINN_SpaceTime(nn.Module):
         # Map physical time t (days) to progress s in [0,1] via T_end(v).
         t_end = Tend_of_v(v)  # (n,1)
         s = t / (t_end + 1e-12)
-        ts = 2.0 * torch.clamp(s, 0.0, 1.0) - 1.0
+        if getattr(self, "extended_time", False):
+            ts = torch.clamp(2.0 * s - 1.0, -1.0, 3.0)
+        else:
+            ts = 2.0 * torch.clamp(s, 0.0, 1.0) - 1.0
 
         # 3) Normalize scenario parameter v to [-1, 1]
         v_min, v_max = float(V_MIN), float(V_MAX)
@@ -3033,7 +3036,8 @@ def append_pinn_prediction_to_pressure_head_excel(model, in_xlsx: str, out_xlsx:
         if write_abs_error:
             df[err_col] = np.abs(err)
         else:
-            df[err_col] = err
+            signed_col = "Signed_Error" if err_col == "Absolute_Error" else err_col
+            df[signed_col] = err
         mae = float(np.mean(np.abs(err)))
         rmse = float(np.sqrt(np.mean(err ** 2)))
         max_abs = float(np.max(np.abs(err)))

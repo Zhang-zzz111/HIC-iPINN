@@ -16,3 +16,11 @@
 | [heterogeneity-drawdown-training-data.zip](https://github.com/Zhang-zzz111/HIC-iPINN/releases/download/data-v1/heterogeneity-drawdown-training-data.zip) | GeoStudio reference fields and training tensors for the conductivity-field experiments | 32 | 34.5 |
 | [component-rise-daily-predictions.zip](https://github.com/Zhang-zzz111/HIC-iPINN/releases/download/data-v1/component-rise-daily-predictions.zip) | Daily rise fields and phreatic lines for the four component variants | 9,093 | 1,553.3 |
 | [drawdown-training-and-evaluation-inputs.zip](https://github.com/Zhang-zzz111/HIC-iPINN/releases/download/data-v1/drawdown-training-and-evaluation-inputs.zip) | Training and evaluation inputs for the complementarity-constrained drawdown models | 3 | 11.9 |
+
+## Evaluation data
+
+| Download | Contents |
+| --- | --- |
+| [drawdown-physical-diagnostics.zip](https://github.com/Zhang-zzz111/HIC-iPINN/releases/download/data-v2/drawdown-physical-diagnostics.zip) | Evaluation times, pointwise residuals, boundary fluxes, storage and discharge histories, and Figure 10 ratios |
+| [drawdown-components-day7.zip](https://github.com/Zhang-zzz111/HIC-iPINN/releases/download/data-v2/drawdown-components-day7.zip) | Four component predictions and the matching reference pressure heads at 4.5 m/d on Day 7 |
+| [extended-predictions.zip](https://github.com/Zhang-zzz111/HIC-iPINN/releases/download/data-v2/extended-predictions.zip) | Pressure-head fields, phreatic lines and MAEs for five models in the six Appendix F.2 cases |

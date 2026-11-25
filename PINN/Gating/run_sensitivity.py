@@ -36,14 +36,15 @@ import torch
 
 ROOT = Path(__file__).resolve().parent
 SEEDS = (2025, 2026, 2027)
-DIRECTIONS = ("drawdown",)  # Rising results are frozen/reused, never retrained here.
+DIRECTIONS = ("rise", "drawdown")
 VARIANTS = (("exp", .12), ("exp", .06), ("exp", .24),
             ("tanh", .12), ("rational", .12))
 TEST_SPEEDS = (.8, 2.7, 4.5, 4.7)
 PROGRESS = (.01, .03, .1, .25, .5, .75, 1.)
 SOURCE_DIR = ROOT / "sources"
-RUNS = ROOT / "runs"
-DATA = ROOT / "data_cache"
+OUTPUT = Path(os.environ.get("HIC_GATING_OUTPUT", ROOT.parents[1] / "outputs/gating"))
+RUNS = OUTPUT / "runs"
+DATA = Path(os.environ.get("HIC_GATING_DATA", ROOT / "data_cache"))
 
 
 def now():
@@ -82,20 +83,16 @@ def seed_all(seed):
 
 
 def load_source(direction):
-    if direction not in DIRECTIONS:
-        raise ValueError('This supplementary study trains drawdown only; rise is reused.')
     path = SOURCE_DIR / f"hic_{direction}.py"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
-    # Refuse the originals' random-initial-field fallback if the weight is missing.
-    steady_path = next(ast.literal_eval(n.value) for n in tree.body
-                       if isinstance(n, ast.Assign) and any(
-                           isinstance(t, ast.Name) and t.id == "STEADY_CKPT_PATH" for t in n.targets))
-    if not Path(steady_path).is_file():
-        raise FileNotFoundError(steady_path)
+    steady = ROOT.parent / "Steady" / direction / "steady.pt"
+    assignment = next(node for node in tree.body if isinstance(node, ast.Assign) and
+                      any(isinstance(target, ast.Name) and target.id == "STEADY_CKPT_PATH" for target in node.targets))
+    assignment.value = ast.copy_location(ast.Constant(str(steady)), assignment.value)
     spec = importlib.util.spec_from_file_location(f"hic_{direction}_sensitivity", path)
     m = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = m
-    spec.loader.exec_module(m)
+    exec(compile(tree, str(path), "exec"), m.__dict__)
     if m.device.type != "cuda":
         raise RuntimeError("This batch requires the verified CUDA environment.")
     return m, tree
@@ -123,58 +120,12 @@ def cache_summary(cache):
 
 
 def prepare(direction):
-    DATA.mkdir(exist_ok=True)
-    m, tree = load_source(direction)
-    prefix, call = main_parts(tree, direction)
-    ns = m.__dict__
-    seed_all(2025)  # freeze all data selection once, shared by every run
-    exec(compile(ast.Module(body=prefix, type_ignores=[]), str(SOURCE_DIR / f"hic_{direction}.py"), "exec"), ns)
-    ns["ckpt_dir"] = "__PER_RUN_CHECKPOINTS__"
-    kwargs = {kw.arg: eval(compile(ast.Expression(kw.value), "<official train kwargs>", "eval"), ns)
-              for kw in call.keywords}
+    bundle = torch.load(DATA / direction / f"{direction}.pt", map_location="cpu", weights_only=False)
     sign = 1 if direction == "rise" else -1
-    train = kwargs["preloaded_field_cache"]
-    val = kwargs["preloaded_val_field_cache"]
-    assert set(train) == {sign * v for v in (1., 2., 3.)}
-    assert set(val) == {sign * v for v in (1.5, 2.5)}
-    ph = kwargs["preloaded_phreatic_cache"]
-    assert ph and set(ph) == set(train) and kwargs["use_data_constraint"]
-    assert all(vc for c in (train, val, ph) for vc in c.values())
+    assert set(bundle["kwargs"]["preloaded_field_cache"]) == {sign * r for r in (1., 2., 3.)}
+    assert set(bundle["kwargs"]["preloaded_val_field_cache"]) == {sign * r for r in (1.5, 2.5)}
+    return bundle
 
-    cn = "上升" if direction == "rise" else "下降"
-    test_root = Path(r"G:\Software\Pycharm\Project1\提交版程序") / cn / (cn + "数据") / "瞬态渗流场" / "预测数据"
-    test = {}
-    ph_test = {}
-    for speed in TEST_SPEEDS:
-        case = test_root / "压力水头数据" / f"库水位{cn}{speed:g}md"
-        vc = m.build_field_cache_from_excels(str(case), value_is_total_head=False,
-                                             value_is_kpa=False, validate_total_head=True)
-        # No t=0 in transient accuracy averages: the initial field is shared.
-        test[sign * speed] = {d: a for d, a in vc.items() if 0 < d <= math.floor(30. / speed + 1e-10)}
-        matches = [p for p in (test_root / "浸润线数据").iterdir()
-                   if p.is_file() and re.search(rf"{cn}\s*{re.escape(f'{speed:g}')}(?:md)?$", p.stem)]
-        assert len(matches) == 1, matches
-        pc = m.build_phreatic_cache_from_table(str(matches[0]))
-        ph_test[sign * speed] = {d: a for d, a in pc.items() if d in test[sign * speed]}
-        assert test[sign * speed] and ph_test[sign * speed]
-    assert not (set(test) & (set(train) | set(val)))
-
-    roots = [Path(ns["TRAIN_CASES_ROOT"]), Path(ns["PHREATIC_ROOT_DIR"]), test_root]
-    files = sorted({p for root in roots for p in root.rglob("*")
-                    if p.is_file() and p.suffix.lower() in (".xlsx", ".csv", ".xls")})
-    manifest = [{"path": str(p), "bytes": p.stat().st_size, "sha256": sha(p)} for p in files]
-    save_json(DATA / f"{direction}_input_files.json", manifest)
-    bundle = {"kwargs": kwargs, "tmax": float(ns["T_MAX"]), "test": test, "test_phreatic": ph_test,
-              "source_sha256": sha(SOURCE_DIR / f"hic_{direction}.py"),
-              "steady_sha256": sha(m.STEADY_CKPT_PATH), "prepared_at": now()}
-    torch.save(bundle, DATA / f"{direction}.pt")
-    save_json(DATA / f"{direction}_splits.json", {
-        "training": cache_summary(train), "validation": cache_summary(val),
-        "test": cache_summary(test), "training_phreatic": cache_summary(ph),
-        "epochs": kwargs["epochs"], "pde_points_per_epoch": kwargs["n_pde"],
-        "source_sha256": bundle["source_sha256"], "steady_sha256": bundle["steady_sha256"],
-        "test_excludes_day0": True, "tmax": bundle["tmax"]})
-    print(f"[PREPARED] {direction}: train={sorted(train)}, val={sorted(val)}, test={sorted(test)}", flush=True)
 
 
 def install_switch(m, kind, alpha):
@@ -398,12 +349,12 @@ class ProgressStream:
 
 
 def worker(direction, kind, alpha, seed, smoke=False):
-    out = (ROOT / "smoke" if smoke else RUNS) / run_id(direction, kind, alpha, seed)
+    out = (OUTPUT / "smoke" if smoke else RUNS) / run_id(direction, kind, alpha, seed)
     out.mkdir(parents=True, exist_ok=True)
     if (out / 'checkpoints').exists() or (out / 'model_with_config.pt').exists():
         raise RuntimeError(f'Refuse to overwrite existing trial weights: {out}')
     m, _ = load_source(direction)
-    bundle = torch.load(DATA / f"{direction}.pt", map_location="cpu", weights_only=False)
+    bundle = prepare(direction)
     assert bundle["source_sha256"] == sha(SOURCE_DIR / f"hic_{direction}.py")
     assert bundle["steady_sha256"] == sha(m.STEADY_CKPT_PATH)
     m.T_MAX = bundle["tmax"]
@@ -415,7 +366,7 @@ def worker(direction, kind, alpha, seed, smoke=False):
               "smoke_test_only": smoke, "started_at": now(), "source_sha256": bundle["source_sha256"],
               "steady_sha256": bundle["steady_sha256"], "gpu": torch.cuda.get_device_name(),
               "pytorch": torch.__version__, "python": sys.version,
-              "s50": alpha*math.log(2.), "data_bundle_sha256": sha(DATA / f"{direction}.pt")}
+              "s50": alpha*math.log(2.), "data_bundle_sha256": sha(DATA / direction / f"{direction}.pt")}
     # Include actual default hyperparameters as well as official-main overrides.
     effective = {k: p.default for k, p in inspect.signature(m.train_spacetime_causal).parameters.items()
                  if p.default is not inspect.Parameter.empty}
@@ -459,8 +410,10 @@ def worker(direction, kind, alpha, seed, smoke=False):
 
 
 def summarize():
-    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS.glob("*/result.json"))]
-    save_csv(ROOT / "individual_results.csv", rows)
+    results = {p.parent.name: p for p in (ROOT / "runs").glob("*/result.json")}
+    results.update({p.parent.name: p for p in RUNS.glob("*/result.json")})
+    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(results.values())]
+    save_csv(OUTPUT / "individual_results.csv", rows)
     metrics = ("pressure_RMSE_m", "pressure_MAE_m", "pressure_R2", "PDE_mean_abs_per_day",
                "PDE_p95_per_day", "MB_mean_percent", "MB_max_percent", "phreatic_RMSE_m", "train_seconds")
     groups = []
@@ -476,13 +429,14 @@ def summarize():
                 row[key+"_mean"] = statistics.mean(vals) if vals else None
                 row[key+"_sample_std"] = statistics.stdev(vals) if len(vals) > 1 else None
             groups.append(row)
-    save_csv(ROOT / "summary_mean_sample_std.csv", groups)
+    save_csv(OUTPUT / "summary_mean_sample_std.csv", groups)
     return rows
 
 
 def batch():
     ROOT.mkdir(exist_ok=True)
-    lock = ROOT / "batch.lock"
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    lock = OUTPUT / "batch.lock"
     # Exclusive creation prevents accidentally starting two GPU queues.
     with lock.open("x", encoding="utf-8") as f:
         f.write(str(os.getpid()))
@@ -496,8 +450,8 @@ def batch():
             folder.mkdir(parents=True, exist_ok=True)
             if (folder / "result.json").exists():
                 continue
-            if (ROOT / "STOP_AFTER_CURRENT_RUN").exists():
-                save_json(ROOT / "batch_status.json", {"status": "stopped_between_runs", "updated_at": now()})
+            if (OUTPUT / "STOP_AFTER_CURRENT_RUN").exists():
+                save_json(OUTPUT / "batch_status.json", {"status": "stopped_between_runs", "updated_at": now()})
                 return
             status = {"status": "running", "started_at": started, "updated_at": now(), "pid": os.getpid(),
                       "current_run": rid, "position": index+1, "total_runs": len(jobs),
@@ -508,13 +462,13 @@ def batch():
                 child = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                                          env={**os.environ, "PYTHONIOENCODING": "utf-8"})
                 status["worker_pid"] = child.pid
-                save_json(ROOT / "batch_status.json", status)
+                save_json(OUTPUT / "batch_status.json", status)
                 rc = child.wait()
             summarize()
             if rc != 0:
-                save_json(ROOT / "batch_status.json", {**status, "status": "failed", "exit_code": rc, "updated_at": now()})
+                save_json(OUTPUT / "batch_status.json", {**status, "status": "failed", "exit_code": rc, "updated_at": now()})
                 raise RuntimeError(f"Run failed: {rid}; see {folder / 'run.log'}")
-        save_json(ROOT / "batch_status.json", {"status": "complete", "completed": len(summarize()),
+        save_json(OUTPUT / "batch_status.json", {"status": "complete", "completed": len(summarize()),
                                                "total_runs": len(jobs), "finished_at": now(), "started_at": started})
     finally:
         lock.unlink(missing_ok=True)

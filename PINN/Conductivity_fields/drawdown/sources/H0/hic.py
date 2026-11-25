@@ -106,7 +106,8 @@ class SteadyRichardsPINN(nn.Module):
 STEADY_IC_MODEL = SteadyRichardsPINN(width=128, depth=6).to(device)
 
 # ！！！请确保这里的路径指向你上一步训练好的初始场模型！！！
-STEADY_CKPT_PATH = 'G:\\UBZ\\Journal of Hydrology\\审稿意见11_非均质与水力参数敏感性_20261114\\initial_models\\H0\\steady_initial.pt'
+from pathlib import Path as _WeightPath
+STEADY_CKPT_PATH = str(_WeightPath(__file__).resolve().parents[2] / 'initial_models/H0/steady_initial.pt')
 
 if os.path.exists(STEADY_CKPT_PATH):
     ckpt = torch.load(STEADY_CKPT_PATH, map_location=device)

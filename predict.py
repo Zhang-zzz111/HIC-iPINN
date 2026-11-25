@@ -1,5 +1,6 @@
 """Predict pressure head and the phreatic line for a constant reservoir-level change rate."""
 import argparse
+import csv
 import importlib.util
 from pathlib import Path
 import sys
@@ -13,8 +14,16 @@ COMPONENTS = ("Soft-IC", "Hard-IC-direct", "Soft-IC-direct", "Without-PDE")
 MODELS = ("HIC-iPINN", "MLP", "XGBoost", "XPINN-Spatial", "XPINN-Temporal") + COMPONENTS
 
 
-def source(path):
+def drawdown_cases():
+    path = ROOT / "PINN/HIC-iPINN/drawdown/results/table2_physics/cases.csv"
+    with path.open(newline="") as stream:
+        return [{key: float(value) for key, value in row.items()} for row in csv.DictReader(stream)]
+
+
+def source(path, profile=""):
     name = "_seepage_" + "_".join(path.relative_to(ROOT).with_suffix("").parts).replace("-", "_")
+    if profile:
+        name += "_" + profile
     if name in sys.modules:
         return sys.modules[name]
     spec = importlib.util.spec_from_file_location(name, path)
@@ -45,30 +54,35 @@ class TreeField(torch.nn.Module):
 
 def load_model(name, direction, extended, amplitude):
     hic = ROOT / "PINN" / "HIC-iPINN" / direction
-    scanner = source(hic / "model.py")
-    if extended and amplitude > 30:
+    beyond_amplitude = extended and amplitude > 30 + 1e-10
+    profile = "extended" if beyond_amplitude else ""
+    scanner = source(hic / "model.py", profile)
+    if beyond_amplitude:
         ext = source(hic / "amplitude.py")
         scanner.Hres_of_t_v = ext.Hres_of_t_v
-    elif hasattr(scanner, "_ordinary_head"):
-        scanner.Hres_of_t_v = scanner._ordinary_head
     if name == "HIC-iPINN":
         model = network(scanner, hic / "best.pt")
-        if extended and amplitude > 30:
+        if beyond_amplitude:
             forward = FunctionType(ext.PINN_SpaceTime.forward.__code__, scanner.__dict__)
             model.forward = MethodType(forward, model)
     elif name in COMPONENTS:
         folder = ROOT / "PINN" / "Components" / name / direction
-        entry = folder / ("amplitude.py" if extended and amplitude > 30 else "model.py")
-        if not entry.exists():
-            raise ValueError(f"The archived {direction} {name} component model uses the 30 m training amplitude.")
-        model = network(source(entry), folder / "best.pt")
+        if direction == "drawdown":
+            component = source(folder / "model.py", profile)
+            if beyond_amplitude:
+                component.Hres_of_t_v = scanner.Hres_of_t_v
+            model = network(component, folder / "best.pt")
+            model.extended_time = beyond_amplitude
+        else:
+            entry = folder / ("amplitude.py" if beyond_amplitude else "model.py")
+            model = network(source(entry), folder / "best.pt")
     elif name == "MLP":
         folder = ROOT / "MLP" / direction
         model = network(source(folder / ("amplitude.py" if extended else "model.py")), folder / "best.pt")
     elif name == "XGBoost":
         from xgboost import XGBRegressor
         folder = ROOT / "XGBoost" / direction
-        module = source(folder / ("amplitude.py" if extended and amplitude > 30 else "model.py"))
+        module = source(folder / ("amplitude.py" if beyond_amplitude else "model.py"))
         trees = XGBRegressor()
         trees.load_model(folder / "xgboost_model.json")
         device = "cpu" if extended else scanner.device.type
@@ -96,10 +110,6 @@ def coordinates(path):
 
 
 def predict(name, direction, rate, day, mesh, extended=False, line=True):
-    ordinary = source(ROOT / "PINN" / "HIC-iPINN" / direction / "model.py")
-    if not hasattr(ordinary, "_ordinary_head"):
-        ordinary._ordinary_head = ordinary.Hres_of_t_v
-    ordinary.Hres_of_t_v = ordinary._ordinary_head
     model, hydraulic = load_model(name, direction, extended, day * rate)
     ids, x, z = coordinates(mesh)
     v = rate if direction == "rise" else -rate
@@ -123,18 +133,26 @@ def main():
     parser.add_argument("--model", choices=MODELS, default="HIC-iPINN")
     parser.add_argument("--direction", choices=["rise", "drawdown"], required=True)
     parser.add_argument("--rate", type=float, required=True, help="Positive rate magnitude in m/d")
-    parser.add_argument("--day", type=float, required=True)
-    parser.add_argument("--mesh", type=Path, default=ROOT / "GeoStudio/mesh/mesh_nodes_6601.csv")
+    time = parser.add_mutually_exclusive_group(required=True)
+    time.add_argument("--day", type=float, help="Simulation time in days")
+    time.add_argument("--physical-endpoint", action="store_true", help="Use the drawdown time specified in Table 2")
+    parser.add_argument("--mesh", type=Path, default=ROOT / "GeoStudio/mesh/prediction_nodes_6601.csv")
     parser.add_argument("--extended", action="store_true", help="Use the extended evaluation used in Appendix F.2")
     parser.add_argument("--output", type=Path, required=True, help="Output .npz file")
     args = parser.parse_args()
+    if args.physical_endpoint:
+        schedules = {case["rate_m_d"]: case["day"] for case in drawdown_cases()}
+        if args.direction != "drawdown" or args.rate not in schedules:
+            parser.error("--physical-endpoint requires drawdown at 0.8, 2.7, 4.5 or 4.7 m/d.")
+        args.day = schedules[args.rate]
+        args.extended = args.day * args.rate > 30 + 1e-10
     if args.rate <= 0 or args.day < 0:
         parser.error("Rate must be positive and day must be nonnegative.")
     if args.output.suffix.lower() != ".npz":
         parser.error("Use .npz for the output filename.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result = predict(args.model, args.direction, args.rate, args.day, args.mesh, args.extended)
-    np.savez_compressed(args.output, **result)
+    np.savez_compressed(args.output, **result, day=args.day, rate_m_d=args.rate, direction=args.direction)
     print(f"{args.output} ({len(result['node_id'])} nodes)")
 
 

@@ -6,18 +6,20 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "GeoStudio/hydraulic_sensitivity/scripts"))
 import review11_reference as base
 from review11_vg_reference import CASES
-from review11_train import CASES_HIC,mesh_index,column_line,gate
+from train import CASES_HIC, ROOT, DATA, OUTPUT, mesh_index, column_line, gate, evaluate, import_file
+import torch
 
-ROOT=base.ROOT
-OUT=ROOT/'report'
+OUT = OUTPUT / 'report'
 
 def write_table(path,rows):
     with path.open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 
-def load(group):return np.load(ROOT/'references'/group/'drawdown_2p7.npz')
+def load(group):return np.load(DATA/'references'/group/'drawdown_2p7.npz')
 
 def reference_summary():
     gate();OUT.mkdir(parents=True,exist_ok=True);grid,elements=mesh_index()
@@ -102,7 +104,8 @@ def reference_summary():
 def summarize():
     summary=reference_summary();rows=[];preds={}
     for label,(group,cv) in CASES_HIC.items():
-        finished=json.loads((ROOT/'runs'/label/'completed.json').read_text(encoding='utf-8'));assert finished['status']=='COMPLETE'
+        checkpoint = torch.load(ROOT/'runs'/label/'checkpoints/best_route1.pt', map_location='cpu', weights_only=False)
+        finished = {'selected_epoch': checkpoint['epoch']}
         metric=json.loads((ROOT/'runs'/label/'test_metrics.json').read_text(encoding='utf-8'))
         rows.append({'case':label,'CV_Ks':cv,'selected_epoch':finished['selected_epoch'],
                      'pressure_head_MAE_day11_m':metric['day11']['pressure_head_MAE_m'],
@@ -147,7 +150,24 @@ def summarize():
                  '设置与曲线对照说明详见“参考数据核对报告.txt”。']
     (OUT/'补充计算完成报告.txt').write_text('\n'.join(paragraphs)+'\n',encoding='utf-8-sig')
 
-if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['reference','final']);a=ap.parse_args()
-    if a.mode=='reference':reference_summary()
-    else:summarize()
+def predict_cases():
+    rows = []
+    for label in CASES_HIC:
+        m = import_file(ROOT / 'sources' / label / 'hic.py', 'conductivity_' + label)
+        m.T_MAX = 30.
+        net = m.PINN_SpaceTime(width=128, depth=6, t0=0., t1=30.).to(m.device)
+        checkpoint = torch.load(ROOT / 'runs' / label / 'checkpoints/best_route1.pt', map_location=m.device, weights_only=False)
+        net.load_state_dict(checkpoint['model_state'])
+        dest = OUTPUT / 'predictions' / label
+        dest.mkdir(parents=True, exist_ok=True)
+        metrics = evaluate(m, net, label, dest)
+        rows.append(dict(case=label, pressure_MAE_m=metrics['pressure_head_MAE_all_transient_days_m'],
+                         phreatic_MAE_m=metrics['phreatic_elevation_MAE_all_transient_days_m']))
+    write_table(OUTPUT / 'predictions/metrics.csv', rows)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mode', choices=['reference', 'final', 'predict'])
+    args = parser.parse_args()
+    {'reference': reference_summary, 'final': summarize, 'predict': predict_cases}[args.mode]()

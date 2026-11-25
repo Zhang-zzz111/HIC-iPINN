@@ -2999,7 +2999,8 @@ def append_pinn_prediction_to_pressure_head_excel(model, in_xlsx: str, out_xlsx:
         if write_abs_error:
             df[err_col] = np.abs(err)
         else:
-            df[err_col] = err
+            signed_col = "Signed_Error" if err_col == "Absolute_Error" else err_col
+            df[signed_col] = err
         mae = float(np.mean(np.abs(err)))
         rmse = float(np.sqrt(np.mean(err ** 2)))
         max_abs = float(np.max(np.abs(err)))

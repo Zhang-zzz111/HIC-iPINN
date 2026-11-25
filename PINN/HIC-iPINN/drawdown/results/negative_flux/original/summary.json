@@ -1,272 +1,264 @@
 {
-  "provenance": {
-    "model": "hic",
-    "label": "HIC-iPINN",
-    "version": "old",
-    "checkpoint": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\old_checkpoints\\hic.pt",
-    "checkpoint_sha256": "2cfc527b533bd83fdd98b92a3e178dc282dcc9147e1c29885308f7a54d7301b5",
-    "epoch": 29400,
-    "source_sha256": "a65d46e5e1943721433425896f65639db67db1bfffa3a0d2e21b7da90ce0fe8a",
-    "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
-    "evaluation_protocol_sha256": "059d1da4640329f91fa6996b304cb3b2d4cdb2a0d0dbbd29cd795461180a0ad3"
-  },
   "by_case": [
     {
-      "key": "v0.8_day37",
+      "key": "v0.8",
+      "file": "v0.8.npz",
       "rate_m_d": 0.8,
-      "day": 37,
-      "water_level_m": 145.4,
+      "day": 37.5,
+      "water_level_m": 145.0,
       "extrapolation": false,
       "n": 2000,
       "positive_pressure_m": {
         "n": 2000,
-        "mean": 0.004752706527709961,
-        "mean_abs": 0.004752706527709961,
-        "RMS": 0.036253601215479526,
-        "max_abs": 0.42301177978515625
+        "mean": 0.004705972671508789,
+        "mean_abs": 0.004705972671508789,
+        "RMS": 0.035975751958537236,
+        "max_abs": 0.4213123321533203
       },
       "inward_flux_m_d": {
         "n": 2000,
-        "mean": 1.157257406315182e-05,
-        "mean_abs": 1.157257406315182e-05,
-        "RMS": 5.768069090429951e-05,
-        "max_abs": 0.000385505729354918
+        "mean": 9.424770746136346e-06,
+        "mean_abs": 9.424770746136346e-06,
+        "RMS": 4.8525946746386285e-05,
+        "max_abs": 0.00033002765849232674
       },
       "raw_qn_m_d": {
         "n": 2000,
-        "mean": 0.023876919639069235,
-        "mean_abs": 0.02390006478719554,
-        "RMS": 0.102325401141837,
-        "max_abs": 0.6341623663902283
+        "mean": 0.02423222782616946,
+        "mean_abs": 0.024251077367661734,
+        "RMS": 0.10313135656853135,
+        "max_abs": 0.6363688111305237
       },
       "product_m2_d": {
         "n": 2000,
-        "mean": 0.000423819782986461,
-        "mean_abs": 0.005384828685615273,
-        "RMS": 0.023997315972062155,
-        "max_abs": 0.2682581512794968
+        "mean": 0.0003774718907671258,
+        "mean_abs": 0.005395745708626637,
+        "RMS": 0.02392929345855822,
+        "max_abs": 0.26811002792703675
       },
       "complete_min_dimensionless": {
         "n": 2000,
-        "mean": 0.0012753171687211755,
-        "mean_abs": 0.0016320696983724782,
-        "RMS": 0.005063939032853411,
-        "max_abs": 0.02982616424560547
+        "mean": 0.0012867585240532767,
+        "mean_abs": 0.0016329892449566314,
+        "RMS": 0.005040670364641825,
+        "max_abs": 0.029960823059082032
       },
       "positive_pressure_count_strict": 48,
       "positive_pressure_gt_001_count": 48,
-      "inflow_count_gt_qtol": 92,
+      "inflow_count_gt_qtol": 84,
       "psi_lt_0": {
         "negative_count": 1952,
         "raw_qn_m_d": {
           "n": 1952,
-          "mean": 0.010148840892223709,
-          "mean_abs": 0.010172555183336724,
-          "RMS": 0.04848102915003242,
-          "max_abs": 0.45030102133750916
+          "mean": 0.01044209232162107,
+          "mean_abs": 0.010461405376428727,
+          "RMS": 0.04937173469193384,
+          "max_abs": 0.4531879723072052
         },
         "raw_product_m2_d": {
           "n": 1952,
-          "mean": -0.0025225623714400488,
-          "mean_abs": 0.002560438553384555,
-          "RMS": 0.008709097070106475,
-          "max_abs": 0.04298807876648425
+          "mean": -0.0025551512756245348,
+          "mean_abs": 0.002586522718083981,
+          "RMS": 0.008705250003082568,
+          "max_abs": 0.04224872021936221
         },
         "outflow_amplitude_m_d": {
           "n": 1952,
-          "mean": 0.010160698037780217,
-          "mean_abs": 0.010160698037780217,
-          "RMS": 0.04848099399322572,
-          "max_abs": 0.45030102133750916
+          "mean": 0.010451748849024898,
+          "mean_abs": 0.010451748849024898,
+          "RMS": 0.04937171025819418,
+          "max_abs": 0.4531879723072052
         },
         "inflow_amplitude_m_d": {
           "n": 1952,
-          "mean": 1.1857145556508012e-05,
-          "mean_abs": 1.1857145556508012e-05,
-          "RMS": 5.8385572753335046e-05,
-          "max_abs": 0.000385505729354918
+          "mean": 9.656527403828223e-06,
+          "mean_abs": 9.656527403828223e-06,
+          "RMS": 4.9118953843432745e-05,
+          "max_abs": 0.00033002765849232674
         },
-        "outflow_full_boundary_mean_m_d": 0.009916841284873492,
-        "inflow_full_boundary_mean_m_d": 1.157257406315182e-05,
+        "outflow_full_boundary_mean_m_d": 0.0102009068766483,
+        "inflow_full_boundary_mean_m_d": 9.424770746136346e-06,
         "threshold_counts": {
-          "outflow": 668,
-          "inflow": 92,
-          "near_zero": 1192
+          "outflow": 677,
+          "inflow": 84,
+          "near_zero": 1191
         },
-        "outflow_fraction_all_points": 0.334,
-        "outflow_fraction_negative_points": 0.3422131147540984
+        "outflow_fraction_all_points": 0.3385,
+        "outflow_fraction_negative_points": 0.3468237704918033
       },
       "psi_lt_minus_001": {
         "negative_count": 1950,
         "raw_qn_m_d": {
           "n": 1950,
-          "mean": 0.009698643986953014,
-          "mean_abs": 0.00972238260041589,
-          "RMS": 0.046324566341822485,
-          "max_abs": 0.4095301628112793
+          "mean": 0.009989216138207331,
+          "mean_abs": 0.010008549001276328,
+          "RMS": 0.04722846176389201,
+          "max_abs": 0.4129471778869629
         },
         "raw_product_m2_d": {
           "n": 1950,
-          "mean": -0.00252328009444741,
-          "mean_abs": 0.002561195123758013,
-          "RMS": 0.008713360760725463,
-          "max_abs": 0.04298807876648425
+          "mean": -0.0025557885973994388,
+          "mean_abs": 0.0025871922156973054,
+          "RMS": 0.008709487363158797,
+          "max_abs": 0.04224872021936221
         },
         "outflow_amplitude_m_d": {
           "n": 1950,
-          "mean": 0.009710513293684452,
-          "mean_abs": 0.009710513293684452,
-          "RMS": 0.04632452951068715,
-          "max_abs": 0.4095301628112793
+          "mean": 0.009998882569741829,
+          "mean_abs": 0.009998882569741829,
+          "RMS": 0.0472284361951277,
+          "max_abs": 0.4129471778869629
         },
         "inflow_amplitude_m_d": {
           "n": 1950,
-          "mean": 1.1869306731437763e-05,
-          "mean_abs": 1.1869306731437763e-05,
-          "RMS": 5.841550639936889e-05,
-          "max_abs": 0.000385505729354918
+          "mean": 9.666431534498816e-06,
+          "mean_abs": 9.666431534498816e-06,
+          "RMS": 4.914413659507096e-05,
+          "max_abs": 0.00033002765849232674
         },
-        "outflow_full_boundary_mean_m_d": 0.009467750461342342,
-        "inflow_full_boundary_mean_m_d": 1.157257406315182e-05,
+        "outflow_full_boundary_mean_m_d": 0.009748910505498283,
+        "inflow_full_boundary_mean_m_d": 9.424770746136346e-06,
         "threshold_counts": {
-          "outflow": 666,
-          "inflow": 92,
-          "near_zero": 1192
+          "outflow": 675,
+          "inflow": 84,
+          "near_zero": 1191
         },
-        "outflow_fraction_all_points": 0.333,
-        "outflow_fraction_negative_points": 0.3415384615384615
+        "outflow_fraction_all_points": 0.3375,
+        "outflow_fraction_negative_points": 0.34615384615384615
       }
     },
     {
-      "key": "v2.7_day11",
+      "key": "v2.7",
+      "file": "v2.7.npz",
       "rate_m_d": 2.7,
-      "day": 11,
-      "water_level_m": 145.3,
+      "day": 11.11111111111111,
+      "water_level_m": 145.0,
       "extrapolation": false,
       "n": 2000,
       "positive_pressure_m": {
         "n": 2000,
-        "mean": 0.008614677429199219,
-        "mean_abs": 0.008614677429199219,
-        "RMS": 0.041524999828465047,
-        "max_abs": 0.43768310546875
+        "mean": 0.008438069343566895,
+        "mean_abs": 0.008438069343566895,
+        "RMS": 0.04082318685768276,
+        "max_abs": 0.4334087371826172
       },
       "inward_flux_m_d": {
         "n": 2000,
-        "mean": 4.263158129651856e-05,
-        "mean_abs": 4.263158129651856e-05,
-        "RMS": 0.00024501476248746975,
-        "max_abs": 0.0017956731608137488
+        "mean": 3.611098630244669e-05,
+        "mean_abs": 3.611098630244669e-05,
+        "RMS": 0.00021429208006805954,
+        "max_abs": 0.0016118234489113092
       },
       "raw_qn_m_d": {
         "n": 2000,
-        "mean": 0.050829914972065,
-        "mean_abs": 0.05091517813465804,
-        "RMS": 0.16062427791828435,
-        "max_abs": 0.7784824967384338
+        "mean": 0.051212577560138695,
+        "mean_abs": 0.05128479953274359,
+        "RMS": 0.16108109537336432,
+        "max_abs": 0.7804623246192932
       },
       "product_m2_d": {
         "n": 2000,
-        "mean": 0.003696931662658594,
-        "mean_abs": 0.007010360424975877,
-        "RMS": 0.030816364954911867,
-        "max_abs": 0.34072863672554377
+        "mean": 0.0035310844015240114,
+        "mean_abs": 0.006862792457216775,
+        "RMS": 0.030289188938638495,
+        "max_abs": 0.3382591905318577
       },
       "complete_min_dimensionless": {
         "n": 2000,
-        "mean": 0.0012074253417305133,
-        "mean_abs": 0.0019287426230904102,
-        "RMS": 0.0049375528453689185,
-        "max_abs": 0.025197505501323735
+        "mean": 0.0012416078078583996,
+        "mean_abs": 0.0019286664065184225,
+        "RMS": 0.004948982705615023,
+        "max_abs": 0.025204347510790006
       },
-      "positive_pressure_count_strict": 181,
-      "positive_pressure_gt_001_count": 178,
-      "inflow_count_gt_qtol": 76,
+      "positive_pressure_count_strict": 183,
+      "positive_pressure_gt_001_count": 169,
+      "inflow_count_gt_qtol": 75,
       "psi_lt_0": {
-        "negative_count": 1819,
-        "raw_qn_m_d": {
-          "n": 1819,
-          "mean": 0.006846527695326086,
-          "mean_abs": 0.00694027498789677,
-          "RMS": 0.027406050213944485,
-          "max_abs": 0.2103431224822998
-        },
-        "raw_product_m2_d": {
-          "n": 1819,
-          "mean": -0.0017850665495956993,
-          "mean_abs": 0.0018580656794502416,
-          "RMS": 0.005422303283468745,
-          "max_abs": 0.02386716320856408
-        },
-        "outflow_amplitude_m_d": {
-          "n": 1819,
-          "mean": 0.006893401341611428,
-          "mean_abs": 0.006893401341611428,
-          "RMS": 0.02740484596881755,
-          "max_abs": 0.2103431224822998
-        },
-        "inflow_amplitude_m_d": {
-          "n": 1819,
-          "mean": 4.687364628534201e-05,
-          "mean_abs": 4.687364628534201e-05,
-          "RMS": 0.00025691585126435163,
-          "max_abs": 0.0017956731608137488
-        },
-        "outflow_full_boundary_mean_m_d": 0.006269548520195594,
-        "inflow_full_boundary_mean_m_d": 4.263158129651856e-05,
-        "threshold_counts": {
-          "outflow": 609,
-          "inflow": 76,
-          "near_zero": 1134
-        },
-        "outflow_fraction_all_points": 0.3045,
-        "outflow_fraction_negative_points": 0.3347993402968664
-      },
-      "psi_lt_minus_001": {
         "negative_count": 1817,
         "raw_qn_m_d": {
           "n": 1817,
-          "mean": 0.006623185305719303,
-          "mean_abs": 0.006717035787384727,
-          "RMS": 0.026523394793597166,
-          "max_abs": 0.20423121750354767
+          "mean": 0.006885188651872187,
+          "mean_abs": 0.006964684494034975,
+          "RMS": 0.027468315743161133,
+          "max_abs": 0.2113950401544571
         },
         "raw_product_m2_d": {
           "n": 1817,
-          "mean": -0.0017858994138353367,
-          "mean_abs": 0.0018589788949610452,
-          "RMS": 0.005425177640349868,
-          "max_abs": 0.02386716320856408
+          "mean": -0.0018024131740535943,
+          "mean_abs": 0.0018648494078867062,
+          "RMS": 0.005421202670741525,
+          "max_abs": 0.023905013286977805
         },
         "outflow_amplitude_m_d": {
           "n": 1817,
-          "mean": 0.006670110546552015,
-          "mean_abs": 0.006670110546552015,
-          "RMS": 0.02652214910162507,
-          "max_abs": 0.20423121750354767
+          "mean": 0.006924936572953581,
+          "mean_abs": 0.006924936572953581,
+          "RMS": 0.02746739564840316,
+          "max_abs": 0.2113950401544571
         },
         "inflow_amplitude_m_d": {
           "n": 1817,
-          "mean": 4.692524083271168e-05,
-          "mean_abs": 4.692524083271168e-05,
-          "RMS": 0.0002570572080020148,
-          "max_abs": 0.0017956731608137488
+          "mean": 3.9747921081394266e-05,
+          "mean_abs": 3.9747921081394266e-05,
+          "RMS": 0.00022482450951116342,
+          "max_abs": 0.0016118234489113092
         },
-        "outflow_full_boundary_mean_m_d": 0.006059795431542506,
-        "inflow_full_boundary_mean_m_d": 4.263158129651856e-05,
+        "outflow_full_boundary_mean_m_d": 0.006291304876528328,
+        "inflow_full_boundary_mean_m_d": 3.611098630244669e-05,
         "threshold_counts": {
-          "outflow": 607,
-          "inflow": 76,
-          "near_zero": 1134
+          "outflow": 612,
+          "inflow": 75,
+          "near_zero": 1130
         },
-        "outflow_fraction_all_points": 0.3035,
-        "outflow_fraction_negative_points": 0.3340671436433682
+        "outflow_fraction_all_points": 0.306,
+        "outflow_fraction_negative_points": 0.3368189323059989
+      },
+      "psi_lt_minus_001": {
+        "negative_count": 1814,
+        "raw_qn_m_d": {
+          "n": 1814,
+          "mean": 0.00655199649073717,
+          "mean_abs": 0.006631623803421726,
+          "RMS": 0.026152443700619418,
+          "max_abs": 0.20190049707889557
+        },
+        "raw_product_m2_d": {
+          "n": 1814,
+          "mean": -0.0018036631436654088,
+          "mean_abs": 0.0018662026347760834,
+          "RMS": 0.0054254658035736885,
+          "max_abs": 0.023905013286977805
+        },
+        "outflow_amplitude_m_d": {
+          "n": 1814,
+          "mean": 0.0065918101470794485,
+          "mean_abs": 0.0065918101470794485,
+          "RMS": 0.026151475710956117,
+          "max_abs": 0.20190049707889557
+        },
+        "inflow_amplitude_m_d": {
+          "n": 1814,
+          "mean": 3.98136563422786e-05,
+          "mean_abs": 3.98136563422786e-05,
+          "RMS": 0.00022501034051920484,
+          "max_abs": 0.0016118234489113092
+        },
+        "outflow_full_boundary_mean_m_d": 0.005978771803401059,
+        "inflow_full_boundary_mean_m_d": 3.611098630244669e-05,
+        "threshold_counts": {
+          "outflow": 609,
+          "inflow": 75,
+          "near_zero": 1130
+        },
+        "outflow_fraction_all_points": 0.3045,
+        "outflow_fraction_negative_points": 0.33572216097023155
       }
     },
     {
-      "key": "v4.5_day7",
+      "key": "v4.5",
+      "file": "v4.5.npz",
       "rate_m_d": 4.5,
-      "day": 7,
+      "day": 7.0,
       "water_level_m": 143.5,
       "extrapolation": true,
       "n": 2000,
@@ -390,129 +382,130 @@
       }
     },
     {
-      "key": "v4.7_day6",
+      "key": "v4.7",
+      "file": "v4.7.npz",
       "rate_m_d": 4.7,
-      "day": 6,
-      "water_level_m": 146.8,
+      "day": 6.382978723404255,
+      "water_level_m": 145.0,
       "extrapolation": false,
       "n": 2000,
       "positive_pressure_m": {
         "n": 2000,
-        "mean": 0.014668651580810547,
-        "mean_abs": 0.014668651580810547,
-        "RMS": 0.060087143065395025,
-        "max_abs": 0.550872802734375
+        "mean": 0.009327506065368652,
+        "mean_abs": 0.009327506065368652,
+        "RMS": 0.0415327792919222,
+        "max_abs": 0.42441558837890625
       },
       "inward_flux_m_d": {
         "n": 2000,
-        "mean": 2.0777409050424468e-05,
-        "mean_abs": 2.0777409050424468e-05,
-        "RMS": 0.00012640970978486027,
-        "max_abs": 0.0009931945241987705
+        "mean": 5.166533812598573e-06,
+        "mean_abs": 5.166533812598573e-06,
+        "RMS": 3.912216407735205e-05,
+        "max_abs": 0.0003691365709528327
       },
       "raw_qn_m_d": {
         "n": 2000,
-        "mean": 0.05622516696229188,
-        "mean_abs": 0.05626672178039273,
-        "RMS": 0.16875119327433846,
-        "max_abs": 0.7687603235244751
+        "mean": 0.05700877058113939,
+        "mean_abs": 0.057019103648764585,
+        "RMS": 0.16686308454421034,
+        "max_abs": 0.7929720282554626
       },
       "product_m2_d": {
         "n": 2000,
-        "mean": 0.0072127007841279985,
-        "mean_abs": 0.010326639411982513,
-        "RMS": 0.04290068856300091,
-        "max_abs": 0.4234891540509125
+        "mean": 0.003198967463433726,
+        "mean_abs": 0.0070952963360405765,
+        "RMS": 0.029512624769468882,
+        "max_abs": 0.33654968994005685
       },
       "complete_min_dimensionless": {
         "n": 2000,
-        "mean": 0.0009651655245312556,
-        "mean_abs": 0.0020147218680235373,
-        "RMS": 0.005131148401114984,
-        "max_abs": 0.024826622009277342
+        "mean": 0.0012994660160228384,
+        "mean_abs": 0.0019391153875506287,
+        "RMS": 0.005018750514188398,
+        "max_abs": 0.024858665466308594
       },
-      "positive_pressure_count_strict": 207,
-      "positive_pressure_gt_001_count": 205,
-      "inflow_count_gt_qtol": 64,
+      "positive_pressure_count_strict": 166,
+      "positive_pressure_gt_001_count": 159,
+      "inflow_count_gt_qtol": 38,
       "psi_lt_0": {
-        "negative_count": 1793,
+        "negative_count": 1834,
         "raw_qn_m_d": {
-          "n": 1793,
-          "mean": 0.006934718295669843,
-          "mean_abs": 0.0069810705746445765,
-          "RMS": 0.027289667142719864,
-          "max_abs": 0.1966858059167862
+          "n": 1834,
+          "mean": 0.02113350279681042,
+          "mean_abs": 0.021144771136641607,
+          "RMS": 0.08816278621902687,
+          "max_abs": 0.6190728545188904
         },
         "raw_product_m2_d": {
-          "n": 1793,
-          "mean": -0.0017167726328685537,
-          "mean_abs": 0.0017566669966401077,
-          "RMS": 0.005165539344749121,
-          "max_abs": 0.023058086274403422
+          "n": 1834,
+          "mean": -0.002119563123806316,
+          "mean_abs": 0.002129432375219693,
+          "RMS": 0.005640457987304624,
+          "max_abs": 0.022934308883762355
         },
         "outflow_amplitude_m_d": {
-          "n": 1793,
-          "mean": 0.00695789443515721,
-          "mean_abs": 0.00695789443515721,
-          "RMS": 0.027289340566213273,
-          "max_abs": 0.1966858059167862
+          "n": 1834,
+          "mean": 0.021139136966726015,
+          "mean_abs": 0.021139136966726015,
+          "RMS": 0.08816277675314402,
+          "max_abs": 0.6190728545188904
         },
         "inflow_amplitude_m_d": {
-          "n": 1793,
-          "mean": 2.3176139487366945e-05,
-          "mean_abs": 2.3176139487366945e-05,
-          "RMS": 0.00013350738433069072,
-          "max_abs": 0.0009931945241987705
+          "n": 1834,
+          "mean": 5.634169915592773e-06,
+          "mean_abs": 5.634169915592773e-06,
+          "RMS": 4.085434032427637e-05,
+          "max_abs": 0.0003691365709528327
         },
-        "outflow_full_boundary_mean_m_d": 0.006237752361118439,
-        "inflow_full_boundary_mean_m_d": 2.0777409050424468e-05,
+        "outflow_full_boundary_mean_m_d": 0.019384588598487757,
+        "inflow_full_boundary_mean_m_d": 5.166533812598573e-06,
         "threshold_counts": {
-          "outflow": 546,
-          "inflow": 64,
-          "near_zero": 1183
+          "outflow": 650,
+          "inflow": 38,
+          "near_zero": 1146
         },
-        "outflow_fraction_all_points": 0.273,
-        "outflow_fraction_negative_points": 0.3045175683212493
+        "outflow_fraction_all_points": 0.325,
+        "outflow_fraction_negative_points": 0.3544165757906216
       },
       "psi_lt_minus_001": {
-        "negative_count": 1790,
+        "negative_count": 1823,
         "raw_qn_m_d": {
-          "n": 1790,
-          "mean": 0.006618368335105502,
-          "mean_abs": 0.006664798299463992,
-          "RMS": 0.026111144617833097,
-          "max_abs": 0.19174091517925262
+          "n": 1823,
+          "mean": 0.01868229017694646,
+          "mean_abs": 0.01869362651005145,
+          "RMS": 0.08067344456040104,
+          "max_abs": 0.5876249670982361
         },
         "raw_product_m2_d": {
-          "n": 1790,
-          "mean": -0.001716824700979708,
-          "mean_abs": 0.0017567859268134492,
-          "RMS": 0.005169399402498249,
-          "max_abs": 0.023058086274403422
+          "n": 1823,
+          "mean": -0.002119102439940164,
+          "mean_abs": 0.0021290312425140167,
+          "RMS": 0.005653084712895463,
+          "max_abs": 0.022934308883762355
         },
         "outflow_amplitude_m_d": {
-          "n": 1790,
-          "mean": 0.006641583317284747,
-          "mean_abs": 0.006641583317284747,
-          "RMS": 0.026110802729114365,
-          "max_abs": 0.19174091517925262
+          "n": 1823,
+          "mean": 0.018687958343498956,
+          "mean_abs": 0.018687958343498956,
+          "RMS": 0.08067343415333049,
+          "max_abs": 0.5876249670982361
         },
         "inflow_amplitude_m_d": {
-          "n": 1790,
-          "mean": 2.3214982179245214e-05,
-          "mean_abs": 2.3214982179245214e-05,
-          "RMS": 0.00013361921519016804,
-          "max_abs": 0.0009931945241987705
+          "n": 1823,
+          "mean": 5.66816655249432e-06,
+          "mean_abs": 5.66816655249432e-06,
+          "RMS": 4.097741269497343e-05,
+          "max_abs": 0.0003691365709528327
         },
-        "outflow_full_boundary_mean_m_d": 0.005944217068969849,
-        "inflow_full_boundary_mean_m_d": 2.0777409050424468e-05,
+        "outflow_full_boundary_mean_m_d": 0.017034074030099298,
+        "inflow_full_boundary_mean_m_d": 5.166533812598573e-06,
         "threshold_counts": {
-          "outflow": 543,
-          "inflow": 64,
-          "near_zero": 1183
+          "outflow": 639,
+          "inflow": 38,
+          "near_zero": 1146
         },
-        "outflow_fraction_all_points": 0.2715,
-        "outflow_fraction_negative_points": 0.30335195530726256
+        "outflow_fraction_all_points": 0.3195,
+        "outflow_fraction_negative_points": 0.3505211190345584
       }
     }
   ]

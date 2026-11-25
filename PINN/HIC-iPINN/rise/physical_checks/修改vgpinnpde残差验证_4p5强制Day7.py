@@ -8,7 +8,7 @@ import torch
 import numpy as np
 
 
-ORIG_SCRIPT = str(_PAPER_ROOT / 'outputs/PINN/HIC-iPINN/rise/physical_checks')
+ORIG_SCRIPT = str(_PaperPath(__file__).with_name('修改vgpinnpde残差验证.py'))
 
 
 def load_orig():

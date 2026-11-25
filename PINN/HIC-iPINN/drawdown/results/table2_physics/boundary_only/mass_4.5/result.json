@@ -1,4 +1,6 @@
 {
+  "rate_m_d": 4.5,
+  "day": 7.0,
   "budget": {
     "start_day": 0.0,
     "end_day": 7.0,
@@ -14,42 +16,5 @@
     "integral_Q_right_m2": -11.223581276824905,
     "integral_Q_top_m2": -5.589484789123707e-07,
     "integral_Q_bed_m2": 13.450317902756657
-  },
-  "spatial_check_passed": true,
-  "time_check_passed": true,
-  "extrapolation": true,
-  "continuation_split_day": 6.666666666666667,
-  "original_gate_unchanged": true,
-  "right_limit_offset_days": 9.5367431640625e-07,
-  "spatial_checks": [
-    {
-      "t_days": 6.666666666666667,
-      "right_limit": true,
-      "normalized_difference": 3.34480096403234e-08
-    },
-    {
-      "t_days": 6.833333333333334,
-      "right_limit": false,
-      "normalized_difference": 1.0431540438770262e-06
-    },
-    {
-      "t_days": 7.0,
-      "right_limit": false,
-      "normalized_difference": 5.543914006943059e-07
-    }
-  ],
-  "time_refinements": [
-    {
-      "prefix_intervals": 64,
-      "tail_intervals": 8,
-      "ratio_difference": 3.861417494605002e-05,
-      "numerator_difference_over_denominator": 4.442884030142172e-05,
-      "denominator_relative_difference": 4.7148763431237494e-05,
-      "signed_net_difference_over_denominator": 0.00016631651079362586
-    }
-  ],
-  "prefix_reused_from": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\evaluation\\hic\\new\\mass\\v_4.5",
-  "prefix_fresh_difference": 0.0,
-  "source_checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
-  "new_budget_evaluations_this_run": 13
+  }
 }
