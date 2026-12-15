@@ -110,7 +110,7 @@ for direction,name in [('rise','上升'),('fall','下降')]:
             'left_head_m':left,'right_head_m':right,'top_bottom':'zero flux, no review',
             'COMSOL_initial_guess':'left_H0+(right_H-left_H0)*x/(400[m])-y',
             'COMSOL_initial_field_import_function_removed':True,'imported_day0_data_used_only_for_postsolve_crosscheck':True,
-            'numerical_implementation_note':'Physical inputs matched. Software nonlinear tolerances and internal curve/assembly implementations are recorded separately; this is not a claim of bitwise-identical algorithms.'}
+            'numerical_implementation_note':'Both solvers use the same physical inputs. The comparison records solver tolerances, curve interpolation and assembly methods separately.'}
     params_path=OUT/f'{direction}_physical_inputs.csv'
     if params_path.exists():
         pv=pd.read_csv(params_path,comment='%',header=None).iloc[0].to_numpy()

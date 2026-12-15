@@ -19,7 +19,7 @@
   "MB_quadrature_max_diff_pp": 0.7923338438798488,
   "test_snapshots": 60,
   "test_node_values": 396060,
-  "accuracy_aggregation": "equal weight per speed; all available transient integer days within each speed",
+  "accuracy_aggregation": "Equal weight per rate after averaging transient results within each rate",
   "physics_aggregation": "equal weight per speed and normalized progress",
   "phreatic_RMSE_m": 0.13196809395289544
 }

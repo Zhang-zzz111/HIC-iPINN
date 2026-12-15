@@ -2,7 +2,7 @@
   "model": "hic",
   "label": "HIC-iPINN",
   "version": "new",
-  "checkpoint": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\runs\\hic\\checkpoints\\best_route1.pt",
+  "checkpoint": "checkpoints/best_route1.pt",
   "checkpoint_sha256": "fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a",
   "epoch": 27600,
   "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",

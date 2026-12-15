@@ -13,8 +13,8 @@ import numpy as np
 import torch
 ROOT=Path(__file__).resolve().parent
 SPECS={}
-SPECS['rise']={'source':ROOT/'original_sources/rise.py','source_sha256':'a3f51b69c926048f71b677055fd1eacbc58331a4c388c88a4dd5693267351698','cache':ROOT/'inputs/rise_training.pt','test_cache':ROOT/'inputs/rise_test.pt','checkpoint':ROOT/'baseline/rise/best_route1.pt','checkpoint_sha256':'1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3','line_nx':401,'line_nz':801}
-SPECS['drawdown']={'source':ROOT/'original_sources/drawdown.py','source_sha256':'da03609d26b810c94f6715b0082f456b7464ef7d0d4438d9d5d513a9c342d7d0','cache':ROOT/'inputs/drawdown_training.pt','test_cache':ROOT/'inputs/drawdown_test.pt','checkpoint':ROOT/'baseline/drawdown/best_route1.pt','checkpoint_sha256':'fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a','line_nx':201,'line_nz':401}
+SPECS['rise']={'source':ROOT/'original_sources/rise.py','source_sha256':'0fd4ad5d27d01963e17a3c7ca3fb9b40648f6a410df87144cf65fa4594f61fb5','cache':ROOT/'inputs/rise_training.pt','test_cache':ROOT/'inputs/rise_test.pt','checkpoint':ROOT/'baseline/rise/best_route1.pt','checkpoint_sha256':'1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3','line_nx':401,'line_nz':801}
+SPECS['drawdown']={'source':ROOT/'original_sources/drawdown.py','source_sha256':'1b503f099f75578e1287eb46ada0ef3a51f5841035e28b1ffa10554bad1dbc6a','cache':ROOT/'inputs/drawdown_training.pt','test_cache':ROOT/'inputs/drawdown_test.pt','checkpoint':ROOT/'baseline/drawdown/best_route1.pt','checkpoint_sha256':'fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a','line_nx':201,'line_nz':401}
 SEEDS=(2025,2026,2027)
 METRICS=('pressure_MAE_m','pressure_RMSE_m','pressure_R2','phreatic_MAE_m','phreatic_RMSE_m')
 def now():return datetime.now().astimezone().isoformat(timespec='seconds')

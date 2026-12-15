@@ -773,7 +773,7 @@ def train_steady_ic(
 
 
 if __name__ == "__main__":
-    MY_CSV_DATA_PATH = r"G:\Software\Pycharm\Project1\PINN\3.20修改\训练数据\Day0.xlsx"
+    MY_CSV_DATA_PATH = "GeoStudio/fields/drawdown/稳态初始场/压力水头数据.xlsx"
 
     train_steady_ic(
         epochs=12000,

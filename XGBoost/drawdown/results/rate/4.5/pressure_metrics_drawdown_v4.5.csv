@@ -1,8 +1,8 @@
 ﻿in_xlsx,out_xlsx,day,v,n,mae,rmse,max_abs,r2,psi_true_col
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day0.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day0_with_pred.xlsx,0,-4.5,6601,3.368947758766258,4.600630658954805,13.24087460571289,0.971808241896827,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day1.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day1_with_pred.xlsx,1,-4.5,6601,3.73997707711766,5.065614148075261,13.865651925659186,0.965399832133279,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day2.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day2_with_pred.xlsx,2,-4.5,6601,4.021531256575143,5.4551104712379,15.080149177246085,0.9594087178815318,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day3.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day3_with_pred.xlsx,3,-4.5,6601,4.201656044528672,5.7260414970140685,16.760177965087898,0.9547967972456435,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day4.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day4_with_pred.xlsx,4,-4.5,6601,4.28789623982847,5.869391818135134,17.67619074462892,0.9520416802278806,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day5.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day5_with_pred.xlsx,5,-4.5,6601,4.5002536467012195,6.181562726996744,18.867891134033215,0.9463394881941117,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\预测数据\压力水头数据\库水位下降4.5md\Day6.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况输出\库水位下降4.5md预测情况\压力水头预测\Day6_with_pred.xlsx,6,-4.5,6601,4.608337549221979,6.366282670217472,18.983463450927722,0.9426468737838645,pressure_head
+库水位下降4.5md/Day0.xlsx,库水位下降4.5md预测情况/压力水头预测/Day0_with_pred.xlsx,0,-4.5,6601,3.368947758766258,4.600630658954805,13.24087460571289,0.971808241896827,pressure_head
+库水位下降4.5md/Day1.xlsx,库水位下降4.5md预测情况/压力水头预测/Day1_with_pred.xlsx,1,-4.5,6601,3.73997707711766,5.065614148075261,13.865651925659186,0.965399832133279,pressure_head
+库水位下降4.5md/Day2.xlsx,库水位下降4.5md预测情况/压力水头预测/Day2_with_pred.xlsx,2,-4.5,6601,4.021531256575143,5.4551104712379,15.080149177246085,0.9594087178815318,pressure_head
+库水位下降4.5md/Day3.xlsx,库水位下降4.5md预测情况/压力水头预测/Day3_with_pred.xlsx,3,-4.5,6601,4.201656044528672,5.7260414970140685,16.760177965087898,0.9547967972456435,pressure_head
+库水位下降4.5md/Day4.xlsx,库水位下降4.5md预测情况/压力水头预测/Day4_with_pred.xlsx,4,-4.5,6601,4.28789623982847,5.869391818135134,17.67619074462892,0.9520416802278806,pressure_head
+库水位下降4.5md/Day5.xlsx,库水位下降4.5md预测情况/压力水头预测/Day5_with_pred.xlsx,5,-4.5,6601,4.5002536467012195,6.181562726996744,18.867891134033215,0.9463394881941117,pressure_head
+库水位下降4.5md/Day6.xlsx,库水位下降4.5md预测情况/压力水头预测/Day6_with_pred.xlsx,6,-4.5,6601,4.608337549221979,6.366282670217472,18.983463450927722,0.9426468737838645,pressure_head

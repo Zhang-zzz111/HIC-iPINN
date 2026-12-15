@@ -135,9 +135,9 @@ def main():
     parser.add_argument("--rate", type=float, required=True, help="Positive rate magnitude in m/d")
     time = parser.add_mutually_exclusive_group(required=True)
     time.add_argument("--day", type=float, help="Simulation time in days")
-    time.add_argument("--physical-endpoint", action="store_true", help="Use the drawdown time specified in Table 2")
+    time.add_argument("--physical-endpoint", action="store_true", help="Use the Table 2 drawdown configuration")
     parser.add_argument("--mesh", type=Path, default=ROOT / "GeoStudio/mesh/prediction_nodes_6601.csv")
-    parser.add_argument("--extended", action="store_true", help="Use the extended evaluation used in Appendix F.2")
+    parser.add_argument("--extended", action="store_true", help="Run an extrapolation case from Table F.2")
     parser.add_argument("--output", type=Path, required=True, help="Output .npz file")
     args = parser.parse_args()
     if args.physical_endpoint:

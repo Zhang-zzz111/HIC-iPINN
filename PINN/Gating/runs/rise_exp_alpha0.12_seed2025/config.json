@@ -86,7 +86,7 @@
     "rar_add": 1000,
     "rar_ratio_max": 0.2,
     "rar_freeze_epoch": 18000,
-    "ckpt_dir": "G:\\Software\\Pycharm\\Project1\\开关灵敏度分析_20261108\\runs\\rise_exp_alpha0.12_seed2025\\checkpoints",
+    "ckpt_dir": "runs/rise_exp_alpha0.12_seed2025/checkpoints",
     "best_eval_every": 600,
     "val_mode": "field",
     "val_days": null,

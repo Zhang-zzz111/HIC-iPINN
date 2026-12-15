@@ -136,7 +136,7 @@ class SteadyRichardsPINN(nn.Module):
 
 STEADY_IC_MODEL = None
 STEADY_CKPT_PATH = None
-print('[INFO] Strict pure-MLP baseline: no steady initial field, no physics training strategy.')
+print('[INFO] MLP baseline trained on pressure head observations.')
 
 
 def z_top(x: torch.Tensor) -> torch.Tensor:

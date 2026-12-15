@@ -13,10 +13,11 @@ Hard-constrained initial-condition incremental physics-informed neural networks 
 
 ## Run a prediction
 
-Install the packages in [requirements.txt](requirements.txt) in a Python 3.11 environment. The archived networks use PyTorch 2.9 and the tree models use XGBoost 3.2.
+The reference environment uses Python 3.11.14 and PyTorch 2.9.0 with CUDA 12.8. Use an NVIDIA GPU and a compatible driver for the published residuals, random-seed checks and conductivity experiments. The PDE residuals depend on how PyTorch differentiates `torch.clamp` at its bounds. Run the commands from the repository root.
 
 ~~~bash
 python -m pip install -r requirements.txt
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 python predict.py --help
 ~~~
 
@@ -36,6 +37,10 @@ The physical checks recompute the pointwise pressure-head residuals and boundary
 The extrapolation command compares all five models for the six supplementary cases in Table F.2. It uses the [GeoStudio reference fields and phreatic lines](GeoStudio/benchmark/extended/) and exports both MAEs and the underlying predictions. Figure 7(d) uses the [HIC-iPINN phreatic-line RMSE values for rise](PINN/HIC-iPINN/rise/results/figure7d_rmse_labels.csv).
 
 The nodal workbooks in the model directories use `Signed_Error` for prediction minus reference and `Absolute_Error` for its magnitude. For the daily spreadsheets in the simulation release, calculate MAE as the average absolute difference between the prediction and reference columns.
+
+## Solver setup
+
+Run the solver scripts from the repository root. Set `GEOSTUDIO_GEOCMD` to the full path of GeoCmd.exe and `COMSOL_BATCH` to the full path of comsolbatch.exe. Extract the two SEEP/W native solution archives into `GeoStudio/native/` for the COMSOL cross-check. The [GeoStudio data index](GeoStudio/DATA.md) lists both archives.
 
 ## Numerical models and data
 

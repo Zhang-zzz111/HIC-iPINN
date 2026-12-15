@@ -2,7 +2,7 @@
   "direction": "rise",
   "seed": 2027,
   "selected_epoch": 29400,
-  "checkpoint": "E:\\ZZy\\HIC_iPINN_Reviewer14_Transfer_20261114\\HIC_iPINN_Reviewer14_Transfer_20261114\\runs\\rise\\seed_2027\\checkpoints\\best_route1.pt",
+  "checkpoint": "checkpoints/best_route1.pt",
   "checkpoint_sha256": "258d23a4701542f6f2f170b975d25ff3879ae6186b6f413e3ae84cf55d5739a0",
   "overall_equal_rate": {
     "pressure_MAE_m": 0.09660251181576408,

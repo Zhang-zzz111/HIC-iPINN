@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 
 $projectName = if ($Direction -eq 'rise') { 'rise.xml' } else { 'fall.xml' }
 $project = Join-Path $RunDirectory $projectName
-$geoCmd = 'G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe'
+$geoCmd = if ($env:GEOSTUDIO_GEOCMD) { $env:GEOSTUDIO_GEOCMD } else { (Get-Command GeoCmd.exe).Source }
 
 if (-not (Test-Path -LiteralPath $project)) {
     throw "Project not found: $project"

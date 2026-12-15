@@ -95,7 +95,7 @@ class SteadyRichardsPINN(nn.Module):
 
 STEADY_IC_MODEL = None
 STEADY_CKPT_PATH = None
-print("[INFO] XPINN source loaded without a steady teacher; Day-0 uses ordinary sparse data.")
+print("[INFO] XPINN uses sparse initial observations.")
 
 
 def z_top(x: torch.Tensor) -> torch.Tensor:

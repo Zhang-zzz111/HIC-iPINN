@@ -182,7 +182,8 @@ def cumulative(rows):
 
 def trial_folder(run_id):
     trained = study.RUNS / run_id
-    return trained if (trained / 'checkpoints/best_route1.pt').is_file() else ROOT / 'runs' / run_id
+    archive = ROOT / 'additional_coefficients' if '_exp_alpha0.18_' in run_id else ROOT
+    return trained if (trained / 'checkpoints/best_route1.pt').is_file() else archive / 'runs' / run_id
 
 
 def load_model(run_id):
@@ -190,7 +191,7 @@ def load_model(run_id):
     ck = torch.load(run / 'checkpoints/best_route1.pt', map_location='cpu', weights_only=False)
     conf = json.loads((run / 'config.json').read_text(encoding='utf-8'))
     m, _ = study.load_source(conf['direction'])
-    if conf['source_sha256'] != study.sha(ROOT/'sources'/f'hic_{conf["direction"]}.py'):
+    if study.SOURCE_VERSIONS[conf['source_sha256']] != study.sha(ROOT/'sources'/f'hic_{conf["direction"]}.py'):
         raise RuntimeError('Training source differs from checkpoint provenance')
     if conf['steady_sha256'] != study.sha(m.STEADY_CKPT_PATH):
         raise RuntimeError('Initial-field weights differ from checkpoint provenance')

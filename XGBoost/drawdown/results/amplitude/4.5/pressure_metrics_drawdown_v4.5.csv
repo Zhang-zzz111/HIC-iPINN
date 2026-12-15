@@ -1,9 +1,9 @@
 ﻿in_xlsx,out_xlsx,day,v,n,mae,rmse,max_abs,r2,psi_true_col
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day0.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day0_with_pred.xlsx,0,-4.5,6601,3.3689475708953496,4.600630436191658,13.240876513061522,0.9718082446269243,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day1.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day1_with_pred.xlsx,1,-4.5,6601,3.7399771296173903,5.065614294333105,13.86565383300782,0.96539983013528,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day2.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day2_with_pred.xlsx,2,-4.5,6601,4.0215312385953155,5.455110474154272,15.080149177246085,0.9594087178381305,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day3.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day3_with_pred.xlsx,3,-4.5,6601,4.201656059199494,5.72604163794026,16.760177965087898,0.9547967950206105,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day4.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day4_with_pred.xlsx,4,-4.5,6601,4.2878963207670475,5.869392118244442,17.67619074462892,0.9520416753235433,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day5.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day5_with_pred.xlsx,5,-4.5,6601,4.500253907332639,6.181563015093568,18.867891134033215,0.9463394831923269,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day6.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day6_with_pred.xlsx,6,-4.5,6601,4.608337799816179,6.366282783366765,18.983463450927722,0.9426468717451659,pressure_head
-G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据\库水位下降4.5md\Day7.xlsx,G:\Software\Pycharm\Project1\3.24上升\xgboost\XGBoost下降工况外推\库水位下降4.5md预测情况\压力水头预测\Day7_with_pred.xlsx,7,-4.5,6601,4.665984411601669,6.435499827723187,19.345506591796898,0.941001320433263,pressure_head
+库水位下降4.5md/Day0.xlsx,库水位下降4.5md预测情况/压力水头预测/Day0_with_pred.xlsx,0,-4.5,6601,3.3689475708953496,4.600630436191658,13.240876513061522,0.9718082446269243,pressure_head
+库水位下降4.5md/Day1.xlsx,库水位下降4.5md预测情况/压力水头预测/Day1_with_pred.xlsx,1,-4.5,6601,3.7399771296173903,5.065614294333105,13.86565383300782,0.96539983013528,pressure_head
+库水位下降4.5md/Day2.xlsx,库水位下降4.5md预测情况/压力水头预测/Day2_with_pred.xlsx,2,-4.5,6601,4.0215312385953155,5.455110474154272,15.080149177246085,0.9594087178381305,pressure_head
+库水位下降4.5md/Day3.xlsx,库水位下降4.5md预测情况/压力水头预测/Day3_with_pred.xlsx,3,-4.5,6601,4.201656059199494,5.72604163794026,16.760177965087898,0.9547967950206105,pressure_head
+库水位下降4.5md/Day4.xlsx,库水位下降4.5md预测情况/压力水头预测/Day4_with_pred.xlsx,4,-4.5,6601,4.2878963207670475,5.869392118244442,17.67619074462892,0.9520416753235433,pressure_head
+库水位下降4.5md/Day5.xlsx,库水位下降4.5md预测情况/压力水头预测/Day5_with_pred.xlsx,5,-4.5,6601,4.500253907332639,6.181563015093568,18.867891134033215,0.9463394831923269,pressure_head
+库水位下降4.5md/Day6.xlsx,库水位下降4.5md预测情况/压力水头预测/Day6_with_pred.xlsx,6,-4.5,6601,4.608337799816179,6.366282783366765,18.983463450927722,0.9426468717451659,pressure_head
+库水位下降4.5md/Day7.xlsx,库水位下降4.5md预测情况/压力水头预测/Day7_with_pred.xlsx,7,-4.5,6601,4.665984411601669,6.435499827723187,19.345506591796898,0.941001320433263,pressure_head

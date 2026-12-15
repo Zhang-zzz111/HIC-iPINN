@@ -3,7 +3,7 @@
     "model": "soft_ic",
     "label": "Soft-IC PINN",
     "version": "new",
-    "checkpoint": "G:\\UBZ\\Journal of Hydrology\\PINN四变体_仅改出露边界_20261112\\runs\\soft_ic\\checkpoints\\best_route1.pt",
+    "checkpoint": "checkpoints/best_route1.pt",
     "checkpoint_sha256": "bd4b7caa427e672692b142114b94cdb8cffc22ca45663e129fe2fefbacd0338e",
     "epoch": 30000,
     "source_sha256": "5f8476013867cc28ec0751c7a56e1aa64a961ded61c53a2b51faafa682dc9543",

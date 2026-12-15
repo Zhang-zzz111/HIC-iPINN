@@ -22,6 +22,6 @@
   "train_seconds": 2373.4898073000077,
   "best_epoch": 15000,
   "best_validation_score": 0.08294688685735742,
-  "checkpoint": "E:\\ZZy\\HIC_iPINN_Reviewer14_Transfer_20261114\\HIC_iPINN_Reviewer14_Transfer_20261114\\runs\\rise\\seed_2026\\checkpoints\\best_route1.pt",
+  "checkpoint": "checkpoints/best_route1.pt",
   "checkpoint_sha256": "07bf947f9fe5b69c2d31ab1990fbb53812e79cde5c863c5822d35bb0412cddd0"
 }

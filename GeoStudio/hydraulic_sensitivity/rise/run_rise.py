@@ -28,7 +28,7 @@ STEADY = "initial_steady"
 RISE = "rise_2p7"
 MATERIAL = "Functions/Material/Hydraulic"
 SOURCE_HASH = "f909c29c9d88d8c51d09323b8ce7ae85a58ba861672a17bbe1a249808f5ed493"
-DEFAULT_SOLVER = Path(r"G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe")
+DEFAULT_SOLVER = Path(os.environ.get("GEOSTUDIO_GEOCMD", "GeoCmd.exe"))
 
 
 def digest(path):

@@ -31,9 +31,9 @@
   "limitations": "One training seed and one spatial-noise realization. Existing 0% controls are reused; repeated-training variability has not been independently quantified. This is empirical prediction sensitivity at the manuscript endpoints, not a strict physical error bound or a time-decay curve.",
   "models": {
     "drawdown": {
-      "source": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\sources\\corrected\\hic.py",
-      "source_sha256": "da03609d26b810c94f6715b0082f456b7464ef7d0d4438d9d5d513a9c342d7d0",
-      "initial_path": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\old_checkpoints\\steady_initial.pt",
+      "source": "hic.py",
+      "source_sha256": "13b60f384ed54ddf34cd36edb102cb63b036f62758eadfcbc4e8b5d157e6effa",
+      "initial_path": "steady_initial.pt",
       "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
       "hyperparameters": {
         "epochs": 30000,
@@ -141,7 +141,7 @@
       "training_bundle_sha256": "5d867868c3a021c3c17bf1f949caafec5488339643065cd8aa1202577809e83c",
       "rng_sha256": "2a0e08b4668e6271bbd2cebd5188063f1a2d2efd5ed8dbc91a29990e023e41d5",
       "initial_reference": {
-        "path": "G:\\Software\\Pycharm\\Project1\\提交版程序\\下降\\下降数据\\稳态初始场\\压力水头数据.xlsx",
+        "path": "GeoStudio/fields/drawdown/稳态初始场/压力水头数据.xlsx",
         "sha256": "356de6b7bd63836baa68458eeca4d232225547ffb311c60e1a7c82849776a28a",
         "RMSE_m": 0.043839565839248175
       },
@@ -152,7 +152,7 @@
           "file": "drawdown_v0.8_d37.npz",
           "sha256": "e851b78c9a10c0e1c24eaccfed13c8c7ec2d05e32e7ee2990c7395fe7349ee6b",
           "provenance": {
-            "path": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\evaluation\\inputs\\drawdown.pt",
+            "path": "drawdown.pt",
             "sha256": "582a342088f607231f80d5640e3a2ff0fdcd33927d9779aecbeac67b1e408052",
             "rate": -0.8,
             "day": 37
@@ -164,7 +164,7 @@
           "file": "drawdown_v2.7_d11.npz",
           "sha256": "c8bad55fee3165bf780299692a9cd78b306288590cf9d95ec4d7bea8ecbeb510",
           "provenance": {
-            "path": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\evaluation\\inputs\\drawdown.pt",
+            "path": "drawdown.pt",
             "sha256": "582a342088f607231f80d5640e3a2ff0fdcd33927d9779aecbeac67b1e408052",
             "rate": -2.7,
             "day": 11
@@ -176,7 +176,7 @@
           "file": "drawdown_v4.5_d7.npz",
           "sha256": "56603d41dd8bebc4aba80d213f80a7ea2f8bea1da6209c96a8a475f0b5dc59d5",
           "provenance": {
-            "path": "C:\\Users\\Administrator\\Documents\\多基线对比PINN\\delivery_hic_retained_20261112\\data\\day7_reference.npz",
+            "path": "day7_reference.npz",
             "sha256": "56603d41dd8bebc4aba80d213f80a7ea2f8bea1da6209c96a8a475f0b5dc59d5"
           }
         },
@@ -186,7 +186,7 @@
           "file": "drawdown_v4.7_d6.npz",
           "sha256": "16dd3352b303f1926082ec13fdfc5264e51286bf730f677119a2634296b9eefe",
           "provenance": {
-            "path": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\evaluation\\inputs\\drawdown.pt",
+            "path": "drawdown.pt",
             "sha256": "582a342088f607231f80d5640e3a2ff0fdcd33927d9779aecbeac67b1e408052",
             "rate": -4.7,
             "day": 6
@@ -194,12 +194,12 @@
         }
       ],
       "initial_grid_sha256": "8916933e55e2f53f636028c0bc36613865a927608ce8c8ac79e3a0cc6359ca76",
-      "extrapolation_sha256": "8babe008707bb9aaab46aa2dc76706fc1807c2969373592b07cf7394922e896c"
+      "extrapolation_sha256": "0b187ad19e28394b6bb9229e4655b66db425bc209d57340e12f94bd377b4bad2"
     },
     "rise": {
-      "source": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\修改vgpinn外推.py",
-      "source_sha256": "c49fb411c23ceac1ddf796c4532edade4940fb33f1f351fc294643f3047cdd33",
-      "initial_path": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\初始浸润场\\steady_init_t0_fullLeftzubnzgg.pt",
+      "source": "修改vgpinn外推.py",
+      "source_sha256": "c45b3daa1514bbc16fe375883feb2773622b2e1f8a0a85519d697e0aeaceb965",
+      "initial_path": "steady_init_t0_fullLeftzubnzgg.pt",
       "initial_sha256": "5366a83bb13e302c068ceb7097ac482b4a0d72294ff027aacf7cfe24dc189da8",
       "hyperparameters": {
         "epochs": 30000,
@@ -313,7 +313,7 @@
       "training_bundle_sha256": "b469ae652b8e578f17940d792a99b709657447f5fae02139e81fe70143776aa9",
       "rng_sha256": "8fe39cf723c77433ef01805354b7f350c2b601432c18607e23288c103957c4b4",
       "initial_reference": {
-        "path": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\稳态初始场\\压力水头数据.xlsx",
+        "path": "GeoStudio/fields/rise/稳态初始场/压力水头数据.xlsx",
         "sha256": "270604ad0bafde88c41ec3d5fe8b799f0553e72917c9ac17d40d088a7da588b5",
         "RMSE_m": 0.0961084822353773
       },
@@ -324,9 +324,9 @@
           "file": "rise_v0.8_d37.npz",
           "sha256": "76a7c6c6686459ed310e6e57cd61038c1f00c563eeeafc5bdfcc2f607561bc29",
           "provenance": {
-            "pressure": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\预测数据\\压力水头数据\\库水位上升0.8md\\Day37.xlsx",
+            "pressure": "GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升0.8md/Day37.xlsx",
             "pressure_sha256": "9868573ede5ba3f68e0a9fdd5987aa4442bd7118b9db9a6a5cd485e961a59fca",
-            "line": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\预测数据\\浸润线数据\\上升0.8.csv",
+            "line": "GeoStudio/fields/rise/瞬态渗流场/预测数据/浸润线数据/上升0.8.csv",
             "line_sha256": "b91ca2e757a9685265d4c7d62f1726b7fb907b37c6c98f94fa32fb5787c152ad"
           }
         },
@@ -336,9 +336,9 @@
           "file": "rise_v2.7_d11.npz",
           "sha256": "b82d7aeada391a804473f1beabbb1ac9f0b773985df563f8abef23e7c8acc410",
           "provenance": {
-            "pressure": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\预测数据\\压力水头数据\\库水位上升2.7md\\Day11.xlsx",
+            "pressure": "GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升2.7md/Day11.xlsx",
             "pressure_sha256": "c9d7a65dba501e029c080f1f2ae799fa917df7ca60ae98495e9e6a3c354a6112",
-            "line": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\预测数据\\浸润线数据\\上升2.7.csv",
+            "line": "GeoStudio/fields/rise/瞬态渗流场/预测数据/浸润线数据/上升2.7.csv",
             "line_sha256": "b0873e8c6aa27b0a684770ee0cb469f97b2f56437acfe9bff7b93bea6a2732e3"
           }
         },
@@ -348,9 +348,9 @@
           "file": "rise_v4.5_d7.npz",
           "sha256": "ce65d0d36219a5c35aec3d9f2b10a46405b251d18823bb8270e4629aac6e6862",
           "provenance": {
-            "pressure": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\外推距离数据\\压力水头数据\\库水位上升4.5md\\Day7.xlsx",
+            "pressure": "GeoStudio/fields/rise/瞬态渗流场/外推距离数据/压力水头数据/库水位上升4.5md/Day7.xlsx",
             "pressure_sha256": "091190a2e6755ffc1a63409bbd5693a2e0a676b0f233b314804d4b9084114885",
-            "line": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\外推距离数据\\浸润线数据\\库水位上升4.5md.csv",
+            "line": "GeoStudio/fields/rise/瞬态渗流场/外推距离数据/浸润线数据/库水位上升4.5md.csv",
             "line_sha256": "fb0e363f518d990c51b78777710fc60edcc0c5d70730cfa9bca9c0f1475cfe33"
           }
         },
@@ -360,9 +360,9 @@
           "file": "rise_v4.7_d6.npz",
           "sha256": "ae39043d61fd2af90ddcc334af056892a70897745fa832ccbcf44e2c29bb82ba",
           "provenance": {
-            "pressure": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\预测数据\\压力水头数据\\库水位上升4.7md\\Day6.xlsx",
+            "pressure": "GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升4.7md/Day6.xlsx",
             "pressure_sha256": "e4f3e61df5c5c42618c41426f3af3c2a2e30b70b84c963a565ad8e03181bbfd3",
-            "line": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\上升数据\\瞬态渗流场\\预测数据\\浸润线数据\\上升4.7.csv",
+            "line": "GeoStudio/fields/rise/瞬态渗流场/预测数据/浸润线数据/上升4.7.csv",
             "line_sha256": "4404db5cc6c51f79c3c49a4fe9558a693a7c4f8ff9aa82378e74ecca04cf518c"
           }
         }

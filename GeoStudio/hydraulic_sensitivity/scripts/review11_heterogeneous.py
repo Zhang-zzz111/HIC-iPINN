@@ -8,7 +8,7 @@ import review11_reference as base
 from review11_vg_reference import conductivity
 
 SUPPORT=Path(__file__).resolve().parent/'review11_support'
-ADDIN=Path(r'G:\Software\GEO-SLOPE\GeoStudio 8\AddIns\Review11Hydraulics20261114.dll')
+ADDIN = base.SOLVER.resolve().parents[1] / 'AddIns/Review11Hydraulics20261114.dll'
 ALL_RATES=(1.,2.,3.,1.5,2.5,2.7)
 
 def gauss_mesh():
@@ -60,7 +60,7 @@ def make_field():
            'nominal_correlation_lengths_m':[40.,10.],'covariance_definition':'exp[-0.5*((dx/40)^2+(dz/10)^2)]',
            'wave_vectors':waves.tolist(),'phases':phases.tolist(),'theta_r':.08,
            'mean_Ks_m_d':.58,'levels':{},'native_gauss_permutation':list(perm),'gauss_PWP_reconstruction_max_kPa':err,
-           'interpretation':'Illustrative controlled heterogeneity, not site-calibrated statistics or an ensemble uncertainty estimate.'}
+           'interpretation':'Controlled conductivity fields with a prescribed mean and coefficient of variation.'}
     g=raw_field(xy,field);mu=float(w@g);std=float(np.sqrt(w@(g-mu)**2)); g=(g-mu)/std
     field.update(g_mean=mu,g_std=std)
     for cv in (0.,.3,.6):
@@ -115,8 +115,8 @@ public class R11Function : Gsi.Function {
     else:source.write_text(code,encoding='utf-8')
     target=source.with_suffix('.dll')
     if not target.exists():
-        subprocess.run([r'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe','/nologo','/target:library',
-                       r'/reference:G:\Software\GEO-SLOPE\GeoStudio 8\Bin\MNGSRV.dll','/out:'+str(target),str(source)],check=True,creationflags=0x08000000)
+        subprocess.run([str(Path(base.os.environ['WINDIR']) / 'Microsoft.NET/Framework/v4.0.30319/csc.exe'),'/nologo','/target:library',
+                       '/reference:'+str(base.SOLVER.with_name('MNGSRV.dll')),'/out:'+str(target),str(source)],check=True,creationflags=0x08000000)
     destination=ADDIN.parent/target.name
     destination.parent.mkdir(parents=True,exist_ok=True)
     if destination.exists():assert base.sha(destination)==base.sha(target)

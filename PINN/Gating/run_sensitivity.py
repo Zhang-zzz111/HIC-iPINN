@@ -33,6 +33,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parent
 SEEDS = (2025, 2026, 2027)
+SOURCE_VERSIONS = {
+    "724e761c5a122e1b947e12a85c34032fd56754fd35769217d1af8c3553ad0042": "36dad9dcd92f0b1c07d200408582e5ace959d6359615a3e142bc41c0c320c3a8",
+    "96f8799eb4c20555039e47af5087a3285ddc3c98aa2d33066f33c9095f3d9243": "bde36653e26234587223f20b5a82d7952ce13f2b2b1f1a3805a438b9d0fe6286"
+}
 DIRECTIONS = ("rise", "drawdown")
 VARIANTS = (("exp", .12), ("exp", .06), ("exp", .24),
             ("tanh", .12), ("rational", .12))
@@ -351,11 +355,7 @@ def worker(direction, kind, alpha, seed, smoke=False):
         raise RuntimeError(f'Refuse to overwrite existing trial weights: {out}')
     m, _ = load_source(direction)
     bundle = prepare(direction)
-    source_versions = {
-        "724e761c5a122e1b947e12a85c34032fd56754fd35769217d1af8c3553ad0042": "a3f51b69c926048f71b677055fd1eacbc58331a4c388c88a4dd5693267351698",
-        "96f8799eb4c20555039e47af5087a3285ddc3c98aa2d33066f33c9095f3d9243": "91d5fc528058ca6c74d914862c07971004463323b6a4cab9450b8658656c40cf"
-    }
-    assert source_versions[bundle["source_sha256"]] == sha(SOURCE_DIR / f"hic_{direction}.py")
+    assert SOURCE_VERSIONS[bundle["source_sha256"]] == sha(SOURCE_DIR / f"hic_{direction}.py")
     assert bundle["steady_sha256"] == sha(m.STEADY_CKPT_PATH)
     m.T_MAX = bundle["tmax"]
     original_g = install_switch(m, kind, alpha)

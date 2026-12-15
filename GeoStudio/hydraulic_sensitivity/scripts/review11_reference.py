@@ -5,12 +5,12 @@ import argparse, copy, csv, hashlib, json, math, os, re, subprocess, time
 import xml.etree.ElementTree as ET
 import numpy as np
 
-ROOT = Path(r"G:\UBZ\Journal of Hydrology\审稿意见11_非均质与水力参数敏感性_20261114")
-SOURCE = Path(r"G:\Software\Pycharm\Project1\提交版程序\预测结果时间\GeoStudio批量结果_30m_40工况\下降\fall.xml")
-HIC = Path(r"G:\UBZ\Journal of Hydrology\HIC-iPINN_完整互补残差_20261111\sources\corrected\hic.py")
-SOLVER = Path(r"G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe")
+ROOT = Path(__file__).resolve().parents[3] / "outputs/hydraulic_sensitivity"
+SOURCE = Path(__file__).resolve().parents[2] / "projects/drawdown_40_scenarios.xml"
+HIC = Path(__file__).resolve().parents[3] / "PINN/Random_seeds/original_sources/drawdown.py"
+SOLVER = Path(os.environ.get("GEOSTUDIO_GEOCMD", "GeoCmd.exe"))
 EXPECTED_SOURCE = "8d6fb7087dee2aa92dd8cdcf88a381e24d9b96c76687d98ac8bc24830cf41578"
-EXPECTED_HIC = "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e"
+EXPECTED_HIC = "1b503f099f75578e1287eb46ada0ef3a51f5841035e28b1ffa10554bad1dbc6a"
 
 
 def now(): return datetime.now().astimezone().isoformat(timespec="seconds")

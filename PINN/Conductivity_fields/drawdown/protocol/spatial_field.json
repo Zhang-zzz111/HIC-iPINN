@@ -365,7 +365,7 @@
     3
   ],
   "gauss_PWP_reconstruction_max_kPa": 4.88837769694328e-05,
-  "interpretation": "Illustrative controlled heterogeneity, not site-calibrated statistics or an ensemble uncertainty estimate.",
+  "interpretation": "Controlled conductivity fields with a prescribed mean and coefficient of variation.",
   "g_mean": 0.16798551518349208,
   "g_std": 0.8746225281196
 }

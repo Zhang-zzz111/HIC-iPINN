@@ -29,13 +29,13 @@
   },
   "dataset_summary": {
     "train_paths": {
-      "1.0": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\训练数据\\压力水头数据\\库水位上升1.0md",
-      "2.0": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\训练数据\\压力水头数据\\库水位上升2.0md",
-      "3.0": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\训练数据\\压力水头数据\\库水位上升3.0md"
+      "1.0": "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/压力水头数据/库水位上升1.0md",
+      "2.0": "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/压力水头数据/库水位上升2.0md",
+      "3.0": "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/压力水头数据/库水位上升3.0md"
     },
     "val_paths": {
-      "1.5": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\训练数据\\压力水头数据\\库水位上升1.5md",
-      "2.5": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\训练数据\\压力水头数据\\库水位上升2.5md"
+      "1.5": "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/压力水头数据/库水位上升1.5md",
+      "2.5": "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/压力水头数据/库水位上升2.5md"
     },
     "sparse_overview": [
       {
@@ -285,5 +285,5 @@
       ]
     }
   },
-  "model_path": "G:\\Software\\Pycharm\\Project1\\3.24上升\\xgboost\\XGBoost上升工况输出\\artifacts\\xgboost_model.json"
+  "model_path": "XGBoost/rise/xgboost_model.json"
 }

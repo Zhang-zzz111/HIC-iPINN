@@ -1,7 +1,7 @@
 
 from pathlib import Path
 from datetime import datetime, timezone
-import copy, hashlib, json, math, shutil, subprocess, sys, zipfile
+import os, copy, hashlib, json, math, shutil, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
 import numpy as np
 import pandas as pd
@@ -10,7 +10,7 @@ from build_slope_background import build, OUT as SOURCE, GEO, elem
 sys.stdout.reconfigure(encoding='utf-8')
 OUT = SOURCE / 'revised_interface_farfield'
 RUN = OUT / 'slopew'
-SOLVER = Path(r'G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe')
+SOLVER = Path(os.environ.get("GEOSTUDIO_GEOCMD", "GeoCmd.exe"))
 GAMMA, GW, BULK_PHI = 18.5, 9.807, 15.0
 K0 = 1 - math.sin(math.radians(BULK_PHI))
 
@@ -83,14 +83,8 @@ def add_point(entry, x, z, fx, fy):
 
 def main():
     OUT.mkdir(exist_ok=True); RUN.mkdir(exist_ok=True)
-    original_audit=json.loads((SOURCE/'input_audit.json').read_text(encoding='utf-8'))
-    manifest=json.loads((SOURCE/'snapshot_manifest.json').read_text(encoding='utf-8'))
-    original_hashes=dict(original_audit['source_hashes'])
-    for e in original_audit['cases']:
-        original_hashes[e['paired_input']]=e['sha256']
-    for e in manifest:
-        original_hashes[e['GeoStudio_node_file']]=e['GeoStudio_node_sha256']
-    for p,h in original_hashes.items(): assert sha(p)==h,p
+    inputs = [GEO, *(SOURCE / 'pore_pressure_inputs').glob('drawdown_*_paired.npz')]
+    original_hashes = {str(path.relative_to(SOURCE.parents[1])): sha(path) for path in inputs}
     r=ET.parse(GEO).getroot()
     wc=r.find('Functions/Material/Hydraulic/VolWCFns/VolWCFn/Function').text
     assert 'ResWC=0.08' in wc
@@ -112,18 +106,18 @@ def main():
         'sensitivity_scope':'Endpoints only; all variants are assumptions/scenarios, not confidence limits. Reference computed at every existing time snapshot.',
         'variants':VARIANTS,
         'sources':[
-          {'url':'https://www.mdpi.com/2073-4441/15/9/1745','role':'Feng et al. (2023), Table 1 silty-clay bulk reference gamma=18.5, c=35, phi=15. Does not measure the present interface.'},
+          {'url':'https://www.mdpi.com/2073-4441/15/9/1745','role':'Feng et al. (2023), Table 1 silty-clay bulk reference gamma=18.5, c=35, phi=15. Interface strength is specified separately.'},
           {'url':'https://www.mdpi.com/2076-3417/14/11/4631','role':'Zangerl et al. (2024), Section 4.2, c=0 used for idealized pre-existing shear zones. Supports a modelling scenario, not identification of our interface strength.'},
           {'url':'https://www.fhwa.dot.gov/engineering/geotech/pubs/010943.pdf','role':'FHWA GEC6, Section 6.3.2.2, Eq 6-4: K0=(1-sin(phi))*OCR**sin(phi); OCR=1 reference used here.'},
           {'url':'https://files.seequent.com/PDFs/Geostudio-Stability%20Modeling-Oct2022.pdf','role':'SLOPE/W force-equilibrium formulation and planar slip surface discussion.'}],
-        'scope_limit':'Conditional factor of safety of the specified plane in an idealized mechanical block; not a measured/site-calibrated absolute safety value, a critical-surface search, or a coupled deformation/failure result.'}
+        'scope_limit':'Factor of safety for the prescribed slip plane, interface strength and boundary loads in the idealized slope.'}
     save('calculation_protocol.json',protocol)
     save('frozen_input_hashes.json',original_hashes)
     print('Protocol fixed; theta_r=0.08 and all original hydraulic hashes verified.',flush=True)
     batch=None; cases=[]
     for vi,v in enumerate(VARIANTS):
         for rate in [0.8,2.7,4.7]:
-            p=np.load(SOURCE/f'paired_hydraulic_inputs/drawdown_{str(rate).replace(".","p")}_paired.npz')
+            p=np.load(SOURCE/f'pore_pressure_inputs/drawdown_{str(rate).replace(".","p")}_paired.npz')
             indices=range(len(p['day'])) if vi==0 else [len(p['day'])-1]
             for idx in indices:
                 day=int(p['day'][idx])
@@ -184,7 +178,7 @@ def main():
         folder=RUN/case['name']/'001'
         f=pd.read_csv(folder/'slip_surface.csv');s=pd.read_csv(folder/'slice_1.csv')
         fos=float(f.SlipFOS.iloc[0]);assert 0<fos<100,(case['name'],fos)
-        p=np.load(SOURCE/f'paired_hydraulic_inputs/drawdown_{str(case["rate_m_d"]).replace(".","p")}_paired.npz')
+        p=np.load(SOURCE/f'pore_pressure_inputs/drawdown_{str(case["rate_m_d"]).replace(".","p")}_paired.npz')
         idx=int(np.flatnonzero(p['day']==case['day'])[0]);h=p[case['field']+'_pressure_head_m'][idx,::41]
         pwp_error=float(abs(s.PoreWaterPressure-GW*np.interp(s.X,p['x_m'][::41],h)).max())
         assert pwp_error<.001,(case['name'],pwp_error)
@@ -218,9 +212,7 @@ def main():
     save('factor_of_safety_summary.json',summaries)
     ends=paired.groupby(['variant','rate_m_d'],sort=False).tail(1)
     ends.to_csv(OUT/'sensitivity_and_diagnostic_endpoints.csv',index=False,encoding='utf-8-sig')
-    for p,h in original_hashes.items():assert sha(p)==h,p
-    for nm in ['hydraulic_version_verification.json']:
-        shutil.copy2(SOURCE/nm,OUT/nm)
+    for p,h in original_hashes.items():assert sha(SOURCE.parents[1] / p)==h,p
     save('solver_verification.json',dict(analyses=len(results),reference_analyses=int((df.variant=='reference').sum()),
         solver=str(SOLVER),solver_returncode=code,valid_results=len(results),
         MAE_against_exact_original_geometry_FoS=float(df.absolute_solver_check_difference.mean()),

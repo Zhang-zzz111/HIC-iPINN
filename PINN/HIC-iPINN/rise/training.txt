@@ -1,6 +1,6 @@
-G:\Software\anaconda3\envs\DL311\python.exe G:\Software\Pycharm\Project1\提交版程序\上升\修改vgpinn_极限精简副本.py 
+python.exe 修改vgpinn_极限精简副本.py 
 Using device: cuda
-[INFO] ✅ 成功加载预训练的高精度稳态初始场模型: G:\Software\Pycharm\Project1\3.24上升\修改VG函数\初始浸润场\steady_init_t0_fullLeftzubnzgg.pt
+[INFO] Loaded steady-state model from steady_init_t0_fullLeftzubnzgg.pt
 [INFO] Auto-scanned training cases: V=3 Vs=[1.0, 2.0, 3.0]
 [INFO] Validation cases: V=2 Vs=[1.5, 2.5]
 
@@ -700,369 +700,369 @@ Ep 30000/30000 t_cap=30.000 end_ratio=0.35 bias_p=1.00 fac(pde)=1.00 fac(seep)=1
 ================================================================================
 [CASE] 库水位上升0.8md
        signed_v    = 0.8
-       phreatic_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\浸润线数据\上升0.8.csv
-       pressure_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\压力水头数据\库水位上升0.8md
-       out_dir     = G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况
+       phreatic_in = 上升0.8.csv
+       pressure_in = GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升0.8md
+       out_dir     = 库水位上升0.8md预测情况
 [INFO] Rising day cap = floor(30/0.8) = 37
 [INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=38)
 [INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]... (n=38)
-[PRESS] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
-[PRESS] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=5.3417e-02 RMSE=7.6509e-02 MAX=3.2527e-01 R2=1.0000
-[PRESS] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=4.5651e-02 RMSE=6.7503e-02 MAX=4.9009e-01 R2=1.0000
-[PRESS] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=4.2198e-02 RMSE=6.4145e-02 MAX=8.1985e-01 R2=1.0000
-[PRESS] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=4.1093e-02 RMSE=6.2739e-02 MAX=7.1873e-01 R2=1.0000
-[PRESS] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=4.1103e-02 RMSE=6.3129e-02 MAX=7.7255e-01 R2=1.0000
-[PRESS] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=4.1526e-02 RMSE=6.4361e-02 MAX=1.1428e+00 R2=1.0000
-[PRESS] Day  7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=4.2226e-02 RMSE=6.9955e-02 MAX=2.4263e+00 R2=1.0000
-[PRESS] Day  8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=4.2560e-02 RMSE=6.5208e-02 MAX=1.0579e+00 R2=1.0000
-[PRESS] Day  9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=4.2875e-02 RMSE=6.5414e-02 MAX=1.2596e+00 R2=1.0000
-[PRESS] Day 10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=4.3573e-02 RMSE=7.6033e-02 MAX=3.3754e+00 R2=1.0000
-[PRESS] Day 11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=4.3808e-02 RMSE=6.8661e-02 MAX=1.7814e+00 R2=1.0000
-[PRESS] Day 12 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day12_with_pred.xlsx | MAE=4.4187e-02 RMSE=6.7330e-02 MAX=1.3603e+00 R2=1.0000
-[PRESS] Day 13 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day13_with_pred.xlsx | MAE=4.5133e-02 RMSE=7.8937e-02 MAX=3.4331e+00 R2=1.0000
-[PRESS] Day 14 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day14_with_pred.xlsx | MAE=4.7104e-02 RMSE=1.3041e-01 MAX=8.9054e+00 R2=1.0000
-[PRESS] Day 15 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day15_with_pred.xlsx | MAE=4.7138e-02 RMSE=7.8071e-02 MAX=2.3330e+00 R2=1.0000
-[PRESS] Day 16 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day16_with_pred.xlsx | MAE=4.8778e-02 RMSE=8.4014e-02 MAX=2.6943e+00 R2=1.0000
-[PRESS] Day 17 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day17_with_pred.xlsx | MAE=5.1609e-02 RMSE=1.4875e-01 MAX=1.0100e+01 R2=1.0000
-[PRESS] Day 18 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day18_with_pred.xlsx | MAE=5.4873e-02 RMSE=1.9656e-01 MAX=1.3055e+01 R2=0.9999
-[PRESS] Day 19 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day19_with_pred.xlsx | MAE=5.4476e-02 RMSE=9.6607e-02 MAX=2.1628e+00 R2=1.0000
-[PRESS] Day 20 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day20_with_pred.xlsx | MAE=5.7868e-02 RMSE=1.4868e-01 MAX=8.8508e+00 R2=1.0000
-[PRESS] Day 21 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day21_with_pred.xlsx | MAE=6.1837e-02 RMSE=2.2609e-01 MAX=1.5653e+01 R2=0.9999
-[PRESS] Day 22 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day22_with_pred.xlsx | MAE=6.1531e-02 RMSE=1.1518e-01 MAX=2.0545e+00 R2=1.0000
-[PRESS] Day 23 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day23_with_pred.xlsx | MAE=6.4581e-02 RMSE=1.3423e-01 MAX=4.6842e+00 R2=1.0000
-[PRESS] Day 24 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day24_with_pred.xlsx | MAE=6.8932e-02 RMSE=2.3563e-01 MAX=1.5841e+01 R2=0.9999
-[PRESS] Day 25 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day25_with_pred.xlsx | MAE=7.0106e-02 RMSE=1.5668e-01 MAX=5.7546e+00 R2=1.0000
-[PRESS] Day 26 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day26_with_pred.xlsx | MAE=7.2181e-02 RMSE=1.5231e-01 MAX=4.1216e+00 R2=1.0000
-[PRESS] Day 27 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day27_with_pred.xlsx | MAE=7.5908e-02 RMSE=2.0496e-01 MAX=1.0883e+01 R2=0.9999
-[PRESS] Day 28 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day28_with_pred.xlsx | MAE=8.0881e-02 RMSE=3.1654e-01 MAX=2.1389e+01 R2=0.9999
-[PRESS] Day 29 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day29_with_pred.xlsx | MAE=8.1131e-02 RMSE=2.0382e-01 MAX=8.3649e+00 R2=0.9999
-[PRESS] Day 30 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day30_with_pred.xlsx | MAE=8.4733e-02 RMSE=2.1551e-01 MAX=6.9594e+00 R2=0.9999
-[PRESS] Day 31 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day31_with_pred.xlsx | MAE=9.0293e-02 RMSE=3.3187e-01 MAX=2.1720e+01 R2=0.9999
-[PRESS] Day 32 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day32_with_pred.xlsx | MAE=9.2056e-02 RMSE=2.4527e-01 MAX=9.7351e+00 R2=0.9999
-[PRESS] Day 33 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day33_with_pred.xlsx | MAE=9.6321e-02 RMSE=2.6188e-01 MAX=9.2233e+00 R2=0.9999
-[PRESS] Day 34 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day34_with_pred.xlsx | MAE=1.0316e-01 RMSE=3.7599e-01 MAX=2.3298e+01 R2=0.9998
-[PRESS] Day 35 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day35_with_pred.xlsx | MAE=1.0500e-01 RMSE=2.7943e-01 MAX=9.3349e+00 R2=0.9999
-[PRESS] Day 36 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day36_with_pred.xlsx | MAE=1.1081e-01 RMSE=3.1465e-01 MAX=1.2589e+01 R2=0.9999
-[PRESS] Day 37 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\压力水头预测\Day37_with_pred.xlsx | MAE=1.1869e-01 RMSE=4.4242e-01 MAX=2.6686e+01 R2=0.9998
-[PHRE] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[PRESS] Day  0 -> Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
+[PRESS] Day  1 -> Day1_with_pred.xlsx | MAE=5.3417e-02 RMSE=7.6509e-02 MAX=3.2527e-01 R2=1.0000
+[PRESS] Day  2 -> Day2_with_pred.xlsx | MAE=4.5651e-02 RMSE=6.7503e-02 MAX=4.9009e-01 R2=1.0000
+[PRESS] Day  3 -> Day3_with_pred.xlsx | MAE=4.2198e-02 RMSE=6.4145e-02 MAX=8.1985e-01 R2=1.0000
+[PRESS] Day  4 -> Day4_with_pred.xlsx | MAE=4.1093e-02 RMSE=6.2739e-02 MAX=7.1873e-01 R2=1.0000
+[PRESS] Day  5 -> Day5_with_pred.xlsx | MAE=4.1103e-02 RMSE=6.3129e-02 MAX=7.7255e-01 R2=1.0000
+[PRESS] Day  6 -> Day6_with_pred.xlsx | MAE=4.1526e-02 RMSE=6.4361e-02 MAX=1.1428e+00 R2=1.0000
+[PRESS] Day  7 -> Day7_with_pred.xlsx | MAE=4.2226e-02 RMSE=6.9955e-02 MAX=2.4263e+00 R2=1.0000
+[PRESS] Day  8 -> Day8_with_pred.xlsx | MAE=4.2560e-02 RMSE=6.5208e-02 MAX=1.0579e+00 R2=1.0000
+[PRESS] Day  9 -> Day9_with_pred.xlsx | MAE=4.2875e-02 RMSE=6.5414e-02 MAX=1.2596e+00 R2=1.0000
+[PRESS] Day 10 -> Day10_with_pred.xlsx | MAE=4.3573e-02 RMSE=7.6033e-02 MAX=3.3754e+00 R2=1.0000
+[PRESS] Day 11 -> Day11_with_pred.xlsx | MAE=4.3808e-02 RMSE=6.8661e-02 MAX=1.7814e+00 R2=1.0000
+[PRESS] Day 12 -> Day12_with_pred.xlsx | MAE=4.4187e-02 RMSE=6.7330e-02 MAX=1.3603e+00 R2=1.0000
+[PRESS] Day 13 -> Day13_with_pred.xlsx | MAE=4.5133e-02 RMSE=7.8937e-02 MAX=3.4331e+00 R2=1.0000
+[PRESS] Day 14 -> Day14_with_pred.xlsx | MAE=4.7104e-02 RMSE=1.3041e-01 MAX=8.9054e+00 R2=1.0000
+[PRESS] Day 15 -> Day15_with_pred.xlsx | MAE=4.7138e-02 RMSE=7.8071e-02 MAX=2.3330e+00 R2=1.0000
+[PRESS] Day 16 -> Day16_with_pred.xlsx | MAE=4.8778e-02 RMSE=8.4014e-02 MAX=2.6943e+00 R2=1.0000
+[PRESS] Day 17 -> Day17_with_pred.xlsx | MAE=5.1609e-02 RMSE=1.4875e-01 MAX=1.0100e+01 R2=1.0000
+[PRESS] Day 18 -> Day18_with_pred.xlsx | MAE=5.4873e-02 RMSE=1.9656e-01 MAX=1.3055e+01 R2=0.9999
+[PRESS] Day 19 -> Day19_with_pred.xlsx | MAE=5.4476e-02 RMSE=9.6607e-02 MAX=2.1628e+00 R2=1.0000
+[PRESS] Day 20 -> Day20_with_pred.xlsx | MAE=5.7868e-02 RMSE=1.4868e-01 MAX=8.8508e+00 R2=1.0000
+[PRESS] Day 21 -> Day21_with_pred.xlsx | MAE=6.1837e-02 RMSE=2.2609e-01 MAX=1.5653e+01 R2=0.9999
+[PRESS] Day 22 -> Day22_with_pred.xlsx | MAE=6.1531e-02 RMSE=1.1518e-01 MAX=2.0545e+00 R2=1.0000
+[PRESS] Day 23 -> Day23_with_pred.xlsx | MAE=6.4581e-02 RMSE=1.3423e-01 MAX=4.6842e+00 R2=1.0000
+[PRESS] Day 24 -> Day24_with_pred.xlsx | MAE=6.8932e-02 RMSE=2.3563e-01 MAX=1.5841e+01 R2=0.9999
+[PRESS] Day 25 -> Day25_with_pred.xlsx | MAE=7.0106e-02 RMSE=1.5668e-01 MAX=5.7546e+00 R2=1.0000
+[PRESS] Day 26 -> Day26_with_pred.xlsx | MAE=7.2181e-02 RMSE=1.5231e-01 MAX=4.1216e+00 R2=1.0000
+[PRESS] Day 27 -> Day27_with_pred.xlsx | MAE=7.5908e-02 RMSE=2.0496e-01 MAX=1.0883e+01 R2=0.9999
+[PRESS] Day 28 -> Day28_with_pred.xlsx | MAE=8.0881e-02 RMSE=3.1654e-01 MAX=2.1389e+01 R2=0.9999
+[PRESS] Day 29 -> Day29_with_pred.xlsx | MAE=8.1131e-02 RMSE=2.0382e-01 MAX=8.3649e+00 R2=0.9999
+[PRESS] Day 30 -> Day30_with_pred.xlsx | MAE=8.4733e-02 RMSE=2.1551e-01 MAX=6.9594e+00 R2=0.9999
+[PRESS] Day 31 -> Day31_with_pred.xlsx | MAE=9.0293e-02 RMSE=3.3187e-01 MAX=2.1720e+01 R2=0.9999
+[PRESS] Day 32 -> Day32_with_pred.xlsx | MAE=9.2056e-02 RMSE=2.4527e-01 MAX=9.7351e+00 R2=0.9999
+[PRESS] Day 33 -> Day33_with_pred.xlsx | MAE=9.6321e-02 RMSE=2.6188e-01 MAX=9.2233e+00 R2=0.9999
+[PRESS] Day 34 -> Day34_with_pred.xlsx | MAE=1.0316e-01 RMSE=3.7599e-01 MAX=2.3298e+01 R2=0.9998
+[PRESS] Day 35 -> Day35_with_pred.xlsx | MAE=1.0500e-01 RMSE=2.7943e-01 MAX=9.3349e+00 R2=0.9999
+[PRESS] Day 36 -> Day36_with_pred.xlsx | MAE=1.1081e-01 RMSE=3.1465e-01 MAX=1.2589e+01 R2=0.9999
+[PRESS] Day 37 -> Day37_with_pred.xlsx | MAE=1.1869e-01 RMSE=4.4242e-01 MAX=2.6686e+01 R2=0.9998
+[PHRE] Day  0 -> PRED_phreatic_Day0.xlsx
 [PH]  Day  0 MAE=5.0214e-02 RMSE=6.2914e-02 MAX=1.8750e-01 R2=0.9997 (n=640)
-[PH-XLSX] Day0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
-[FIG ] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day0_psi_phreatic.png
-[PHRE] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[PH-XLSX] Day0 -> Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
+[FIG ] Day  0 -> 库水位上升0.8md预测情况/figures/Day0_psi_phreatic.png
+[PHRE] Day  1 -> PRED_phreatic_Day1.xlsx
 [PH]  Day  1 MAE=3.6968e-02 RMSE=4.7072e-02 MAX=1.4230e-01 R2=0.9998 (n=642)
-[PH-XLSX] Day1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=0.142 m at x=0.00
-[FIG ] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day1_psi_phreatic.png
-[PHRE] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[PH-XLSX] Day1 -> Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=0.142 m at x=0.00
+[FIG ] Day  1 -> 库水位上升0.8md预测情况/figures/Day1_psi_phreatic.png
+[PHRE] Day  2 -> PRED_phreatic_Day2.xlsx
 [PH]  Day  2 MAE=3.0414e-02 RMSE=4.2911e-02 MAX=4.2981e-01 R2=0.9998 (n=642)
-[PH-XLSX] Day2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=0.430 m at x=0.00
-[FIG ] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day2_psi_phreatic.png
-[PHRE] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[PH-XLSX] Day2 -> Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=0.430 m at x=0.00
+[FIG ] Day  2 -> 库水位上升0.8md预测情况/figures/Day2_psi_phreatic.png
+[PHRE] Day  3 -> PRED_phreatic_Day3.xlsx
 [PH]  Day  3 MAE=2.8696e-02 RMSE=5.4844e-02 MAX=7.7299e-01 R2=0.9997 (n=643)
-[PH-XLSX] Day3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=0.773 m at x=0.00
-[FIG ] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day3_psi_phreatic.png
-[PHRE] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[PH-XLSX] Day3 -> Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=0.773 m at x=0.00
+[FIG ] Day  3 -> 库水位上升0.8md预测情况/figures/Day3_psi_phreatic.png
+[PHRE] Day  4 -> PRED_phreatic_Day4.xlsx
 [PH]  Day  4 MAE=2.4983e-02 RMSE=4.1257e-02 MAX=3.1780e-01 R2=0.9998 (n=644)
-[PH-XLSX] Day4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=0.318 m at x=0.00
-[FIG ] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day4_psi_phreatic.png
-[PHRE] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[PH-XLSX] Day4 -> Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=0.318 m at x=0.00
+[FIG ] Day  4 -> 库水位上升0.8md预测情况/figures/Day4_psi_phreatic.png
+[PHRE] Day  5 -> PRED_phreatic_Day5.xlsx
 [PH]  Day  5 MAE=2.7146e-02 RMSE=4.9216e-02 MAX=5.7960e-01 R2=0.9998 (n=644)
-[PH-XLSX] Day5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=0.580 m at x=0.00
-[FIG ] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day5_psi_phreatic.png
-[PHRE] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[PH-XLSX] Day5 -> Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=0.580 m at x=0.00
+[FIG ] Day  5 -> 库水位上升0.8md预测情况/figures/Day5_psi_phreatic.png
+[PHRE] Day  6 -> PRED_phreatic_Day6.xlsx
 [PH]  Day  6 MAE=3.0064e-02 RMSE=6.5958e-02 MAX=9.0680e-01 R2=0.9996 (n=645)
-[PH-XLSX] Day6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=0.907 m at x=0.00
-[FIG ] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day6_psi_phreatic.png
-[PHRE] Day  7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[PH-XLSX] Day6 -> Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=0.907 m at x=0.00
+[FIG ] Day  6 -> 库水位上升0.8md预测情况/figures/Day6_psi_phreatic.png
+[PHRE] Day  7 -> PRED_phreatic_Day7.xlsx
 [PH]  Day  7 MAE=2.8200e-02 RMSE=5.3728e-02 MAX=4.0371e-01 R2=0.9997 (n=646)
-[PH-XLSX] Day7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day7_pred_vs_true.xlsx | MAX|Δz|=0.404 m at x=0.00
-[FIG ] Day  7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day7_psi_phreatic.png
-[PHRE] Day  8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[PH-XLSX] Day7 -> Phreatic_Day7_pred_vs_true.xlsx | MAX|Δz|=0.404 m at x=0.00
+[FIG ] Day  7 -> 库水位上升0.8md预测情况/figures/Day7_psi_phreatic.png
+[PHRE] Day  8 -> PRED_phreatic_Day8.xlsx
 [PH]  Day  8 MAE=2.7891e-02 RMSE=5.6264e-02 MAX=6.4409e-01 R2=0.9997 (n=646)
-[PH-XLSX] Day8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day8_pred_vs_true.xlsx | MAX|Δz|=0.644 m at x=0.00
-[FIG ] Day  8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day8_psi_phreatic.png
-[PHRE] Day  9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[PH-XLSX] Day8 -> Phreatic_Day8_pred_vs_true.xlsx | MAX|Δz|=0.644 m at x=0.00
+[FIG ] Day  8 -> 库水位上升0.8md预测情况/figures/Day8_psi_phreatic.png
+[PHRE] Day  9 -> PRED_phreatic_Day9.xlsx
 [PH]  Day  9 MAE=3.1470e-02 RMSE=7.2688e-02 MAX=9.0770e-01 R2=0.9995 (n=647)
-[PH-XLSX] Day9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day9_pred_vs_true.xlsx | MAX|Δz|=0.908 m at x=0.00
-[FIG ] Day  9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day9_psi_phreatic.png
-[PHRE] Day 10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[PH-XLSX] Day9 -> Phreatic_Day9_pred_vs_true.xlsx | MAX|Δz|=0.908 m at x=0.00
+[FIG ] Day  9 -> 库水位上升0.8md预测情况/figures/Day9_psi_phreatic.png
+[PHRE] Day 10 -> PRED_phreatic_Day10.xlsx
 [PH]  Day 10 MAE=2.9289e-02 RMSE=5.6700e-02 MAX=3.7910e-01 R2=0.9997 (n=648)
-[PH-XLSX] Day10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day10_pred_vs_true.xlsx | MAX|Δz|=0.379 m at x=0.00
-[FIG ] Day 10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day10_psi_phreatic.png
-[PHRE] Day 11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[PH-XLSX] Day10 -> Phreatic_Day10_pred_vs_true.xlsx | MAX|Δz|=0.379 m at x=0.00
+[FIG ] Day 10 -> 库水位上升0.8md预测情况/figures/Day10_psi_phreatic.png
+[PHRE] Day 11 -> PRED_phreatic_Day11.xlsx
 [PH]  Day 11 MAE=2.8560e-02 RMSE=6.2201e-02 MAX=7.2020e-01 R2=0.9996 (n=648)
-[PH-XLSX] Day11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day11_pred_vs_true.xlsx | MAX|Δz|=0.720 m at x=0.00
-[FIG ] Day 11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day11_psi_phreatic.png
-[PHRE] Day 12 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day12.xlsx
+[PH-XLSX] Day11 -> Phreatic_Day11_pred_vs_true.xlsx | MAX|Δz|=0.720 m at x=0.00
+[FIG ] Day 11 -> 库水位上升0.8md预测情况/figures/Day11_psi_phreatic.png
+[PHRE] Day 12 -> PRED_phreatic_Day12.xlsx
 [PH]  Day 12 MAE=2.9822e-02 RMSE=6.7300e-02 MAX=8.9321e-01 R2=0.9995 (n=648)
-[PH-XLSX] Day12 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day12_pred_vs_true.xlsx | MAX|Δz|=0.893 m at x=0.00
-[FIG ] Day 12 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day12_psi_phreatic.png
-[PHRE] Day 13 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day13.xlsx
+[PH-XLSX] Day12 -> Phreatic_Day12_pred_vs_true.xlsx | MAX|Δz|=0.893 m at x=0.00
+[FIG ] Day 12 -> 库水位上升0.8md预测情况/figures/Day12_psi_phreatic.png
+[PHRE] Day 13 -> PRED_phreatic_Day13.xlsx
 [PH]  Day 13 MAE=2.9841e-02 RMSE=6.0798e-02 MAX=4.5499e-01 R2=0.9996 (n=650)
-[PH-XLSX] Day13 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day13_pred_vs_true.xlsx | MAX|Δz|=0.455 m at x=3.08
-[FIG ] Day 13 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day13_psi_phreatic.png
-[PHRE] Day 14 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day14.xlsx
+[PH-XLSX] Day13 -> Phreatic_Day13_pred_vs_true.xlsx | MAX|Δz|=0.455 m at x=3.08
+[FIG ] Day 13 -> 库水位上升0.8md预测情况/figures/Day13_psi_phreatic.png
+[PHRE] Day 14 -> PRED_phreatic_Day14.xlsx
 [PH]  Day 14 MAE=3.4691e-02 RMSE=8.0009e-02 MAX=9.7390e-01 R2=0.9992 (n=650)
-[PH-XLSX] Day14 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day14_pred_vs_true.xlsx | MAX|Δz|=0.974 m at x=0.00
-[FIG ] Day 14 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day14_psi_phreatic.png
-[PHRE] Day 15 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day15.xlsx
+[PH-XLSX] Day14 -> Phreatic_Day14_pred_vs_true.xlsx | MAX|Δz|=0.974 m at x=0.00
+[FIG ] Day 14 -> 库水位上升0.8md预测情况/figures/Day14_psi_phreatic.png
+[PHRE] Day 15 -> PRED_phreatic_Day15.xlsx
 [PH]  Day 15 MAE=3.7075e-02 RMSE=8.0381e-02 MAX=1.0492e+00 R2=0.9992 (n=650)
-[PH-XLSX] Day15 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day15_pred_vs_true.xlsx | MAX|Δz|=1.049 m at x=0.00
-[FIG ] Day 15 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day15_psi_phreatic.png
-[PHRE] Day 16 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day16.xlsx
+[PH-XLSX] Day15 -> Phreatic_Day15_pred_vs_true.xlsx | MAX|Δz|=1.049 m at x=0.00
+[FIG ] Day 15 -> 库水位上升0.8md预测情况/figures/Day15_psi_phreatic.png
+[PHRE] Day 16 -> PRED_phreatic_Day16.xlsx
 [PH]  Day 16 MAE=3.8336e-02 RMSE=7.0173e-02 MAX=4.8265e-01 R2=0.9994 (n=652)
-[PH-XLSX] Day16 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day16_pred_vs_true.xlsx | MAX|Δz|=0.483 m at x=2.90
-[FIG ] Day 16 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day16_psi_phreatic.png
-[PHRE] Day 17 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day17.xlsx
+[PH-XLSX] Day16 -> Phreatic_Day16_pred_vs_true.xlsx | MAX|Δz|=0.483 m at x=2.90
+[FIG ] Day 16 -> 库水位上升0.8md预测情况/figures/Day16_psi_phreatic.png
+[PHRE] Day 17 -> PRED_phreatic_Day17.xlsx
 [PH]  Day 17 MAE=4.5218e-02 RMSE=8.9980e-02 MAX=9.2731e-01 R2=0.9990 (n=652)
-[PH-XLSX] Day17 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day17_pred_vs_true.xlsx | MAX|Δz|=0.927 m at x=0.00
-[FIG ] Day 17 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day17_psi_phreatic.png
-[PHRE] Day 18 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day18.xlsx
+[PH-XLSX] Day17 -> Phreatic_Day17_pred_vs_true.xlsx | MAX|Δz|=0.927 m at x=0.00
+[FIG ] Day 17 -> 库水位上升0.8md预测情况/figures/Day17_psi_phreatic.png
+[PHRE] Day 18 -> PRED_phreatic_Day18.xlsx
 [PH]  Day 18 MAE=4.9697e-02 RMSE=1.1420e-01 MAX=1.6028e+00 R2=0.9984 (n=652)
-[PH-XLSX] Day18 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day18_pred_vs_true.xlsx | MAX|Δz|=1.603 m at x=0.00
-[FIG ] Day 18 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day18_psi_phreatic.png
-[PHRE] Day 19 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day19.xlsx
+[PH-XLSX] Day18 -> Phreatic_Day18_pred_vs_true.xlsx | MAX|Δz|=1.603 m at x=0.00
+[FIG ] Day 18 -> 库水位上升0.8md预测情况/figures/Day18_psi_phreatic.png
+[PHRE] Day 19 -> PRED_phreatic_Day19.xlsx
 [PH]  Day 19 MAE=4.9455e-02 RMSE=8.7594e-02 MAX=4.5992e-01 R2=0.9991 (n=654)
-[PH-XLSX] Day19 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day19_pred_vs_true.xlsx | MAX|Δz|=0.460 m at x=2.80
-[FIG ] Day 19 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day19_psi_phreatic.png
-[PHRE] Day 20 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day20.xlsx
+[PH-XLSX] Day19 -> Phreatic_Day19_pred_vs_true.xlsx | MAX|Δz|=0.460 m at x=2.80
+[FIG ] Day 19 -> 库水位上升0.8md预测情况/figures/Day19_psi_phreatic.png
+[PHRE] Day 20 -> PRED_phreatic_Day20.xlsx
 [PH]  Day 20 MAE=5.4582e-02 RMSE=1.0264e-01 MAX=8.6420e-01 R2=0.9988 (n=654)
-[PH-XLSX] Day20 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day20_pred_vs_true.xlsx | MAX|Δz|=0.864 m at x=0.00
-[FIG ] Day 20 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day20_psi_phreatic.png
-[PHRE] Day 21 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day21.xlsx
+[PH-XLSX] Day20 -> Phreatic_Day20_pred_vs_true.xlsx | MAX|Δz|=0.864 m at x=0.00
+[FIG ] Day 20 -> 库水位上升0.8md预测情况/figures/Day20_psi_phreatic.png
+[PHRE] Day 21 -> PRED_phreatic_Day21.xlsx
 [PH]  Day 21 MAE=5.7943e-02 RMSE=1.2534e-01 MAX=1.5630e+00 R2=0.9982 (n=654)
-[PH-XLSX] Day21 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day21_pred_vs_true.xlsx | MAX|Δz|=1.563 m at x=0.00
-[FIG ] Day 21 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day21_psi_phreatic.png
-[PHRE] Day 22 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day22.xlsx
+[PH-XLSX] Day21 -> Phreatic_Day21_pred_vs_true.xlsx | MAX|Δz|=1.563 m at x=0.00
+[FIG ] Day 21 -> 库水位上升0.8md预测情况/figures/Day21_psi_phreatic.png
+[PHRE] Day 22 -> PRED_phreatic_Day22.xlsx
 [PH]  Day 22 MAE=5.7255e-02 RMSE=1.0154e-01 MAX=4.5478e-01 R2=0.9989 (n=656)
-[PH-XLSX] Day22 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day22_pred_vs_true.xlsx | MAX|Δz|=0.455 m at x=2.75
-[FIG ] Day 22 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day22_psi_phreatic.png
-[PHRE] Day 23 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day23.xlsx
+[PH-XLSX] Day22 -> Phreatic_Day22_pred_vs_true.xlsx | MAX|Δz|=0.455 m at x=2.75
+[FIG ] Day 22 -> 库水位上升0.8md预测情况/figures/Day22_psi_phreatic.png
+[PHRE] Day 23 -> PRED_phreatic_Day23.xlsx
 [PH]  Day 23 MAE=6.5660e-02 RMSE=1.2060e-01 MAX=7.9209e-01 R2=0.9984 (n=656)
-[PH-XLSX] Day23 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day23_pred_vs_true.xlsx | MAX|Δz|=0.792 m at x=0.00
-[FIG ] Day 23 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day23_psi_phreatic.png
-[PHRE] Day 24 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day24.xlsx
+[PH-XLSX] Day23 -> Phreatic_Day23_pred_vs_true.xlsx | MAX|Δz|=0.792 m at x=0.00
+[FIG ] Day 23 -> 库水位上升0.8md预测情况/figures/Day23_psi_phreatic.png
+[PHRE] Day 24 -> PRED_phreatic_Day24.xlsx
 [PH]  Day 24 MAE=7.0871e-02 RMSE=1.4354e-01 MAX=1.5027e+00 R2=0.9978 (n=656)
-[PH-XLSX] Day24 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day24_pred_vs_true.xlsx | MAX|Δz|=1.503 m at x=0.00
-[FIG ] Day 24 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day24_psi_phreatic.png
-[PHRE] Day 25 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day25.xlsx
+[PH-XLSX] Day24 -> Phreatic_Day24_pred_vs_true.xlsx | MAX|Δz|=1.503 m at x=0.00
+[FIG ] Day 24 -> 库水位上升0.8md预测情况/figures/Day24_psi_phreatic.png
+[PHRE] Day 25 -> PRED_phreatic_Day25.xlsx
 [PH]  Day 25 MAE=7.0761e-02 RMSE=1.2690e-01 MAX=6.8410e-01 R2=0.9984 (n=657)
-[PH-XLSX] Day25 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day25_pred_vs_true.xlsx | MAX|Δz|=0.684 m at x=5.90
-[FIG ] Day 25 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day25_psi_phreatic.png
-[PHRE] Day 26 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day26.xlsx
+[PH-XLSX] Day25 -> Phreatic_Day25_pred_vs_true.xlsx | MAX|Δz|=0.684 m at x=5.90
+[FIG ] Day 25 -> 库水位上升0.8md预测情况/figures/Day25_psi_phreatic.png
+[PHRE] Day 26 -> PRED_phreatic_Day26.xlsx
 [PH]  Day 26 MAE=7.9041e-02 RMSE=1.4511e-01 MAX=9.2290e-01 R2=0.9981 (n=658)
-[PH-XLSX] Day26 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day26_pred_vs_true.xlsx | MAX|Δz|=0.923 m at x=3.00
-[FIG ] Day 26 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day26_psi_phreatic.png
-[PHRE] Day 27 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day27.xlsx
+[PH-XLSX] Day26 -> Phreatic_Day26_pred_vs_true.xlsx | MAX|Δz|=0.923 m at x=3.00
+[FIG ] Day 26 -> 库水位上升0.8md预测情况/figures/Day26_psi_phreatic.png
+[PHRE] Day 27 -> PRED_phreatic_Day27.xlsx
 [PH]  Day 27 MAE=8.8147e-02 RMSE=1.7006e-01 MAX=1.4334e+00 R2=0.9974 (n=658)
-[PH-XLSX] Day27 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day27_pred_vs_true.xlsx | MAX|Δz|=1.433 m at x=0.00
-[FIG ] Day 27 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day27_psi_phreatic.png
-[PHRE] Day 28 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day28.xlsx
+[PH-XLSX] Day27 -> Phreatic_Day27_pred_vs_true.xlsx | MAX|Δz|=1.433 m at x=0.00
+[FIG ] Day 27 -> 库水位上升0.8md预测情况/figures/Day27_psi_phreatic.png
+[PHRE] Day 28 -> PRED_phreatic_Day28.xlsx
 [PH]  Day 28 MAE=1.0068e-01 RMSE=2.0693e-01 MAX=2.1567e+00 R2=0.9963 (n=658)
-[PH-XLSX] Day28 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day28_pred_vs_true.xlsx | MAX|Δz|=2.157 m at x=0.00
-[FIG ] Day 28 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day28_psi_phreatic.png
-[PHRE] Day 29 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day29.xlsx
+[PH-XLSX] Day28 -> Phreatic_Day28_pred_vs_true.xlsx | MAX|Δz|=2.157 m at x=0.00
+[FIG ] Day 28 -> 库水位上升0.8md预测情况/figures/Day28_psi_phreatic.png
+[PHRE] Day 29 -> PRED_phreatic_Day29.xlsx
 [PH]  Day 29 MAE=1.0254e-01 RMSE=1.8564e-01 MAX=1.0282e+00 R2=0.9974 (n=660)
-[PH-XLSX] Day29 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day29_pred_vs_true.xlsx | MAX|Δz|=1.028 m at x=2.85
-[FIG ] Day 29 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day29_psi_phreatic.png
-[PHRE] Day 30 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day30.xlsx
+[PH-XLSX] Day29 -> Phreatic_Day29_pred_vs_true.xlsx | MAX|Δz|=1.028 m at x=2.85
+[FIG ] Day 29 -> 库水位上升0.8md预测情况/figures/Day29_psi_phreatic.png
+[PHRE] Day 30 -> PRED_phreatic_Day30.xlsx
 [PH]  Day 30 MAE=1.1433e-01 RMSE=2.0637e-01 MAX=1.3582e+00 R2=0.9969 (n=660)
-[PH-XLSX] Day30 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day30_pred_vs_true.xlsx | MAX|Δz|=1.358 m at x=0.00
-[FIG ] Day 30 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day30_psi_phreatic.png
-[PHRE] Day 31 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day31.xlsx
+[PH-XLSX] Day30 -> Phreatic_Day30_pred_vs_true.xlsx | MAX|Δz|=1.358 m at x=0.00
+[FIG ] Day 30 -> 库水位上升0.8md预测情况/figures/Day30_psi_phreatic.png
+[PHRE] Day 31 -> PRED_phreatic_Day31.xlsx
 [PH]  Day 31 MAE=1.2549e-01 RMSE=2.3331e-01 MAX=2.0885e+00 R2=0.9962 (n=660)
-[PH-XLSX] Day31 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day31_pred_vs_true.xlsx | MAX|Δz|=2.089 m at x=0.00
-[FIG ] Day 31 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day31_psi_phreatic.png
-[PHRE] Day 32 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day32.xlsx
+[PH-XLSX] Day31 -> Phreatic_Day31_pred_vs_true.xlsx | MAX|Δz|=2.089 m at x=0.00
+[FIG ] Day 31 -> 库水位上升0.8md预测情况/figures/Day31_psi_phreatic.png
+[PHRE] Day 32 -> PRED_phreatic_Day32.xlsx
 [PH]  Day 32 MAE=1.3058e-01 RMSE=2.2104e-01 MAX=8.7590e-01 R2=0.9970 (n=662)
-[PH-XLSX] Day32 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day32_pred_vs_true.xlsx | MAX|Δz|=0.876 m at x=2.81
-[FIG ] Day 32 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day32_psi_phreatic.png
-[PHRE] Day 33 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day33.xlsx
+[PH-XLSX] Day32 -> Phreatic_Day32_pred_vs_true.xlsx | MAX|Δz|=0.876 m at x=2.81
+[FIG ] Day 32 -> 库水位上升0.8md预测情况/figures/Day32_psi_phreatic.png
+[PHRE] Day 33 -> PRED_phreatic_Day33.xlsx
 [PH]  Day 33 MAE=1.4472e-01 RMSE=2.4721e-01 MAX=1.2788e+00 R2=0.9964 (n=660)
-[PH-XLSX] Day33 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day33_pred_vs_true.xlsx | MAX|Δz|=1.279 m at x=0.00
-[FIG ] Day 33 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day33_psi_phreatic.png
-[PHRE] Day 34 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day34.xlsx
+[PH-XLSX] Day33 -> Phreatic_Day33_pred_vs_true.xlsx | MAX|Δz|=1.279 m at x=0.00
+[FIG ] Day 33 -> 库水位上升0.8md预测情况/figures/Day33_psi_phreatic.png
+[PHRE] Day 34 -> PRED_phreatic_Day34.xlsx
 [PH]  Day 34 MAE=1.6286e-01 RMSE=2.8415e-01 MAX=2.0144e+00 R2=0.9955 (n=662)
-[PH-XLSX] Day34 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day34_pred_vs_true.xlsx | MAX|Δz|=2.014 m at x=0.00
-[FIG ] Day 34 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day34_psi_phreatic.png
-[PHRE] Day 35 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day35.xlsx
+[PH-XLSX] Day34 -> Phreatic_Day34_pred_vs_true.xlsx | MAX|Δz|=2.014 m at x=0.00
+[FIG ] Day 34 -> 库水位上升0.8md预测情况/figures/Day34_psi_phreatic.png
+[PHRE] Day 35 -> PRED_phreatic_Day35.xlsx
 [PH]  Day 35 MAE=1.7479e-01 RMSE=2.9179e-01 MAX=9.0396e-01 R2=0.9958 (n=664)
-[PH-XLSX] Day35 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day35_pred_vs_true.xlsx | MAX|Δz|=0.904 m at x=52.70
-[FIG ] Day 35 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day35_psi_phreatic.png
-[PHRE] Day 36 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day36.xlsx
+[PH-XLSX] Day35 -> Phreatic_Day35_pred_vs_true.xlsx | MAX|Δz|=0.904 m at x=52.70
+[FIG ] Day 35 -> 库水位上升0.8md预测情况/figures/Day35_psi_phreatic.png
+[PHRE] Day 36 -> PRED_phreatic_Day36.xlsx
 [PH]  Day 36 MAE=2.0532e-01 RMSE=3.3943e-01 MAX=1.1961e+00 R2=0.9946 (n=664)
-[PH-XLSX] Day36 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day36_pred_vs_true.xlsx | MAX|Δz|=1.196 m at x=0.00
-[FIG ] Day 36 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day36_psi_phreatic.png
-[PHRE] Day 37 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\PRED_phreatic_Day37.xlsx
+[PH-XLSX] Day36 -> Phreatic_Day36_pred_vs_true.xlsx | MAX|Δz|=1.196 m at x=0.00
+[FIG ] Day 36 -> 库水位上升0.8md预测情况/figures/Day36_psi_phreatic.png
+[PHRE] Day 37 -> PRED_phreatic_Day37.xlsx
 [PH]  Day 37 MAE=2.3145e-01 RMSE=3.8830e-01 MAX=1.9362e+00 R2=0.9934 (n=664)
-[PH-XLSX] Day37 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\浸润线预测\Phreatic_Day37_pred_vs_true.xlsx | MAX|Δz|=1.936 m at x=0.00
-[FIG ] Day 37 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\figures\Day37_psi_phreatic.png
-[METRICS] Phreatic metrics saved -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升0.8md预测情况\metrics
+[PH-XLSX] Day37 -> Phreatic_Day37_pred_vs_true.xlsx | MAX|Δz|=1.936 m at x=0.00
+[FIG ] Day 37 -> 库水位上升0.8md预测情况/figures/Day37_psi_phreatic.png
+[METRICS] Phreatic metrics saved -> 库水位上升0.8md预测情况/metrics
 [DONE] case 库水位上升0.8md finished.
 
 ================================================================================
 [CASE] 库水位上升2.7md
        signed_v    = 2.7
-       phreatic_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\浸润线数据\上升2.7.csv
-       pressure_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\压力水头数据\库水位上升2.7md
-       out_dir     = G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况
+       phreatic_in = 上升2.7.csv
+       pressure_in = GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升2.7md
+       out_dir     = 库水位上升2.7md预测情况
 [INFO] Rising day cap = floor(30/2.7) = 11
 [INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (n=12)
 [INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (n=12)
-[PRESS] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
-[PRESS] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=3.8556e-02 RMSE=5.8265e-02 MAX=5.6852e-01 R2=1.0000
-[PRESS] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=4.0863e-02 RMSE=6.2970e-02 MAX=1.3217e+00 R2=1.0000
-[PRESS] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=4.5043e-02 RMSE=7.7678e-02 MAX=3.3018e+00 R2=1.0000
-[PRESS] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=4.8646e-02 RMSE=1.0100e-01 MAX=5.8230e+00 R2=1.0000
-[PRESS] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=5.2152e-02 RMSE=1.2911e-01 MAX=8.3759e+00 R2=1.0000
-[PRESS] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=5.5642e-02 RMSE=1.5581e-01 MAX=1.0470e+01 R2=1.0000
-[PRESS] Day  7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day7_with_pred.xlsx | MAE=5.9359e-02 RMSE=1.7347e-01 MAX=1.1497e+01 R2=1.0000
-[PRESS] Day  8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day8_with_pred.xlsx | MAE=6.3093e-02 RMSE=1.7611e-01 MAX=1.0906e+01 R2=1.0000
-[PRESS] Day  9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day9_with_pred.xlsx | MAE=6.8159e-02 RMSE=1.9794e-01 MAX=1.2214e+01 R2=1.0000
-[PRESS] Day 10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day10_with_pred.xlsx | MAE=7.5574e-02 RMSE=2.8652e-01 MAX=1.9186e+01 R2=0.9999
-[PRESS] Day 11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\压力水头预测\Day11_with_pred.xlsx | MAE=8.6714e-02 RMSE=3.9449e-01 MAX=2.7153e+01 R2=0.9998
-[PHRE] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[PRESS] Day  0 -> Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
+[PRESS] Day  1 -> Day1_with_pred.xlsx | MAE=3.8556e-02 RMSE=5.8265e-02 MAX=5.6852e-01 R2=1.0000
+[PRESS] Day  2 -> Day2_with_pred.xlsx | MAE=4.0863e-02 RMSE=6.2970e-02 MAX=1.3217e+00 R2=1.0000
+[PRESS] Day  3 -> Day3_with_pred.xlsx | MAE=4.5043e-02 RMSE=7.7678e-02 MAX=3.3018e+00 R2=1.0000
+[PRESS] Day  4 -> Day4_with_pred.xlsx | MAE=4.8646e-02 RMSE=1.0100e-01 MAX=5.8230e+00 R2=1.0000
+[PRESS] Day  5 -> Day5_with_pred.xlsx | MAE=5.2152e-02 RMSE=1.2911e-01 MAX=8.3759e+00 R2=1.0000
+[PRESS] Day  6 -> Day6_with_pred.xlsx | MAE=5.5642e-02 RMSE=1.5581e-01 MAX=1.0470e+01 R2=1.0000
+[PRESS] Day  7 -> Day7_with_pred.xlsx | MAE=5.9359e-02 RMSE=1.7347e-01 MAX=1.1497e+01 R2=1.0000
+[PRESS] Day  8 -> Day8_with_pred.xlsx | MAE=6.3093e-02 RMSE=1.7611e-01 MAX=1.0906e+01 R2=1.0000
+[PRESS] Day  9 -> Day9_with_pred.xlsx | MAE=6.8159e-02 RMSE=1.9794e-01 MAX=1.2214e+01 R2=1.0000
+[PRESS] Day 10 -> Day10_with_pred.xlsx | MAE=7.5574e-02 RMSE=2.8652e-01 MAX=1.9186e+01 R2=0.9999
+[PRESS] Day 11 -> Day11_with_pred.xlsx | MAE=8.6714e-02 RMSE=3.9449e-01 MAX=2.7153e+01 R2=0.9998
+[PHRE] Day  0 -> PRED_phreatic_Day0.xlsx
 [PH]  Day  0 MAE=5.0214e-02 RMSE=6.2914e-02 MAX=1.8750e-01 R2=0.9997 (n=640)
-[PH-XLSX] Day0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
-[FIG ] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day0_psi_phreatic.png
-[PHRE] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[PH-XLSX] Day0 -> Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
+[FIG ] Day  0 -> 库水位上升2.7md预测情况/figures/Day0_psi_phreatic.png
+[PHRE] Day  1 -> PRED_phreatic_Day1.xlsx
 [PH]  Day  1 MAE=2.5718e-02 RMSE=3.7845e-02 MAX=2.5665e-01 R2=0.9999 (n=644)
-[PH-XLSX] Day1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=0.257 m at x=2.50
-[FIG ] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day1_psi_phreatic.png
-[PHRE] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[PH-XLSX] Day1 -> Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=0.257 m at x=2.50
+[FIG ] Day  1 -> 库水位上升2.7md预测情况/figures/Day1_psi_phreatic.png
+[PHRE] Day  2 -> PRED_phreatic_Day2.xlsx
 [PH]  Day  2 MAE=2.6912e-02 RMSE=5.6745e-02 MAX=4.5873e-01 R2=0.9997 (n=646)
-[PH-XLSX] Day2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=0.459 m at x=2.94
-[FIG ] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day2_psi_phreatic.png
-[PHRE] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[PH-XLSX] Day2 -> Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=0.459 m at x=2.94
+[FIG ] Day  2 -> 库水位上升2.7md预测情况/figures/Day2_psi_phreatic.png
+[PHRE] Day  3 -> PRED_phreatic_Day3.xlsx
 [PH]  Day  3 MAE=3.4422e-02 RMSE=7.2412e-02 MAX=5.6471e-01 R2=0.9995 (n=648)
-[PH-XLSX] Day3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=0.565 m at x=5.00
-[FIG ] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day3_psi_phreatic.png
-[PHRE] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[PH-XLSX] Day3 -> Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=0.565 m at x=5.00
+[FIG ] Day  3 -> 库水位上升2.7md预测情况/figures/Day3_psi_phreatic.png
+[PHRE] Day  4 -> PRED_phreatic_Day4.xlsx
 [PH]  Day  4 MAE=3.7383e-02 RMSE=8.2860e-02 MAX=6.5989e-01 R2=0.9993 (n=650)
-[PH-XLSX] Day4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=0.660 m at x=5.42
-[FIG ] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day4_psi_phreatic.png
-[PHRE] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[PH-XLSX] Day4 -> Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=0.660 m at x=5.42
+[FIG ] Day  4 -> 库水位上升2.7md预测情况/figures/Day4_psi_phreatic.png
+[PHRE] Day  5 -> PRED_phreatic_Day5.xlsx
 [PH]  Day  5 MAE=3.8501e-02 RMSE=8.9573e-02 MAX=8.4300e-01 R2=0.9992 (n=652)
-[PH-XLSX] Day5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=0.843 m at x=0.00
-[FIG ] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day5_psi_phreatic.png
-[PHRE] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[PH-XLSX] Day5 -> Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=0.843 m at x=0.00
+[FIG ] Day  5 -> 库水位上升2.7md预测情况/figures/Day5_psi_phreatic.png
+[PHRE] Day  6 -> PRED_phreatic_Day6.xlsx
 [PH]  Day  6 MAE=3.9588e-02 RMSE=9.5778e-02 MAX=1.0390e+00 R2=0.9991 (n=654)
-[PH-XLSX] Day6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=1.039 m at x=0.00
-[FIG ] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day6_psi_phreatic.png
-[PHRE] Day  7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day7.xlsx
+[PH-XLSX] Day6 -> Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=1.039 m at x=0.00
+[FIG ] Day  6 -> 库水位上升2.7md预测情况/figures/Day6_psi_phreatic.png
+[PHRE] Day  7 -> PRED_phreatic_Day7.xlsx
 [PH]  Day  7 MAE=3.9292e-02 RMSE=9.7700e-02 MAX=1.2360e+00 R2=0.9991 (n=656)
-[PH-XLSX] Day7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day7_pred_vs_true.xlsx | MAX|Δz|=1.236 m at x=0.00
-[FIG ] Day  7 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day7_psi_phreatic.png
-[PHRE] Day  8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day8.xlsx
+[PH-XLSX] Day7 -> Phreatic_Day7_pred_vs_true.xlsx | MAX|Δz|=1.236 m at x=0.00
+[FIG ] Day  7 -> 库水位上升2.7md预测情况/figures/Day7_psi_phreatic.png
+[PHRE] Day  8 -> PRED_phreatic_Day8.xlsx
 [PH]  Day  8 MAE=4.1722e-02 RMSE=1.0695e-01 MAX=1.4337e+00 R2=0.9990 (n=658)
-[PH-XLSX] Day8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day8_pred_vs_true.xlsx | MAX|Δz|=1.434 m at x=0.00
-[FIG ] Day  8 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day8_psi_phreatic.png
-[PHRE] Day  9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day9.xlsx
+[PH-XLSX] Day8 -> Phreatic_Day8_pred_vs_true.xlsx | MAX|Δz|=1.434 m at x=0.00
+[FIG ] Day  8 -> 库水位上升2.7md预测情况/figures/Day8_psi_phreatic.png
+[PHRE] Day  9 -> PRED_phreatic_Day9.xlsx
 [PH]  Day  9 MAE=4.5841e-02 RMSE=1.1386e-01 MAX=1.6318e+00 R2=0.9990 (n=660)
-[PH-XLSX] Day9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day9_pred_vs_true.xlsx | MAX|Δz|=1.632 m at x=0.00
-[FIG ] Day  9 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day9_psi_phreatic.png
-[PHRE] Day 10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day10.xlsx
+[PH-XLSX] Day9 -> Phreatic_Day9_pred_vs_true.xlsx | MAX|Δz|=1.632 m at x=0.00
+[FIG ] Day  9 -> 库水位上升2.7md预测情况/figures/Day9_psi_phreatic.png
+[PHRE] Day 10 -> PRED_phreatic_Day10.xlsx
 [PH]  Day 10 MAE=5.4657e-02 RMSE=1.2500e-01 MAX=1.8303e+00 R2=0.9990 (n=660)
-[PH-XLSX] Day10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day10_pred_vs_true.xlsx | MAX|Δz|=1.830 m at x=0.00
-[FIG ] Day 10 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day10_psi_phreatic.png
-[PHRE] Day 11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\PRED_phreatic_Day11.xlsx
+[PH-XLSX] Day10 -> Phreatic_Day10_pred_vs_true.xlsx | MAX|Δz|=1.830 m at x=0.00
+[FIG ] Day 10 -> 库水位上升2.7md预测情况/figures/Day10_psi_phreatic.png
+[PHRE] Day 11 -> PRED_phreatic_Day11.xlsx
 [PH]  Day 11 MAE=6.3974e-02 RMSE=1.3884e-01 MAX=2.0290e+00 R2=0.9990 (n=664)
-[PH-XLSX] Day11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\浸润线预测\Phreatic_Day11_pred_vs_true.xlsx | MAX|Δz|=2.029 m at x=0.00
-[FIG ] Day 11 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\figures\Day11_psi_phreatic.png
-[METRICS] Phreatic metrics saved -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升2.7md预测情况\metrics
+[PH-XLSX] Day11 -> Phreatic_Day11_pred_vs_true.xlsx | MAX|Δz|=2.029 m at x=0.00
+[FIG ] Day 11 -> 库水位上升2.7md预测情况/figures/Day11_psi_phreatic.png
+[METRICS] Phreatic metrics saved -> 库水位上升2.7md预测情况/metrics
 [DONE] case 库水位上升2.7md finished.
 
 ================================================================================
 [CASE] 库水位上升4.5md
        signed_v    = 4.5
-       phreatic_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\浸润线数据\上升4.5.csv
-       pressure_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\压力水头数据\库水位上升4.5md
-       out_dir     = G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况
+       phreatic_in = 上升4.5.csv
+       pressure_in = GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升4.5md
+       out_dir     = 库水位上升4.5md预测情况
 [INFO] Rising day cap = floor(30/4.5) = 6
 [INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
 [INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
-[PRESS] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
-[PRESS] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=6.6395e-02 RMSE=9.6061e-02 MAX=9.8113e-01 R2=1.0000
-[PRESS] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=7.5549e-02 RMSE=1.2804e-01 MAX=4.2589e+00 R2=1.0000
-[PRESS] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=7.7551e-02 RMSE=1.5555e-01 MAX=5.8327e+00 R2=1.0000
-[PRESS] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=8.2481e-02 RMSE=1.8931e-01 MAX=8.3588e+00 R2=1.0000
-[PRESS] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=9.3090e-02 RMSE=2.8816e-01 MAX=1.6907e+01 R2=0.9999
-[PRESS] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.0602e-01 RMSE=3.3233e-01 MAX=1.9736e+01 R2=0.9999
-[PHRE] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[PRESS] Day  0 -> Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
+[PRESS] Day  1 -> Day1_with_pred.xlsx | MAE=6.6395e-02 RMSE=9.6061e-02 MAX=9.8113e-01 R2=1.0000
+[PRESS] Day  2 -> Day2_with_pred.xlsx | MAE=7.5549e-02 RMSE=1.2804e-01 MAX=4.2589e+00 R2=1.0000
+[PRESS] Day  3 -> Day3_with_pred.xlsx | MAE=7.7551e-02 RMSE=1.5555e-01 MAX=5.8327e+00 R2=1.0000
+[PRESS] Day  4 -> Day4_with_pred.xlsx | MAE=8.2481e-02 RMSE=1.8931e-01 MAX=8.3588e+00 R2=1.0000
+[PRESS] Day  5 -> Day5_with_pred.xlsx | MAE=9.3090e-02 RMSE=2.8816e-01 MAX=1.6907e+01 R2=0.9999
+[PRESS] Day  6 -> Day6_with_pred.xlsx | MAE=1.0602e-01 RMSE=3.3233e-01 MAX=1.9736e+01 R2=0.9999
+[PHRE] Day  0 -> PRED_phreatic_Day0.xlsx
 [PH]  Day  0 MAE=5.0214e-02 RMSE=6.2914e-02 MAX=1.8750e-01 R2=0.9997 (n=640)
-[PH-XLSX] Day0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
-[FIG ] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day0_psi_phreatic.png
-[PHRE] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[PH-XLSX] Day0 -> Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
+[FIG ] Day  0 -> 库水位上升4.5md预测情况/figures/Day0_psi_phreatic.png
+[PHRE] Day  1 -> PRED_phreatic_Day1.xlsx
 [PH]  Day  1 MAE=5.1881e-02 RMSE=8.2252e-02 MAX=9.8190e-01 R2=0.9994 (n=644)
-[PH-XLSX] Day1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=0.982 m at x=0.00
-[FIG ] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day1_psi_phreatic.png
-[PHRE] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[PH-XLSX] Day1 -> Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=0.982 m at x=0.00
+[FIG ] Day  1 -> 库水位上升4.5md预测情况/figures/Day1_psi_phreatic.png
+[PHRE] Day  2 -> PRED_phreatic_Day2.xlsx
 [PH]  Day  2 MAE=7.5447e-02 RMSE=1.2250e-01 MAX=1.1438e+00 R2=0.9986 (n=648)
-[PH-XLSX] Day2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=1.144 m at x=0.00
-[FIG ] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day2_psi_phreatic.png
-[PHRE] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[PH-XLSX] Day2 -> Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=1.144 m at x=0.00
+[FIG ] Day  2 -> 库水位上升4.5md预测情况/figures/Day2_psi_phreatic.png
+[PHRE] Day  3 -> PRED_phreatic_Day3.xlsx
 [PH]  Day  3 MAE=8.1591e-02 RMSE=1.4685e-01 MAX=1.1508e+00 R2=0.9979 (n=654)
-[PH-XLSX] Day3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=1.151 m at x=1.25
-[FIG ] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day3_psi_phreatic.png
-[PHRE] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[PH-XLSX] Day3 -> Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=1.151 m at x=1.25
+[FIG ] Day  3 -> 库水位上升4.5md预测情况/figures/Day3_psi_phreatic.png
+[PHRE] Day  4 -> PRED_phreatic_Day4.xlsx
 [PH]  Day  4 MAE=8.3670e-02 RMSE=1.7879e-01 MAX=1.5405e+00 R2=0.9971 (n=658)
-[PH-XLSX] Day4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=1.540 m at x=1.25
-[FIG ] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day4_psi_phreatic.png
-[PHRE] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[PH-XLSX] Day4 -> Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=1.540 m at x=1.25
+[FIG ] Day  4 -> 库水位上升4.5md预测情况/figures/Day4_psi_phreatic.png
+[PHRE] Day  5 -> PRED_phreatic_Day5.xlsx
 [PH]  Day  5 MAE=8.5487e-02 RMSE=1.8553e-01 MAX=1.6408e+00 R2=0.9972 (n=661)
-[PH-XLSX] Day5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=1.641 m at x=1.05
-[FIG ] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day5_psi_phreatic.png
-[PHRE] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[PH-XLSX] Day5 -> Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=1.641 m at x=1.05
+[FIG ] Day  5 -> 库水位上升4.5md预测情况/figures/Day5_psi_phreatic.png
+[PHRE] Day  6 -> PRED_phreatic_Day6.xlsx
 [PH]  Day  6 MAE=1.0356e-01 RMSE=2.0632e-01 MAX=1.8303e+00 R2=0.9973 (n=664)
-[PH-XLSX] Day6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\浸润线预测\Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=1.830 m at x=0.00
-[FIG ] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\figures\Day6_psi_phreatic.png
-[METRICS] Phreatic metrics saved -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.5md预测情况\metrics
+[PH-XLSX] Day6 -> Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=1.830 m at x=0.00
+[FIG ] Day  6 -> 库水位上升4.5md预测情况/figures/Day6_psi_phreatic.png
+[METRICS] Phreatic metrics saved -> 库水位上升4.5md预测情况/metrics
 [DONE] case 库水位上升4.5md finished.
 
 ================================================================================
 [CASE] 库水位上升4.7md
        signed_v    = 4.7
-       phreatic_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\浸润线数据\上升4.7.csv
-       pressure_in = G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\压力水头数据\库水位上升4.7md
-       out_dir     = G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况
+       phreatic_in = 上升4.7.csv
+       pressure_in = GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据/库水位上升4.7md
+       out_dir     = 库水位上升4.7md预测情况
 [INFO] Rising day cap = floor(30/4.7) = 6
 [INFO] Days before truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
 [INFO] Days after  truncation = [0, 1, 2, 3, 4, 5, 6] (n=7)
-[PRESS] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
-[PRESS] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day1_with_pred.xlsx | MAE=7.6017e-02 RMSE=1.1145e-01 MAX=1.1453e+00 R2=1.0000
-[PRESS] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day2_with_pred.xlsx | MAE=8.7798e-02 RMSE=1.4890e-01 MAX=4.5537e+00 R2=1.0000
-[PRESS] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day3_with_pred.xlsx | MAE=8.9488e-02 RMSE=1.8842e-01 MAX=8.3742e+00 R2=1.0000
-[PRESS] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day4_with_pred.xlsx | MAE=9.2968e-02 RMSE=2.1550e-01 MAX=8.8469e+00 R2=0.9999
-[PRESS] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day5_with_pred.xlsx | MAE=1.0243e-01 RMSE=2.6038e-01 MAX=1.0989e+01 R2=0.9999
-[PRESS] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\压力水头预测\Day6_with_pred.xlsx | MAE=1.1508e-01 RMSE=3.3074e-01 MAX=1.3976e+01 R2=0.9999
-[PHRE] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day0.xlsx
+[PRESS] Day  0 -> Day0_with_pred.xlsx | MAE=6.6884e-02 RMSE=9.3746e-02 MAX=3.6321e-01 R2=1.0000
+[PRESS] Day  1 -> Day1_with_pred.xlsx | MAE=7.6017e-02 RMSE=1.1145e-01 MAX=1.1453e+00 R2=1.0000
+[PRESS] Day  2 -> Day2_with_pred.xlsx | MAE=8.7798e-02 RMSE=1.4890e-01 MAX=4.5537e+00 R2=1.0000
+[PRESS] Day  3 -> Day3_with_pred.xlsx | MAE=8.9488e-02 RMSE=1.8842e-01 MAX=8.3742e+00 R2=1.0000
+[PRESS] Day  4 -> Day4_with_pred.xlsx | MAE=9.2968e-02 RMSE=2.1550e-01 MAX=8.8469e+00 R2=0.9999
+[PRESS] Day  5 -> Day5_with_pred.xlsx | MAE=1.0243e-01 RMSE=2.6038e-01 MAX=1.0989e+01 R2=0.9999
+[PRESS] Day  6 -> Day6_with_pred.xlsx | MAE=1.1508e-01 RMSE=3.3074e-01 MAX=1.3976e+01 R2=0.9999
+[PHRE] Day  0 -> PRED_phreatic_Day0.xlsx
 [PH]  Day  0 MAE=5.0214e-02 RMSE=6.2914e-02 MAX=1.8750e-01 R2=0.9997 (n=640)
-[PH-XLSX] Day0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
-[FIG ] Day  0 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day0_psi_phreatic.png
-[PHRE] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day1.xlsx
+[PH-XLSX] Day0 -> Phreatic_Day0_pred_vs_true.xlsx | MAX|Δz|=0.188 m at x=0.00
+[FIG ] Day  0 -> 库水位上升4.7md预测情况/figures/Day0_psi_phreatic.png
+[PHRE] Day  1 -> PRED_phreatic_Day1.xlsx
 [PH]  Day  1 MAE=6.5464e-02 RMSE=1.0114e-01 MAX=1.1150e+00 R2=0.9991 (n=644)
-[PH-XLSX] Day1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=1.115 m at x=0.00
-[FIG ] Day  1 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day1_psi_phreatic.png
-[PHRE] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day2.xlsx
+[PH-XLSX] Day1 -> Phreatic_Day1_pred_vs_true.xlsx | MAX|Δz|=1.115 m at x=0.00
+[FIG ] Day  1 -> 库水位上升4.7md预测情况/figures/Day1_psi_phreatic.png
+[PHRE] Day  2 -> PRED_phreatic_Day2.xlsx
 [PH]  Day  2 MAE=8.7512e-02 RMSE=1.3517e-01 MAX=1.0168e+00 R2=0.9982 (n=648)
-[PH-XLSX] Day2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=1.017 m at x=0.00
-[FIG ] Day  2 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day2_psi_phreatic.png
-[PHRE] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day3.xlsx
+[PH-XLSX] Day2 -> Phreatic_Day2_pred_vs_true.xlsx | MAX|Δz|=1.017 m at x=0.00
+[FIG ] Day  2 -> 库水位上升4.7md预测情况/figures/Day2_psi_phreatic.png
+[PHRE] Day  3 -> PRED_phreatic_Day3.xlsx
 [PH]  Day  3 MAE=9.3811e-02 RMSE=1.6455e-01 MAX=1.3561e+00 R2=0.9973 (n=654)
-[PH-XLSX] Day3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=1.356 m at x=0.00
-[FIG ] Day  3 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day3_psi_phreatic.png
-[PHRE] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day4.xlsx
+[PH-XLSX] Day3 -> Phreatic_Day3_pred_vs_true.xlsx | MAX|Δz|=1.356 m at x=0.00
+[FIG ] Day  3 -> 库水位上升4.7md预测情况/figures/Day3_psi_phreatic.png
+[PHRE] Day  4 -> PRED_phreatic_Day4.xlsx
 [PH]  Day  4 MAE=9.6914e-02 RMSE=1.9200e-01 MAX=1.5445e+00 R2=0.9966 (n=658)
-[PH-XLSX] Day4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=1.545 m at x=1.25
-[FIG ] Day  4 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day4_psi_phreatic.png
-[PHRE] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day5.xlsx
+[PH-XLSX] Day4 -> Phreatic_Day4_pred_vs_true.xlsx | MAX|Δz|=1.545 m at x=1.25
+[FIG ] Day  4 -> 库水位上升4.7md预测情况/figures/Day4_psi_phreatic.png
+[PHRE] Day  5 -> PRED_phreatic_Day5.xlsx
 [PH]  Day  5 MAE=1.0368e-01 RMSE=2.1424e-01 MAX=1.6529e+00 R2=0.9966 (n=664)
-[PH-XLSX] Day5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=1.653 m at x=1.25
-[FIG ] Day  5 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day5_psi_phreatic.png
-[PHRE] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\PRED_phreatic_Day6.xlsx
+[PH-XLSX] Day5 -> Phreatic_Day5_pred_vs_true.xlsx | MAX|Δz|=1.653 m at x=1.25
+[FIG ] Day  5 -> 库水位上升4.7md预测情况/figures/Day5_psi_phreatic.png
+[PHRE] Day  6 -> PRED_phreatic_Day6.xlsx
 [PH]  Day  6 MAE=1.2024e-01 RMSE=2.3220e-01 MAX=1.6292e+00 R2=0.9971 (n=668)
-[PH-XLSX] Day6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\浸润线预测\Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=1.629 m at x=1.25
-[FIG ] Day  6 -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\figures\Day6_psi_phreatic.png
-[METRICS] Phreatic metrics saved -> G:\Software\Pycharm\Project1\提交版程序\上升结果\库水位上升4.7md预测情况\metrics
+[PH-XLSX] Day6 -> Phreatic_Day6_pred_vs_true.xlsx | MAX|Δz|=1.629 m at x=1.25
+[FIG ] Day  6 -> 库水位上升4.7md预测情况/figures/Day6_psi_phreatic.png
+[METRICS] Phreatic metrics saved -> 库水位上升4.7md预测情况/metrics
 [DONE] case 库水位上升4.7md finished.
 
 [DONE] 全部预测工况处理完毕。

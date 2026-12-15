@@ -3,7 +3,7 @@ import com.comsol.model.util.*;
 import java.util.*;
 
 public class AuditIndependentState {
- static final String OUT="G:/Software/Pycharm/Project1/\u63d0\u4ea4\u7248\u7a0b\u5e8f/comsol\u6a21\u62df/independent_initial_20261111";
+ static final String OUT=new java.io.File("COMSOL/independent_validation/models").getAbsolutePath();
  static void table(Model m,String tag,String path,String[] names,double[][] rows)throws Exception {
   m.result().table().create(tag,"Table");m.result().table(tag).setColumnHeaders(names);m.result().table(tag).setTableData(rows);m.result().table(tag).save(OUT+"/"+path);
  }

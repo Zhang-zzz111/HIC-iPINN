@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.Locale;
 
 public class BuildHICIPINNComsolModels {
-  private static final String WORK = "C:/Users/Administrator/Documents/多基线对比PINN/comsol_build_corrected";
-  private static final String INPUT = "C:/Users/Administrator/Documents/多基线对比PINN/comsol_inputs";
+  private static final String WORK = new java.io.File("COMSOL/benchmark/models").getAbsolutePath();
+  private static final String INPUT = new java.io.File("COMSOL/benchmark/inputs").getAbsolutePath();
 
   private static void createBoxSelection(Model model, String tag, double xmin, double xmax, double ymin, double ymax) {
     model.component("comp1").selection().create(tag, "Box");

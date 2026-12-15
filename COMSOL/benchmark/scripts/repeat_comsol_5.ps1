@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Administrator\Documents\多基线对比PINN'
-$build = Join-Path $root 'comsol_build_corrected'
-$comsol = 'G:\Software\COMSOL\COMSOL63\Multiphysics\bin\win64\comsolbatch.exe'
+$root = Split-Path -Parent $PSScriptRoot
+$build = Join-Path $root 'results'
+$comsol = if ($env:COMSOL_BATCH) { $env:COMSOL_BATCH } else { (Get-Command comsolbatch.exe).Source }
 $rows = [System.Collections.Generic.List[object]]::new()
 $detailCsv = Join-Path $build 'COMSOL_稳健版_80工况_5次重复明细.csv'
 if (Test-Path -LiteralPath $detailCsv) {
@@ -32,7 +32,7 @@ function Invoke-ComsolCaseSet {
         [Parameter(Mandatory = $true)][int]$Run
     )
 
-    $input = Join-Path $build "HIC_COMSOL_${Direction}_40cases.mph"
+    $input = Join-Path $root "models/HIC_COMSOL_${Direction}_40cases.mph"
     $output = Join-Path $build "HIC_COMSOL_${Direction}_40cases_solved_benchmark_temp.mph"
     $log = Join-Path $build ("benchmark_{0}_run{1}.log" -f $Direction, $Run)
     $watch = [System.Diagnostics.Stopwatch]::StartNew()

@@ -1,4 +1,4 @@
-GeoStudio mesh size (m),GeoStudio time step (s),Evaluation time (s),Pressure-head RMSE (m),Maximum absolute pressure-head difference (m)
+GeoStudio mesh size (m),GeoStudio time step (s),Time (s),Pressure-head RMSE (m),Maximum absolute pressure-head difference (m)
 0.0100,1.00,360,0.001783,0.007001
 0.0050,0.50,360,0.000480,0.001864
 0.0025,0.25,360,0.000113,0.000353

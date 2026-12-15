@@ -599,7 +599,7 @@ def train_steady_ic(
         front_xs=(5.0, 20.0, 50.0),
         front_n_per_x: int = 6,
         best_eval_every: int = 50,
-        ckpt_path: str = r"E:\ZZy\PINN\初始浸润场\steady_init_t0_fullLeftzubnzgg.pt",
+        ckpt_path: str = "PINN/Steady/rise/steady.pt",
         print_every: int = 200,
 
 
@@ -775,7 +775,7 @@ def train_steady_ic(
 
 
 if __name__ == "__main__":
-    MY_CSV_DATA_PATH = r"G:\Software\Pycharm\Project1\3.24上升\修改VG函数\小规模预测数据\压力水头数据\库水位上升4.0md\Day0.xlsx"
+    MY_CSV_DATA_PATH = "GeoStudio/fields/rise/稳态初始场/压力水头数据.xlsx"
 
     train_steady_ic(
         epochs=12000,

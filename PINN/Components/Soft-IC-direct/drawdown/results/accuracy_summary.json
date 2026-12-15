@@ -3,7 +3,7 @@
     "model": "soft_ic_direct",
     "label": "Soft-IC direct-prediction PINN",
     "version": "new",
-    "checkpoint": "G:\\UBZ\\Journal of Hydrology\\PINN四变体_仅改出露边界_20261112\\runs\\soft_ic_direct\\checkpoints\\best_route1.pt",
+    "checkpoint": "checkpoints/best_route1.pt",
     "checkpoint_sha256": "bd530bda722a12f0dc16ccf8b3e0ee2e260f16bfba94b0d3a8e86ed4baa59744",
     "epoch": 30000,
     "source_sha256": "d134f564fcb4a1c1a83aa9eee5542c058875783417791f0fdcc8ecce639ae175",

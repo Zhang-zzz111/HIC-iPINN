@@ -166,7 +166,7 @@ def solve(direction):
         item = {"name": name, "days": [0] if v is None else list(days), "nodes": len(grid),
                 "converged": not unconv, "reported_unconverged_nodes_by_day": unconv}
         if direction == "drawdown" and v == 27:
-            old = JOURNAL / "审稿意见11_非均质与水力参数敏感性_20261114" / "references" / "Ks_plus20" / "drawdown_2p7.npz"
+            old = ROOT.parents[1] / "outputs/hydraulic_sensitivity" / "references" / "Ks_plus20" / "drawdown_2p7.npz"
             bundled = ROOT / "provenance" / "drawdown" / "previous_Ks_plus20_2p7.npz"
             if bundled.is_file():
                 old = bundled

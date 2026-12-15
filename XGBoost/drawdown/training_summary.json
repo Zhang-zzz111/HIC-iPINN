@@ -29,13 +29,13 @@
   },
   "dataset_summary": {
     "train_paths": {
-      "-3.0": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降3.0md",
-      "-2.0": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降2.0md",
-      "-1.0": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降1.0md"
+      "-3.0": "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降3.0md",
+      "-2.0": "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降2.0md",
+      "-1.0": "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降1.0md"
     },
     "val_paths": {
-      "-2.5": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降2.5md",
-      "-1.5": "G:\\Software\\Pycharm\\Project1\\4.4下降\\修改vg\\训练数据\\压力水头数据\\库水位下降1.5md"
+      "-2.5": "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降2.5md",
+      "-1.5": "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降1.5md"
     },
     "sparse_overview": [
       {
@@ -281,5 +281,5 @@
       ]
     }
   },
-  "model_path": "G:\\Software\\Pycharm\\Project1\\3.24上升\\xgboost\\XGBoost下降工况输出\\artifacts\\xgboost_model.json"
+  "model_path": "XGBoost/drawdown/xgboost_model.json"
 }

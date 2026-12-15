@@ -91,7 +91,7 @@
     "rar_add": 1000,
     "rar_ratio_max": 0.2,
     "rar_freeze_epoch": 18000,
-    "ckpt_dir": "G:\\UBZ\\Journal of Hydrology\\审稿意见10_下降新边界灵敏度_20261114\\runs\\drawdown_exp_alpha0.06_seed2026\\checkpoints",
+    "ckpt_dir": "runs/drawdown_exp_alpha0.06_seed2026/checkpoints",
     "best_eval_every": 600,
     "val_mode": "field",
     "val_days": null,

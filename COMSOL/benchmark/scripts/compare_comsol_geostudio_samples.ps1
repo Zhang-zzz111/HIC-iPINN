@@ -1,12 +1,12 @@
 param(
-    [string]$ComsolCsv = 'C:\Users\Administrator\Documents\多基线对比PINN\comsol_build\COMSOL_6代表工况节点总水头.csv',
-    [string]$OutputCsv = 'C:\Users\Administrator\Documents\多基线对比PINN\comsol_build\COMSOL与GeoStudio_6代表工况节点交叉核查.csv',
+    [string]$ComsolCsv = (Join-Path $PSScriptRoot '../results/COMSOL_6代表工况节点总水头.csv'),
+    [string]$OutputCsv = (Join-Path $PSScriptRoot '../results/COMSOL与GeoStudio_6代表工况节点交叉核查.csv'),
     [switch]$Only08
 )
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Administrator\Documents\多基线对比PINN'
-$geoBase = 'G:\Software\Pycharm\Project1\提交版程序\预测结果时间\GeoStudio批量结果_30m_40工况'
-$nodes = Import-Csv -LiteralPath (Join-Path $root 'comsol_inputs\mesh_nodes_6601.csv') -Encoding UTF8
+$root = Split-Path -Parent $PSScriptRoot
+$geoBase = Join-Path $root '../../GeoStudio/native'
+$nodes = Import-Csv -LiteralPath (Join-Path $root 'inputs\mesh_nodes_6601.csv') -Encoding UTF8
 $comsol = Import-Csv -LiteralPath $ComsolCsv -Encoding UTF8
 
 function Get-Key([double]$x, [double]$y) {
@@ -33,7 +33,7 @@ if ($Only08) { $cases = @($cases | Where-Object { $_.rate -eq 0.8 }) }
 
 $summary = foreach ($case in $cases) {
     $day = [math]::Floor(30.0 / $case.rate + 1e-12)
-    $directionFolder = if ($case.direction -eq 'rise') { '上升' } else { '下降' }
+    $directionFolder = if ($case.direction -eq 'rise') { 'rise' } else { 'drawdown' }
     $caseFolder = if ($case.direction -eq 'rise') {
         Join-Path (Join-Path $geoBase $directionFolder) $case.folder
     } else {

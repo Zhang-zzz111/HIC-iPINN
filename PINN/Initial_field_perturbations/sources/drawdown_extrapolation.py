@@ -100,7 +100,7 @@ class SteadyRichardsPINN(nn.Module):
 STEADY_IC_MODEL = SteadyRichardsPINN(width=128, depth=6).to(device)
 
 
-STEADY_CKPT_PATH = r"G:\Software\Pycharm\Project1\4.4下降\初始浸润场\steady_init_t0_fullLeftD175.pt"
+STEADY_CKPT_PATH = "PINN/Steady/drawdown/steady.pt"
 
 if os.path.exists(STEADY_CKPT_PATH):
     ckpt = torch.load(STEADY_CKPT_PATH, map_location=device)
@@ -3817,14 +3817,14 @@ if __name__ == '__main__':
 
 
     manual_multi_v_paths = {
-        -5.0: r"G:\Software\Pycharm\Project1\PINN\联合工况训练\库水位下降5.0md",
-        -3.0: r"G:\Software\Pycharm\Project1\PINN\联合工况训练\库水位下降3.0md",
-        -1.0: r"G:\Software\Pycharm\Project1\PINN\联合工况训练\库水位下降1.0md",
+        -5.0: "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降5.0md",
+        -3.0: "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降3.0md",
+        -1.0: "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降1.0md",
     }
 
 
     AUTO_SCAN_TRAIN_CASES = True
-    TRAIN_CASES_ROOT = r"G:\Software\Pycharm\Project1\4.4下降\修改vg\训练数据\压力水头数据"
+    TRAIN_CASES_ROOT = "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据"
     TRAIN_CASE_DIR_REGEX =  r"库水位下降\s*([0-9]+(?:\.[0-9]+)?)\s*md"
     TRAIN_INCLUDE_VS = None
     TRAIN_EXCLUDE_VS = []
@@ -3842,7 +3842,7 @@ if __name__ == '__main__':
 
 
     USE_PHREATIC_CONSTRAINT = True
-    PHREATIC_ROOT_DIR = r"G:\Software\Pycharm\Project1\4.4下降\修改vg\训练数据\浸润线数据"
+    PHREATIC_ROOT_DIR = "GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/浸润线数据"
 
 
     EXPLICIT_TRAIN_VS = [-1.0, -2.0, -3.0]
@@ -3976,7 +3976,7 @@ if __name__ == '__main__':
             print(f"[WARN] 浸润线加载失败: {e}")
             preloaded_phreatic = None
 
-    OUTPUT_ROOT_DIR = r"G:\Software\Pycharm\Project1\4.4下降\修改vg1111"
+    OUTPUT_ROOT_DIR = "outputs/PINN/Initial_field_perturbations/sources/drawdown_extrapolation"
     os.makedirs(OUTPUT_ROOT_DIR, exist_ok=True)
     ckpt_dir = os.path.join(OUTPUT_ROOT_DIR, 'checkpoints')
     os.makedirs(ckpt_dir, exist_ok=True)
@@ -4048,8 +4048,8 @@ if __name__ == '__main__':
     print("\n[OK] 多工况（训练集）联合训练结束。下面开始对未见工况做预测。\n")
 
 
-    PHREATIC_CSV_DIR = r"G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\浸润线数据"
-    PRESSURE_ROOT_DIR_PRED = r"G:\Software\Pycharm\Project1\4.4下降\修改vg\外推距离数据\压力水头数据"
+    PHREATIC_CSV_DIR = "GeoStudio/fields/drawdown/瞬态渗流场/外推距离数据/浸润线数据"
+    PRESSURE_ROOT_DIR_PRED = "GeoStudio/fields/drawdown/瞬态渗流场/外推距离数据/压力水头数据"
     WRITE_ABS_ERROR_COL = False
     PRESSURE_SHEET_NAME = 0
     PRED_COL_NAME = "PINN_Prediction"

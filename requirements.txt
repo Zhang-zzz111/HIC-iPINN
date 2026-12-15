@@ -1,9 +1,10 @@
-numpy
-pandas
-scipy
-matplotlib
-openpyxl
-scikit-learn
-torch
-xgboost
-pillow
+--extra-index-url httpcu128
+torch==2.9.0+cu128
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.17.0
+matplotlib==3.10.8
+openpyxl==3.1.5
+scikit-learn==1.8.0
+xgboost==3.2.0
+pillow==12.0.0

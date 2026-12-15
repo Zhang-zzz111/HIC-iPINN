@@ -162,7 +162,7 @@ class SteadyRichardsPINN(nn.Module):
 STEADY_IC_MODEL = SteadyRichardsPINN(width=128, depth=6).to(device)
 
 
-STEADY_CKPT_PATH = r"G:\Software\Pycharm\Project1\3.24上升\修改VG函数\初始浸润场\steady_init_t0_fullLeftzubnzgg.pt"
+STEADY_CKPT_PATH = "PINN/Steady/rise/steady.pt"
 
 if os.path.exists(STEADY_CKPT_PATH):
     ckpt = torch.load(STEADY_CKPT_PATH, map_location=device)
@@ -3626,7 +3626,7 @@ if __name__ == '__main__':
 
 
     AUTO_SCAN_TRAIN_CASES = True
-    TRAIN_CASES_ROOT = r"G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\训练及验证集数据\压力水头数据"
+    TRAIN_CASES_ROOT = "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/压力水头数据"
     TRAIN_CASE_DIR_REGEX = r"库水位上升\s*([0-9]+(?:\.[0-9]+)?)\s*md"
     TRAIN_INCLUDE_VS = [1.0, 2.0, 3.0]
     TRAIN_EXCLUDE_VS = [float(V_PRED)]
@@ -3648,7 +3648,7 @@ if __name__ == '__main__':
 
 
     USE_PHREATIC_CONSTRAINT = True
-    PHREATIC_ROOT_DIR = r"G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\训练及验证集数据\浸润线数据"
+    PHREATIC_ROOT_DIR = "GeoStudio/fields/rise/瞬态渗流场/训练及验证集数据/浸润线数据"
 
 
     FIELD_X_TARGETS = (1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 16.0,
@@ -3834,10 +3834,10 @@ if __name__ == '__main__':
     print("\n[OK] 多工况（训练集）联合训练结束。下面开始对未见工况做预测。\n")
 
 
-    OUTPUT_ROOT_DIR = r"G:\Software\Pycharm\Project1\提交版程序\上升\上升结果"
-    PHREATIC_CSV_DIR = r"G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\浸润线数据"
+    OUTPUT_ROOT_DIR = "outputs/PINN/Uniform_Ks_0.696/sources/rise/transient"
+    PHREATIC_CSV_DIR = "GeoStudio/fields/rise/瞬态渗流场/预测数据/浸润线数据"
 
-    PRESSURE_ROOT_DIR_PRED = r"G:\Software\Pycharm\Project1\提交版程序\上升\上升数据\瞬态渗流场\预测数据\压力水头数据"
+    PRESSURE_ROOT_DIR_PRED = "GeoStudio/fields/rise/瞬态渗流场/预测数据/压力水头数据"
 
     WRITE_ABS_ERROR_COL  = False
     PRESSURE_SHEET_NAME  = 0

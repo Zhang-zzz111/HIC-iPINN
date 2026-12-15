@@ -3,7 +3,7 @@
     "model": "no_pde",
     "label": "w/o PDE PINN",
     "version": "new",
-    "checkpoint": "G:\\UBZ\\Journal of Hydrology\\PINN四变体_仅改出露边界_20261112\\runs\\no_pde\\checkpoints\\best_route1.pt",
+    "checkpoint": "checkpoints/best_route1.pt",
     "checkpoint_sha256": "cdece7a67868794ea2317e94d925c32ca6d854d02e6e11815ea855feb92f30aa",
     "epoch": 28800,
     "source_sha256": "4370c4562318a004be42dd2a9a3eccd479fc0e1ce67964d542ed9056e98a5400",

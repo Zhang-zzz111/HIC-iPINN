@@ -4,8 +4,8 @@ import copy, json, sys
 import numpy as np
 
 sys.stdout.reconfigure(encoding='utf-8')
-OUT=Path(r'G:\UBZ\Journal of Hydrology\审稿意见12_稳定性对比_20261112')
-GEO=Path(r'G:\Software\Pycharm\Project1\提交版程序\预测结果时间\GeoStudio批量结果_30m_40工况\下降\fall.xml')
+OUT = Path(__file__).resolve().parent.parent
+GEO = OUT.parents[1] / 'GeoStudio/projects/drawdown_40_scenarios.xml'
 WORK=OUT/'slope_batch'
 WORK.mkdir(exist_ok=True)
 def elem(parent,tag,text=None,**attrs):
@@ -47,7 +47,7 @@ def build(path,method='Janbu',dry=True,rate=0.8,day=37,field='GeoStudio',face_ep
     fs=elem(entry,'FullySpecifiedSlipSurfaces',Len='1');f=elem(fs,'FullySpecifiedSlipSurface');elem(f,'ID',1);dp=elem(f,'DataPoints',Len='4')
     for i in range(1,5):elem(dp,'DataPoint',i)
     if not dry:
-        source_npz=OUT/'paired_hydraulic_inputs'/f'drawdown_{str(rate).replace(".","p")}_paired.npz'
+        source_npz=OUT/'pore_pressure_inputs'/f'drawdown_{str(rate).replace(".","p")}_paired.npz'
         paired=np.load(source_npz)
         base=np.arange(0,6601,41);di=int(np.flatnonzero(paired['day']==day)[0])
         heads=paired[f'{field}_pressure_head_m'][di,base]+paired['z_m'][base]

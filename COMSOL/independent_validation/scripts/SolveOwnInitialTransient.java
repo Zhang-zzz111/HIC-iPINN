@@ -4,8 +4,8 @@ import java.util.*;
 
 
 public class SolveOwnInitialTransient {
- static final String ROOT="G:/Software/Pycharm/Project1/\u63d0\u4ea4\u7248\u7a0b\u5e8f/comsol\u6a21\u62df";
- static final String OUT=ROOT+"/independent_initial_20261111";
+ static final String ROOT=new java.io.File("COMSOL/benchmark/models").getAbsolutePath();
+ static final String OUT=new java.io.File("COMSOL/independent_validation/models").getAbsolutePath();
  static String meshSignature(Model m){return Arrays.deepToString(m.component("comp1").mesh("mesh1").getVertex())+Arrays.deepToString(m.component("comp1").mesh("mesh1").getElem("quad"));}
  static void writeTable(Model m,String tag,String filename,String[] header,double[][] values)throws Exception {
   m.result().table().create(tag,"Table");

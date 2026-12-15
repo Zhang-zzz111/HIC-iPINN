@@ -18,8 +18,8 @@ import numpy as np
 import pandas as pd
 
 
-ARCHIVE = Path(r"G:\UBZ\Journal of Hydrology\审稿意见11_非均质与水力参数敏感性_20261114")
-SOLVER = Path(r"G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe")
+ARCHIVE = Path(__file__).resolve().parents[3] / "outputs/hydraulic_sensitivity"
+SOLVER = Path(os.environ.get("GEOSTUDIO_GEOCMD", "GeoCmd.exe"))
 SOURCE_HASH = "f909c29c9d88d8c51d09323b8ce7ae85a58ba861672a17bbe1a249808f5ed493"
 CASES = {"H0": ("vg_uniform_multirate", 0., "R11U"),
          "H1": ("heter_cv03", .3, "R11H1"), "H2": ("heter_cv06", .6, "R11H2")}

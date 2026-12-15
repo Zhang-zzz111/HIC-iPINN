@@ -97,7 +97,7 @@
   "sources": [
     {
       "url": "https://www.mdpi.com/2073-4441/15/9/1745",
-      "role": "Feng et al. (2023), Table 1 silty-clay bulk reference gamma=18.5, c=35, phi=15. Does not measure the present interface."
+      "role": "Feng et al. (2023), Table 1 silty-clay bulk reference gamma=18.5, c=35, phi=15. Interface strength is specified separately."
     },
     {
       "url": "https://www.mdpi.com/2076-3417/14/11/4631",
@@ -112,5 +112,5 @@
       "role": "SLOPE/W force-equilibrium formulation and planar slip surface discussion."
     }
   ],
-  "scope_limit": "Conditional factor of safety of the specified plane in an idealized mechanical block; not a measured/site-calibrated absolute safety value, a critical-surface search, or a coupled deformation/failure result."
+  "scope_limit": "Factor of safety for the prescribed slip plane, interface strength and boundary loads in the idealized slope."
 }

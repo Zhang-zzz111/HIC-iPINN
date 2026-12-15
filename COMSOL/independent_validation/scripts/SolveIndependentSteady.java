@@ -5,8 +5,8 @@ import java.io.*;
 
 
 public class SolveIndependentSteady {
-  static final String ROOT="G:/Software/Pycharm/Project1/\u63d0\u4ea4\u7248\u7a0b\u5e8f/comsol\u6a21\u62df";
-  static final String OUT=ROOT+"/independent_initial_20261111";
+ static final String ROOT=new java.io.File("COMSOL/benchmark/models").getAbsolutePath();
+ static final String OUT=new java.io.File("COMSOL/independent_validation/models").getAbsolutePath();
   static String meshSignature(Model m) {
     return Arrays.deepToString(m.component("comp1").mesh("mesh1").getVertex())+
       Arrays.deepToString(m.component("comp1").mesh("mesh1").getElem("quad"));
@@ -29,7 +29,7 @@ public class SolveIndependentSteady {
     m.result().table("steadyNodes").save(path);
   }
   static void solve(String direction)throws Exception {
-    Model m=ModelUtil.load("steady"+direction,ROOT+"/\u6a21\u578b/HIC_COMSOL_"+direction+"_40cases.mph");
+    Model m=ModelUtil.load("steady"+direction,ROOT+"/HIC_COMSOL_"+direction+"_40cases.mph");
     String signature=meshSignature(m);
     for(String tag:m.result().tags())m.result().remove(tag);
     for(String tag:m.result().numerical().tags())m.result().numerical().remove(tag);

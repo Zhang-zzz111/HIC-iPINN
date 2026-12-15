@@ -22,7 +22,7 @@ For the baseline training scripts, extract the two [GeoStudio reference-field pa
 | --- | --- |
 | Drawdown conductivity fields, Table 6B | Extract `heterogeneity-drawdown-training-data.zip` in `Conductivity_fields/drawdown/`. Run `python PINN/Conductivity_fields/drawdown/evaluate.py predict` from the repository root. The three models each use the reference for their own conductivity field. |
 | Uniform conductivity of 0.696 m/d, Table F.3 | Extract `ks0696-training-fields.zip` in `Uniform_Ks_0.696/`. Run `python PINN/Uniform_Ks_0.696/snapshots/snapshot_metrics.py`. |
-| Gating functions | Extract `gating-training-inputs.zip` in `Gating/data_cache/`. Use `run_sensitivity.py worker` with the direction, gate, coefficient and seed. |
+| Gating functions | Extract `gating-training-inputs.zip` in `Gating/data_cache/`. Run `python PINN/Gating/run_sensitivity.py smoke --direction rise --kind exp --alpha 0.12 --seed 2025` to test the setup. Use `worker` for training. |
 | Initial-field perturbations | Extract `initial-field-perturbation-inputs.zip` in `Initial_field_perturbations/`. The `prepare`, `audit` and `reuse_baselines` actions use the packaged training tensors, initial fields and transient checkpoints. |
 
 The [experiment input index](DATA.md) lists the corresponding downloads.

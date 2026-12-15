@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.Locale;
 
 public class ExportComsolCrosscheckSamples {
-  private static final String ROOT = "C:/Users/Administrator/Documents/多基线对比PINN/comsol_build_corrected";
+  private static final String ROOT = new java.io.File("COMSOL/benchmark/results").getAbsolutePath();
 
   private static void exportDirection(String direction) throws IOException {
     Model model = ModelUtil.load("Crosscheck" + direction,
