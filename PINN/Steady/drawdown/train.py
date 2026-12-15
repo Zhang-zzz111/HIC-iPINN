@@ -377,8 +377,8 @@ def load_day0_field_data(file_path: str, x_col='X', z_col='Y', psi_col='Pressure
         psi_t = torch.tensor(psi_np, device=device).view(-1, 1).requires_grad_(False)
 
         print(
-            f"[INFO] ✅ 成功加载数据！原全场 {original_len} 个点 -> 稀疏化({sample_strategy})基础点 {min(original_len, n_sparse_points) if n_sparse_points else original_len} 个"
-            f" + 前缘加密 {extra_count} 个 -> 训练锚点 {len(x_np)} 个！")
+            f"[INFO] Loaded {original_len} points. Sampling ({sample_strategy}) selected {min(original_len, n_sparse_points) if n_sparse_points else original_len} base points"
+            f" and {extra_count} near-bank points for {len(x_np)} training anchors.")
         return x_t, z_t, psi_t
     except Exception as e:
         print(f"[WARN] 读取水头数据失败: {e}")
@@ -396,7 +396,7 @@ def load_day0_full_field_data(file_path: str, x_col='X', z_col='Y', psi_col='Pre
         x_t = torch.tensor(x_np, device=device).view(-1, 1).requires_grad_(False)
         z_t = torch.tensor(z_np, device=device).view(-1, 1).requires_grad_(False)
         psi_t = torch.tensor(psi_np, device=device).view(-1, 1).requires_grad_(False)
-        print(f"[INFO] ✅ 全场 Day0 监督加载成功：{len(x_np)} 个点（仅用于 best 选模，不参与训练 loss）")
+        print(f"[INFO] Loaded {len(x_np)} initial field points for checkpoint selection.")
         return x_t, z_t, psi_t
     except Exception as e:
         print(f"[WARN] 读取全场 Day0 数据失败: {e}")

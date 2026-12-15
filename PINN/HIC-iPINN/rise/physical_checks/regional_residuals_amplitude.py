@@ -8,7 +8,7 @@ import torch
 import numpy as np
 
 
-ORIG_SCRIPT = str(_PaperPath(__file__).with_name('修改vgpinnpde残差验证.py'))
+ORIG_SCRIPT = str(_PaperPath(__file__).with_name('regional_residuals.py'))
 
 
 def load_orig():
@@ -51,7 +51,7 @@ def build_compute_with_override(mod):
 
         total = nv * nt
         done = 0
-        print("Computing regional PDE matrices (4.5 endpoint forced to Day 7)...")
+        print("Computing regional PDE matrices...")
 
         for i, v_val in enumerate(mod.V_LIST):
             v_t = torch.tensor([[v_val]], dtype=torch.float32, device=mod.device)

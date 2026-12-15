@@ -569,7 +569,7 @@ def build_comparison_protocol(src, config: DirectionConfig, bundle: DataBundle,
                 "within_rate_aggregation": "unweighted arithmetic mean over evaluated days",
                 "across_rate_aggregation": "equal arithmetic mean over rates",
             },
-            "amplitude_summary": "4.5 m/d Day7 reported separately",
+            "amplitude_summary": "Separate amplitude extrapolation results at 4.5 m/d",
             "physical_diagnostic_points": {"domain": 4096, "boundary": 1024},
             "evaluation_seed_base": int(evaluation_seed),
         },
@@ -633,7 +633,7 @@ def validate_comparison_protocol(src, config: DirectionConfig, bundle: DataBundl
                 raise AssertionError(f"Prediction horizon violation {cache_name}, rate={rate:g}: days={invalid}")
     for cache_name, cache in (("pressure", bundle.prediction_field), ("phreatic", bundle.prediction_phreatic)):
         if 7 not in _sorted_days(cache.get(4.5)):
-            raise AssertionError(f"Missing designated 4.5 m/d Day7 amplitude {cache_name} truth")
+            raise AssertionError(f"Missing reference data for amplitude extrapolation at 4.5 m/d in {cache_name}")
 
     return build_comparison_protocol(src, config, bundle, evaluation_seed=evaluation_seed)
 

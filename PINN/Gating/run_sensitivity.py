@@ -285,7 +285,7 @@ def test_metrics(m, model, bundle, out, smoke=False):
             "MB_max_percent": max(row["MB_percent"] for row in physics_rows),
             "MB_quadrature_max_diff_pp": max(row["MB_refinement_diff_percentage_points"] for row in physics_rows),
             "test_snapshots": len(pressure_rows), "test_node_values": sum(row["nodes"] for row in pressure_rows),
-            "accuracy_aggregation": "equal weight per speed; all available transient integer days within each speed",
+            "accuracy_aggregation": "Equal weight per rate after averaging transient results within each rate",
             "physics_aggregation": "equal weight per speed and normalized progress",
             "phreatic_RMSE_m": (statistics.mean(row["rmse"] for row in ph_rows) if ph_rows else None)}
 
@@ -352,8 +352,8 @@ def worker(direction, kind, alpha, seed, smoke=False):
     m, _ = load_source(direction)
     bundle = prepare(direction)
     source_versions = {
-        "724e761c5a122e1b947e12a85c34032fd56754fd35769217d1af8c3553ad0042": "4a7a842acd791be14cfadbdb6c64f2f8537b1ee687361c7a8c323518b94789cf",
-        "96f8799eb4c20555039e47af5087a3285ddc3c98aa2d33066f33c9095f3d9243": "f4ff03602a3b452074540258f279d7782e330ebb06f65ff8afe92744bace384f"
+        "724e761c5a122e1b947e12a85c34032fd56754fd35769217d1af8c3553ad0042": "a3f51b69c926048f71b677055fd1eacbc58331a4c388c88a4dd5693267351698",
+        "96f8799eb4c20555039e47af5087a3285ddc3c98aa2d33066f33c9095f3d9243": "91d5fc528058ca6c74d914862c07971004463323b6a4cab9450b8658656c40cf"
     }
     assert source_versions[bundle["source_sha256"]] == sha(SOURCE_DIR / f"hic_{direction}.py")
     assert bundle["steady_sha256"] == sha(m.STEADY_CKPT_PATH)

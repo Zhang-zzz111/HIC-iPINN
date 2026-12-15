@@ -730,7 +730,7 @@ def main() -> None:
     print("\n[DONE] 坡体整体质量守恒检测完成。")
     print("解释时建议优先看：")
     print("  1) 工况级 E_abs / E_signed（全时段累计守恒）")
-    print("  2) MBint_p90 / MBint_end（瞬时指标的分位与终点，而不是只看最大值）")
+    print("  2) MBint_p90 / MBint_end（瞬时指标的第90百分位数与终值）")
     print("  3) cum_share_Qbed（底边累计通量占比）")
     print("原有的瞬时 MB_int / MB_residual / share_Qbed 仍然保留，用于定位最坏时刻。")
 

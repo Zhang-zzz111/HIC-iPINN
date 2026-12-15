@@ -137,7 +137,7 @@ def verify():
         "accuracy_aggregation": {
             "pressure": "Pooled nodal RMSE within each rate, then equal-rate mean",
             "phreatic": "Mean of all available rate-day RMSE values",
-            "PDE": "Equal weight across rates and seven normalized evaluation times",
+            "PDE": "Equal weights across rates and normalized samples",
             "cumulative_mass": "Ratio of time integrals over 0 to 30/abs(v), then equal-rate mean",
         },
         "gpu": torch.cuda.get_device_name(), "pytorch": torch.__version__,

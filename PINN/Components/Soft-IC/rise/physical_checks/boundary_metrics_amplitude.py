@@ -214,7 +214,7 @@ def compute_boundary_matrices(model):
 
     total = nv * nt
     done = 0
-    print('开始计算：左边界 4 指标（整数天评估）...')
+    print('开始计算：左边界四项指标...')
 
     for i, v_val in enumerate(V_LIST):
         v_t = torch.tensor([[v_val]], dtype=torch.float32, device=device)
@@ -283,7 +283,7 @@ def _plot_metric_grid(mats: dict, *, title: str, save_path: str):
         ax.set_xticklabels(t_labels, fontsize=9)
         ax.set_yticks(range(nv))
         ax.set_yticklabels(v_labels, fontsize=9)
-        ax.set_xlabel('t / T_end(v) （实际取最近整数天）', fontsize=10)
+        ax.set_xlabel('t / T_end(v)', fontsize=10)
         ax.set_title(METRIC_TITLES[key], fontsize=10)
         cbar = fig.colorbar(im, ax=ax, shrink=0.82)
         cbar.set_label('metric', fontsize=9)
@@ -310,7 +310,7 @@ def save_csv(mean_mats: dict, p95_mats: dict, max_mats: dict, t_day_int: np.ndar
 
 def print_summary(mean_mats: dict, t_day_int: np.ndarray):
     print('\n' + '='*120)
-    print('左边界 4 指标汇总（mean，实际评估时间取整数天）')
+    print('左边界四项指标汇总（mean）')
     print(f"{'v':>6} {'t/T':>6} {'day':>5} {'sub_dir':>12} {'exp_pos':>12} {'exp_inflow':>12} {'exp_flux':>12}")
     print('-'*120)
     for i, v_val in enumerate(V_LIST):
@@ -328,8 +328,8 @@ def print_summary(mean_mats: dict, t_day_int: np.ndarray):
 if __name__ == '__main__':
     model = load_model(BEST_CKPT)
     mean_mats, p95_mats, max_mats, t_day_int = compute_boundary_matrices(model)
-    _plot_metric_grid(mean_mats, title='左边界 4 指标热力图（mean，整数天评估）', save_path=os.path.join(OUTPUT_DIR, 'left_boundary_mean_heatmap_integer_day.png'))
-    _plot_metric_grid(p95_mats,  title='左边界 4 指标热力图（p95，整数天评估）',  save_path=os.path.join(OUTPUT_DIR, 'left_boundary_p95_heatmap_integer_day.png'))
+    _plot_metric_grid(mean_mats, title='左边界四项指标热力图（mean）', save_path=os.path.join(OUTPUT_DIR, 'left_boundary_mean_heatmap_integer_day.png'))
+    _plot_metric_grid(p95_mats,  title='左边界四项指标热力图（p95）',  save_path=os.path.join(OUTPUT_DIR, 'left_boundary_p95_heatmap_integer_day.png'))
     save_csv(mean_mats, p95_mats, max_mats, t_day_int, os.path.join(OUTPUT_DIR, 'left_boundary_summary_integer_day.csv'))
     print_summary(mean_mats, t_day_int)
     print(f'\n[DONE] 所有结果已保存到: {OUTPUT_DIR}')

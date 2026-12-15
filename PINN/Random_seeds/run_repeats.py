@@ -13,8 +13,8 @@ import numpy as np
 import torch
 ROOT=Path(__file__).resolve().parent
 SPECS={}
-SPECS['rise']={'source':ROOT/'original_sources/rise.py','source_sha256':'4a7a842acd791be14cfadbdb6c64f2f8537b1ee687361c7a8c323518b94789cf','cache':ROOT/'inputs/rise_training.pt','test_cache':ROOT/'inputs/rise_test.pt','checkpoint':ROOT/'baseline/rise/best_route1.pt','checkpoint_sha256':'1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3','line_nx':401,'line_nz':801}
-SPECS['drawdown']={'source':ROOT/'original_sources/drawdown.py','source_sha256':'00363586dbf2d6920075e7f88e3760fd0b1e9bffb8faaeb26c8d8fd4db515e70','cache':ROOT/'inputs/drawdown_training.pt','test_cache':ROOT/'inputs/drawdown_test.pt','checkpoint':ROOT/'baseline/drawdown/best_route1.pt','checkpoint_sha256':'fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a','line_nx':201,'line_nz':401}
+SPECS['rise']={'source':ROOT/'original_sources/rise.py','source_sha256':'a3f51b69c926048f71b677055fd1eacbc58331a4c388c88a4dd5693267351698','cache':ROOT/'inputs/rise_training.pt','test_cache':ROOT/'inputs/rise_test.pt','checkpoint':ROOT/'baseline/rise/best_route1.pt','checkpoint_sha256':'1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3','line_nx':401,'line_nz':801}
+SPECS['drawdown']={'source':ROOT/'original_sources/drawdown.py','source_sha256':'da03609d26b810c94f6715b0082f456b7464ef7d0d4438d9d5d513a9c342d7d0','cache':ROOT/'inputs/drawdown_training.pt','test_cache':ROOT/'inputs/drawdown_test.pt','checkpoint':ROOT/'baseline/drawdown/best_route1.pt','checkpoint_sha256':'fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a','line_nx':201,'line_nz':401}
 SEEDS=(2025,2026,2027)
 METRICS=('pressure_MAE_m','pressure_RMSE_m','pressure_R2','phreatic_MAE_m','phreatic_RMSE_m')
 def now():return datetime.now().astimezone().isoformat(timespec='seconds')
@@ -297,14 +297,14 @@ def export_tables():
     for row in raw:
         rawview.append([row[k] if not isinstance(row[k],float) else f'{row[k]:.6f}' for k in row])
     css='body{font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:1400px;margin:36px auto;padding:0 24px;color:#172b3a}table{border-collapse:collapse;width:100%;margin:16px 0 30px}th,td{border:1px solid #ccd6df;padding:10px;text-align:center}th{background:#e8eff6}h1{font-size:25px}h2{font-size:20px}p{color:#485b69}.note{border-left:4px solid #6486a4;padding:8px 16px;background:#f5f8fb}'
-    text='<html lang="zh-CN"><meta charset="utf-8"><title>审稿意见14：随机种子稳健性</title><style>'+css+'</style><body>'
-    text+='<h1>审稿意见14：三组随机种子结果表</h1><p>2025 为已有完整结果；2026、2027 为另一台电脑从头训练的新增实验。此页面由程序根据实际完成结果更新。</p>'
-    text+='<h2>正文主表：整体表现，均值 ± 样本标准差</h2>'+table(main)
-    text+='<p class="note">同一工况内，先计算每个种子的指标，再对三组种子计算均值和样本标准差（ddof=1）。不足三组时不输出均值或标准差；空缺不代表零误差。</p>'
+    text='<html lang="zh-CN"><meta charset="utf-8"><title>随机种子稳健性</title><style>'+css+'</style><body>'
+    text+='<h1>随机种子试验</h1><p>随机种子为 2025、2026 和 2027。后两组使用另一台计算机独立训练。</p>'
+    text+='<h2>整体表现，均值 ± 样本标准差</h2>'+table(main)
+    text+='<p class="note">同一工况内，先计算每个种子的指标，再对三组种子计算均值和样本标准差（ddof=1）。</p>'
     text+='<h2>附表：各测试速率，均值 ± 样本标准差</h2>'+table(detail)
     text+='<h2>原始记录：每个种子的整体指标</h2>'+table(rawview)
     text+='<p>压力水头指标：每个速率内合并全部测试时刻和节点，再对四个速率等权平均。浸润线指标：每个速率内平均逐时刻指标，再对四个速率等权平均。上升和下降分开报告。θr=0.08，θs=0.45，Ks=0.58 m/d。</p>'
-    text+='<p>60个瞬态场/方向，每场6601节点；速率0.8、2.7、4.5、4.7 m/d；不含Day 0及4.5 m/d的Day 7。原浸润线提取方法保留，上升401×801、下降201×401。</p></body></html>'
+    text+='<p>60个瞬态场/方向，每场6601节点；速率0.8、2.7、4.5、4.7 m/d。浸润线提取网格为上升401×801、下降201×401。</p></body></html>'
     (ROOT/'results/final_tables.html').write_text(text,encoding='utf-8')
 
 def verify_baseline():

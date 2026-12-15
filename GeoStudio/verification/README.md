@@ -2,7 +2,7 @@
 
 | Table | Projects and data | Comparison |
 | --- | --- | --- |
-| [D.2](Table_D.2.csv) | [SEEP/W column models and nodal output](celia/seepw.zip) · [openRE profiles](celia/openre_dz0.0003125m.csv) | Pressure head at 360 s in the Celia infiltration benchmark |
+| [D.2](Table_D.2.csv) | [SEEP/W column models and nodal output](celia/seepw.zip) · [openRE profiles](celia/openre_dz0.0003125m.csv) | Pressure head in the Celia infiltration benchmark |
 | [D.4](Table_D.4.csv) | [SEEP/W slope models](refinement/projects.zip) · [Nodal fields and time histories](refinement/fields.zip) · [Run matrix](refinement/run_matrix.csv) | Successive mesh and time step refinements for six rise and drawdown cases |
 
 ## Reproduce the tables
@@ -18,7 +18,7 @@ To compare a separate set of paired pressure heads, run `python GeoStudio/verifi
 
 ## Infiltration
 
-The three SEEP/W runs use a 0.4 m column with an initial pressure head of −0.615 m. The top and bottom pressure heads are −0.207 and −0.615 m. Mesh spacing and time step decrease together from 0.01 m and 1 s to 0.0025 m and 0.25 s. The [paired profiles](celia/comparison_profiles.csv) use 161 depths at 60 s intervals. The [error series](celia/independent_comparison.csv) also compares the two finest openRE grids.
+The three SEEP/W runs use a 0.4 m column with an initial pressure head of −0.615 m. The top and bottom pressure heads are −0.207 and −0.615 m. Mesh spacing and time step decrease together from 0.01 m and 1 s to 0.0025 m and 0.25 s. The [paired profiles](celia/comparison_profiles.csv) use 161 depths. The [error series](celia/independent_comparison.csv) also compares the two finest openRE grids.
 
 ~~~bash
 python GeoStudio/verification/celia/run_openre.py
@@ -32,6 +32,6 @@ This command solves the column problem at spacings of [0.000625 m](celia/openre_
 
 The [run matrix](refinement/run_matrix.csv) links each analysis to its `model.xml` in the project archive and its final `node.csv` in the field archive. Extract both archives into the same directory to inspect the files in GeoStudio 2012 (SEEP/W 8.15.1.11236). Some projects contain multiple analyses. Eight cases use separate runs under `verified_runs`.
 
-The 1.0, 2.5 and 4.5 m/d cases end on days 30, 12 and 7, respectively. For each direction and rate, the mesh comparisons hold the time step at 0.25 d and the time step comparisons hold the mesh spacing at 1.25 m. The two series share the finest solution. The archive also includes the original 2.5 m, 1 d solution for each case.
+For each direction and rate, the mesh comparisons hold the time step at 0.25 d and the time step comparisons hold the mesh spacing at 1.25 m. The two series share the finest solution. The archive also includes the baseline solution with a 2.5 m mesh and a 1 d time step for each case.
 
 The comparison interpolates nodal total heads onto the same 161 × 41 grid. At matching elevations, total head differences equal pressure head differences. Each error measures the difference between two SEEP/W solutions.

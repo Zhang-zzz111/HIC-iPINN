@@ -12,9 +12,9 @@
 | [Conductivity_fields](Conductivity_fields/) | Separate rise and drawdown fits for the homogeneous field H0 and variable fields H1 and H2 with conductivity coefficients of variation of 0.3 and 0.6 (Table 6B) |
 | [Uniform_Ks_0.696](Uniform_Ks_0.696/) | Reconstructed steady fields, retrained transient networks and outputs at a uniform saturated conductivity of 0.696 m/d. [Endpoint metrics](Uniform_Ks_0.696/snapshots/Ks0696_retrained_snapshot_metrics.csv) correspond to Table F.3. |
 
-The [prediction entry point](../predict.py) uses the steady and transient weights in this directory. The complete 40-rate drawdown output is in [HIC-iPINN/drawdown/results/daily](HIC-iPINN/drawdown/results/daily/). Rise fields, XPINN predictions and training tensors are grouped in the [PINN data downloads](DATA.md). For the random-seed and initial-field-perturbation experiments extract the respective inputs ZIP into its experiment folder. Extract the conductivity-field training packages into the corresponding rise or drawdown folder.
+The [prediction entry point](../predict.py) uses the steady and transient weights in this directory. The complete 40-rate drawdown output is in [HIC-iPINN/drawdown/results/daily](HIC-iPINN/drawdown/results/daily/). Rise fields, XPINN predictions and training tensors are grouped in the [PINN data downloads](DATA.md). Extract each random-seed or initial-field perturbation archive into the corresponding experiment folder. Extract the conductivity-field training packages into the corresponding rise or drawdown folder.
 
-For the baseline training scripts, extract the two [GeoStudio reference-field packages](../GeoStudio/DATA.md) into `GeoStudio/fields/`, preserving their `rise/` and `drawdown/` folders. The original experiment drivers also identify the GeoStudio or COMSOL installation and working directories used for numerical solution and data export.
+For the baseline training scripts, extract the two [GeoStudio reference-field packages](../GeoStudio/DATA.md) into `GeoStudio/fields/`, preserving their `rise/` and `drawdown/` folders. The solver scripts specify the GeoStudio and COMSOL installation paths and working directories.
 
 ## Supplementary experiments
 

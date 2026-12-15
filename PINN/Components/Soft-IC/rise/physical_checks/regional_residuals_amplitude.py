@@ -275,7 +275,7 @@ def _plot_heatmap_grid(data_dict: Dict[str, np.ndarray], *, suffix: str, title: 
         2, 3, figsize=(17, 10),
         gridspec_kw={'width_ratios': [1.0, 1.0, 0.06], 'wspace': 0.22, 'hspace': 0.32}
     )
-    fig.suptitle(title + '（实际评估时间取整数天）', fontsize=13)
+    fig.suptitle(title + '', fontsize=13)
 
     plot_axes = np.array([[axes[0, 0], axes[0, 1]],
                           [axes[1, 0], axes[1, 1]]], dtype=object)
@@ -309,7 +309,7 @@ def _plot_heatmap_grid(data_dict: Dict[str, np.ndarray], *, suffix: str, title: 
         ax.set_xticklabels(t_labels, fontsize=9)
         ax.set_yticks(range(len(V_LIST)))
         ax.set_yticklabels(v_labels, fontsize=9)
-        ax.set_xlabel('t / T_end(v) （实际取最近整数天）', fontsize=10)
+        ax.set_xlabel('t / T_end(v)', fontsize=10)
         ax.set_title(labels[k], fontsize=10)
 
     cbar = fig.colorbar(im, cax=cax)
@@ -350,7 +350,7 @@ def plot_region_curves(data_dict: Dict[str, np.ndarray]):
     if len(V_LIST) == 1:
         axes = [axes]
 
-    fig.suptitle('各工况下不同区域 Mean |PDE residual| 对比曲线（实际评估时间取整数天）', fontsize=13)
+    fig.suptitle('各工况下不同区域 Mean |PDE residual| 对比曲线', fontsize=13)
 
     for ax, i, v_val in zip(axes, range(len(V_LIST)), V_LIST):
         for k in ['global', 'front', 'dry1', 'dry2']:
@@ -363,7 +363,7 @@ def plot_region_curves(data_dict: Dict[str, np.ndarray]):
 
     axes[-1].set_xticks(list(x_idx))
     axes[-1].set_xticklabels(t_labels, fontsize=9)
-    axes[-1].set_xlabel('t / T_end(v) （实际取最近整数天）', fontsize=10)
+    axes[-1].set_xlabel('t / T_end(v)', fontsize=10)
 
     fig.subplots_adjust(left=0.09, right=0.97, bottom=0.06, top=0.95, hspace=0.35)
     save_path = os.path.join(OUTPUT_DIR, 'pde_region_mean_curves_integer_day.png')
@@ -402,7 +402,7 @@ def save_csv(data_dict: Dict[str, np.ndarray]):
 
 def print_summary(data_dict: Dict[str, np.ndarray]):
     print('\n' + '=' * 95)
-    print('PDE 残差区域化汇总（mean，实际评估时间取整数天）')
+    print('PDE 残差区域化汇总（mean）')
     print(f"{'v':>6}  {'t/T':>6}  {'day':>5}  {'global':>12}  {'front':>12}  {'dry1':>12}  {'dry2':>12}")
     print('-' * 110)
     for i, v_val in enumerate(V_LIST):

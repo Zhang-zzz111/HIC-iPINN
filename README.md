@@ -33,9 +33,9 @@ python evaluate_extrapolation.py
 
 The physical checks recompute the pointwise pressure-head residuals and boundary fluxes from the five fitted drawdown networks. The water budget uses trapezoidal integration of the archived storage and discharge histories. The option `--recompute-budget` also evaluates the spatial quadrature from the network at every integration time. Figure 10 uses the ratio of the Without-PDE mean absolute residual to the HIC-iPINN residual for the same region, rate and time. The [per-case ratios](PINN/Components/Without-PDE/drawdown/physical_checks/pde_ratios.csv) retain full precision.
 
-The extrapolation command compares all five models for the six supplementary cases in Table F.2. It uses the [GeoStudio reference fields and phreatic lines](GeoStudio/benchmark/extended/) and exports both MAEs and the underlying predictions. Figure 7(d) uses the [original HIC-iPINN rise chart labels](PINN/HIC-iPINN/rise/results/figure7d_rmse_labels.csv).
+The extrapolation command compares all five models for the six supplementary cases in Table F.2. It uses the [GeoStudio reference fields and phreatic lines](GeoStudio/benchmark/extended/) and exports both MAEs and the underlying predictions. Figure 7(d) uses the [HIC-iPINN phreatic-line RMSE values for rise](PINN/HIC-iPINN/rise/results/figure7d_rmse_labels.csv).
 
-The nodal workbooks in the model directories use `Signed_Error` for prediction minus reference and `Absolute_Error` for its magnitude. For the original daily spreadsheets in the simulation release, calculate MAE as the average absolute difference between the prediction and reference columns.
+The nodal workbooks in the model directories use `Signed_Error` for prediction minus reference and `Absolute_Error` for its magnitude. For the daily spreadsheets in the simulation release, calculate MAE as the average absolute difference between the prediction and reference columns.
 
 ## Numerical models and data
 

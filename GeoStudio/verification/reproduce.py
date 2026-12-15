@@ -1,5 +1,3 @@
-"""Recalculate the pressure-head errors in Tables D.2 and D.4."""
-
 import csv
 from functools import lru_cache
 from pathlib import Path
@@ -11,14 +9,12 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 
-
 def nodal_heads(archive, name):
     with archive.open(name) as stream:
         df = pd.read_csv(stream, index_col="Node")
     if not df.index.is_unique or not np.isfinite(df.TotalHead).all():
         raise ValueError(f"Invalid node data in {name}")
     return df.TotalHead
-
 
 def celia():
     folder = ROOT / "celia"
@@ -42,12 +38,10 @@ def celia():
                            f"{np.sqrt(np.mean(delta**2)):.6f}", f"{abs(delta).max():.6f}"])
     return result
 
-
 def interpolate(grid, count):
     source = np.linspace(0, 1, grid.shape[1])
     target = np.linspace(0, 1, count)
     return np.array([np.interp(target, source, row) for row in grid])
-
 
 def refinement():
     folder = ROOT / "refinement"
@@ -68,8 +62,6 @@ def refinement():
             values = nodal_heads(fields, row.field).loc[ids.ravel()].to_numpy()
             if values.size != row.active_nodes:
                 raise ValueError(row.project)
-            # Both meshes share the same slope surface. Elevation cancels in
-            # the head difference on the common 161 by 41 grid.
             vertical = interpolate(values.reshape(ids.shape), 41)
             key = (row.scene, row.rate_m_d, row.duration_d, row.h_m, row.dt_d)
             heads[key] = interpolate(vertical.T, 161).T
@@ -88,7 +80,6 @@ def refinement():
                                    f"{np.sqrt(np.mean(delta**2)):.4f}"])
     return result
 
-
 def check(table, calculated):
     with (ROOT / table).open(encoding="utf-8-sig", newline="") as stream:
         expected = list(csv.reader(stream))[1:]
@@ -98,7 +89,6 @@ def check(table, calculated):
         if actual != target:
             raise ValueError(f"{table} row {i}: calculated {actual}, expected {target}")
     print(f"{table}: {len(calculated)} rows agree at the reported precision.")
-
 
 if __name__ == "__main__":
     check("Table_D.2.csv", celia())

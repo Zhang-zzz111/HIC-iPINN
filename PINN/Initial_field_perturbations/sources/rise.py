@@ -170,9 +170,9 @@ if os.path.exists(STEADY_CKPT_PATH):
 
     state_dict = ckpt.get("model_state", ckpt)
     STEADY_IC_MODEL.load_state_dict(state_dict)
-    print(f"[INFO] ✅ 成功加载预训练的高精度稳态初始场模型: {STEADY_CKPT_PATH}")
+    print(f"[INFO] Loaded steady-state model from {STEADY_CKPT_PATH}")
 else:
-    print(f"[WARN] ❌ 未找到初始场模型 {STEADY_CKPT_PATH}，这会导致结果异常！")
+    print(f"[WARN] Steady-state model not found at {STEADY_CKPT_PATH}")
 
 
 STEADY_IC_MODEL.eval()

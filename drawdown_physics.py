@@ -1,4 +1,4 @@
-"""Evaluate Table 2 and Figure 10 drawdown diagnostics at their published times."""
+"""Compute drawdown diagnostics for Table 2 and Figure 10."""
 import argparse
 import csv
 import json

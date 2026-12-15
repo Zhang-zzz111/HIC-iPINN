@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 
-ORIGINAL_NAME = "修改vgpinn边界条件验证.py"
+ORIGINAL_NAME = "boundary_metrics.py"
 OUTPUT_SUBDIR = "左边界条件验证_4p5day7"
 TARGET_RATE = 4.5
 TARGET_DAY = 7
@@ -40,7 +40,7 @@ def _patched_compute_boundary_matrices(mod, model):
 
     total = nv * nt
     done = 0
-    print("开始计算：左边界 4 指标（整数天评估，4.5 终点强制 Day 7）...")
+    print("开始计算：左边界四项指标...")
 
     for i, v_val in enumerate(mod.V_LIST):
         v_t = torch.tensor([[v_val]], dtype=torch.float32, device=mod.device)
@@ -85,12 +85,12 @@ def main():
     mean_mats, p95_mats, max_mats, t_day_int = _patched_compute_boundary_matrices(mod, model)
     mod._plot_metric_grid(
         mean_mats,
-        title="左边界 4 指标热力图（mean，整数天评估，4.5终点=Day7）",
+        title="左边界四项指标热力图（mean）",
         save_path=os.path.join(mod.OUTPUT_DIR, "left_boundary_mean_heatmap_integer_day.png"),
     )
     mod._plot_metric_grid(
         p95_mats,
-        title="左边界 4 指标热力图（p95，整数天评估，4.5终点=Day7）",
+        title="左边界四项指标热力图（p95）",
         save_path=os.path.join(mod.OUTPUT_DIR, "left_boundary_p95_heatmap_integer_day.png"),
     )
     mod.save_csv(mean_mats, p95_mats, max_mats, t_day_int, os.path.join(mod.OUTPUT_DIR, "left_boundary_summary_integer_day.csv"))

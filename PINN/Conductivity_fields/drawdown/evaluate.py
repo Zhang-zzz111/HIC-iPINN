@@ -68,36 +68,36 @@ def reference_summary():
     ax.set_xticks(inds,[r'$K_s-$',r'$K_s+$',r'$a-$',r'$a+$',r'$n-$',r'$n+$'])
     ax.set(ylabel='Mean absolute change (m)',title='(d) Parameter perturbations: ±20%, day 11');ax.legend(fontsize=9);ax.grid(axis='y',alpha=.2)
     fig.savefig(OUT/'reference_overview.png',dpi=240);fig.savefig(OUT/'reference_overview.pdf');plt.close(fig)
-    text=['审稿意见11：GeoStudio参考数据阶段报告','',
-          '已完成：六个单参数扰动工况，以及均质对照H0、非均质场H1/H2各六个速率工况。',
+    text=['GeoStudio 水力参数与渗透系数场','',
+          '六个单参数扰动工况，以及均质对照H0、非均质场H1/H2各六个速率工况。',
           '固定设置：残余含水率0.08、饱和含水率0.45、6601个有效节点、6400个四节点四边形单元；几何、初始稳态边界和库水位过程沿用原工程。',
           '各组分别求稳态，并用各自稳态结果初始化瞬态。所有保存时步收敛。非均质场的实际渗透系数已在25600个积分点核对。',
           '训练速率：1、2、3 m/d；验证速率：1.5、2.5 m/d；独立测试速率：2.7 m/d，日1—11。',
           '',
           '水力参数扰动：Ks=0.464/0.696 m/d；VG压力尺度a=8/12 kPa；n=1.6/2.4；其余参数保持对应基准值。',
-          'a为压力尺度参数，a减小20%与其倒数增加20%并非同一扰动。',
+          '扰动直接施加于压力尺度参数 a。',
           '非均质场：平均Ks=0.58 m/d；变异系数0.3、0.6。两组使用同一空间模式，仅改变幅度。',
           '采用64个随机Fourier特征近似平方指数协方差，名义水平/垂直相关长度40/10 m，固定随机种子20261114。',
-          '平均值和变异系数按原网格积分点面积权重校准。该单一空间模式用于受控补充试验，不代表场地统计标定或随机场集合的概率结论。',
+          '均值和变异系数按网格积分点的面积权重校准。',
           '',
           '参考关系说明：原工程采用保存的估计渗透曲线；补充试验采用统一的VG–Mualem关系，并重新计算均质对照。',
-          f'统一对照相对原工程在日11的全场压力水头平均绝对差为{summary["archived_vs_consistent_VGM_control"]["pressure_head_MAE_day11_m"]:.6f} m。',
-          '参数敏感性和非均质响应均相对补充试验自己的均质对照计算。原工程、原HIC代码及其结果保持原样。',
+          f'统一对照相对原工程在第11天的全场压力水头平均绝对差为{summary["archived_vs_consistent_VGM_control"]["pressure_head_MAE_day11_m"]:.6f} m。',
+          '参数敏感性和非均质响应均以同一 VG–Mualem 关系下的均质解为基准。',
           '',
-          '日11水力响应的平均绝对变化（m；依次为压力水头、浸润线高程）：']
+          '第11天水力响应的平均绝对变化（m；依次为压力水头、浸润线高程）：']
     text.extend(f'{r["case"]}: {r["pressure_head_mean_absolute_change_day11_m"]:.6f}, {r["phreatic_elevation_mean_absolute_change_day11_m"]:.6f}' for r in rows)
-    text+=['','非均质响应相对H0的平均绝对变化（m；日11，依次为压力水头、浸润线高程）：']
+    text+=['','非均质响应相对H0的平均绝对变化（m；第11天，依次为压力水头、浸润线高程）：']
     text.extend(f'{r["case"]}: {r["reference_pressure_head_mean_absolute_change_day11_m"]:.6f}, {r["reference_phreatic_elevation_mean_absolute_change_day11_m"]:.6f}' for r in hrows)
-    text+=['','以上为水力响应变化，不是HIC-iPINN预测误差。HIC-iPINN误差将在完整训练、按验证集选定模型后，使用独立测试工况计算。',
+    text+=['','以上差值描述 GeoStudio 水力响应。HIC-iPINN 预测误差基于独立测试工况计算。',
            'HIC-iPINN保持原结构、门控参数和训练安排；非均质Ks(x,z)及其空间梯度同时进入PDE和边界通量。各组使用重新拟合的相应稳态初始网络。',
            '',
-           '文献定位：',
+           '参考文献：',
            'Dai et al. (2019), Identifying spatial correlation structure of multimodal permeability in hierarchical media with Markov chain approach. DOI: 10.1016/j.jhydrol.2018.11.032',
            'https://www.sciencedirect.com/science/article/abs/pii/S0022169418308874',
-           '该研究用于讨论渗透性空间相关结构；本文所选变异系数和相关长度是补充试验设定，并非从该文直接取得。',
+          '变异系数和相关长度为本研究设定的试验参数。',
            'Chen et al. (2025), Empowering a coupled hydrological-geotechnical model to simulate long-term vegetation dynamics and their impact on catchment-scale flood and landslide hazards. DOI: 10.1016/j.jhydrol.2025.133225',
            'https://research.tudelft.nl/en/publications/empowering-a-coupled-hydrological-geotechnical-model-to-simulate-/',
-           '该研究用于讨论耦合水文—岩土过程与应用范围；不把降雨及植被驱动的流域灾害等同于本研究的库水位渗流算例。']
+          'Chen et al. (2025) 研究了植被变化与水文和边坡稳定性的关系。']
     (OUT/'参考数据核对报告.txt').write_text('\n'.join(text)+'\n',encoding='utf-8-sig')
     print(json.dumps(summary,ensure_ascii=False,indent=2));return summary
 
@@ -134,18 +134,17 @@ def summarize():
         fig.colorbar(im,ax=ax,label='HIC-iPINN − GeoStudio (m)',format='%.2f')
     fig.savefig(OUT/'HIC_heterogeneity_validation.png',dpi=300);fig.savefig(OUT/'HIC_heterogeneity_validation.pdf');plt.close(fig)
     final={**summary,'status':'COMPLETE','HIC_validation':rows,'finished_at':base.now()};base.save(OUT/'final_results.json',final)
-    paragraphs=['审稿意见11：补充计算完成报告','',
-                'GeoStudio参考数据生成、核对，HIC-iPINN训练、验证与独立测试均已完成。',
-                '残余含水率为0.08，原始网格和边界设置沿用；各组使用各自稳态初始场。原工程和结果未被覆盖。',
-                '三组HIC-iPINN均按原30,000轮训练安排运行，最佳权重仅由1.5、2.5 m/d验证工况选择。2.7 m/d用于独立测试。','',
-                '日11测试MAE（m；依次为压力水头、浸润线高程）：']
+    paragraphs=['水力响应与非均质渗流预测','',
+                '各组 HIC-iPINN 预测与对应渗透系数场的 GeoStudio 解比较。',
+                '残余含水率为0.08，各组采用相同网格和边界条件，并分别构建稳态初始场。',
+                '三组 HIC-iPINN 各训练 30,000 轮，最佳权重仅由1.5、2.5 m/d验证工况选择。2.7 m/d用于独立测试。','',
+                '第11天测试MAE（m；依次为压力水头、浸润线高程）：']
     paragraphs.extend(f'{r["case"]}（CV={r["CV_Ks"]:g}）：{r["pressure_head_MAE_day11_m"]:.6f}, {r["phreatic_elevation_MAE_day11_m"]:.6f}' for r in rows)
-    paragraphs+=['','日1—11全部时刻测试MAE（m；依次为压力水头、浸润线高程）：']
+    paragraphs+=['','逐日平均测试 MAE（m；依次为压力水头、浸润线高程）：']
     paragraphs.extend(f'{r["case"]}：{r["pressure_head_MAE_days1to11_m"]:.6f}, {r["phreatic_elevation_MAE_days1to11_m"]:.6f}' for r in rows)
     paragraphs+=['','六个参数扰动算例用于评价水力响应敏感性；H0/H1/H2用于检验给定渗透系数空间分布下的模型误差。',
-                 '这三组模型分别训练，结果不应写成原均质模型无需新数据即可泛化到任意未知非均质土体。',
-                 '两档非均质程度共用一个空间模式，未覆盖随机场实现之间的统计不确定性；相关长度固定，未单独开展相关长度敏感性分析。',
-                 '正文可用一段说明补充分析及均质假设局限，详细设置、两张汇总表与图放在附录；无需改写论文主体结构。',
+                 '每个模型分别在对应的渗透系数场下训练和测试。',
+                 '两组非均质场采用同一空间模式和相关长度，变异系数分别为 0.3 和 0.6。',
                  '表hydraulic_sensitivity.csv报告水力响应变化；表HIC_validation.csv报告独立测试误差。图HIC_heterogeneity_validation同时呈现空间Ks、浸润线和压力水头差。',
                  '设置与曲线对照说明详见“参考数据核对报告.txt”。']
     (OUT/'补充计算完成报告.txt').write_text('\n'.join(paragraphs)+'\n',encoding='utf-8-sig')
