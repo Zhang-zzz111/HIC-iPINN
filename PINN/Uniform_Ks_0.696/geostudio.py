@@ -124,7 +124,7 @@ def solve(direction):
     solver_temp.mkdir(exist_ok=True)
     env = dict(os.environ, TEMP=str(solver_temp), TMP=str(solver_temp))
     outputs.mkdir(parents=True, exist_ok=True)
-    # The two steady solutions must exist before any transient child is started.
+
     order = [None, 27, 10, 15, 20, 25, 30] + [v for v in RATES if v not in (27, 10, 15, 20, 25, 30)]
     completed = []
     for v in order:

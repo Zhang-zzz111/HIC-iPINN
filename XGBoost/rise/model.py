@@ -29,9 +29,6 @@ except Exception:
 warnings.filterwarnings("ignore", category=UserWarning)
 
 
-# ============================================================
-# 基础常量：与“上升修改VG”PINN支线对齐
-# ============================================================
 SEED = 2025
 np.random.seed(SEED)
 
@@ -50,12 +47,6 @@ V_MAX = 4.5
 KPA_PER_M = 9.80665
 
 
-# ============================================================
-# 路径接口：直接套用你的 PINN 目录形式
-# 说明：
-# 1) 训练/验证/预测数据路径按“上升修改VG”PINN主代码对齐
-# 2) 输出目录放在脚本所在目录下，便于单独搬运到别的机器
-# ============================================================
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_ROOT_DIR = os.path.join(SCRIPT_DIR, "XGBoost上升工况输出")
 ARTIFACT_DIR = os.path.join(OUTPUT_ROOT_DIR, "artifacts")
@@ -104,9 +95,6 @@ PH_SMOOTH_PASSES = 2
 ENABLE_PREDICTION_CACHE = True
 
 
-# ============================================================
-# XGBoost 配置
-# ============================================================
 XGB_PARAMS = {
     "tree_method": "hist",
     "device": "cuda",

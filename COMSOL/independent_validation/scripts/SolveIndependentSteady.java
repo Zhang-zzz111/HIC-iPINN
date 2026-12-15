@@ -3,7 +3,7 @@ import com.comsol.model.util.*;
 import java.util.*;
 import java.io.*;
 
-/** Independent steady fields: no GeoStudio field imported or used as an initial guess. */
+
 public class SolveIndependentSteady {
   static final String ROOT="G:/Software/Pycharm/Project1/\u63d0\u4ea4\u7248\u7a0b\u5e8f/comsol\u6a21\u62df";
   static final String OUT=ROOT+"/independent_initial_20261111";

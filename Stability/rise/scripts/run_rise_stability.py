@@ -1,8 +1,6 @@
-"""Append three rise-case SLOPE/W comparisons using existing hydraulic inputs.
 
-All outputs are confined to this new directory. Source SEEP/W results, HIC
-weights, and the completed drawdown calculations are read-only.
-"""
+
+
 from __future__ import annotations
 
 import argparse
@@ -101,8 +99,8 @@ def mesh(root):
 
 def load_prediction_model():
     torch.set_num_threads(1)
-    # Importing as a module skips the original training/export main entry point.
-    # The only source top-level input load is the frozen initial-field checkpoint.
+
+
     load = torch.load
     def trusted_local_load(*args, **kwargs):
         kwargs.setdefault("weights_only", False)

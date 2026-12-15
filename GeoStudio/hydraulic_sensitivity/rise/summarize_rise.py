@@ -41,7 +41,7 @@ def vertical_columns(x, z):
 
 
 def phreatic_lines(pressure, z, columns):
-    # Highest downward sign crossing when moving up a column, as in column_line().
+
     ordered_p = pressure[:, columns]
     crossing = (ordered_p[:, :, :-1] >= 0) & (ordered_p[:, :, 1:] < 0)
     if not crossing.any(axis=2).all():

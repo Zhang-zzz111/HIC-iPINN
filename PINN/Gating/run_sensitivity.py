@@ -1,9 +1,6 @@
-"""Reproducible switch sensitivity study using the frozen, official HIC-iPINNs.
 
-Commands: prepare, smoke, batch, worker, summarize. Local trusted caches only.
-The original main-program preprocessing and training keyword arguments are
-extracted with AST; no training equations/schedules are reimplemented here.
-"""
+
+
 from __future__ import annotations
 
 import argparse
@@ -127,7 +124,6 @@ def prepare(direction):
     return bundle
 
 
-
 def install_switch(m, kind, alpha):
     original_g = m.PINN_SpaceTime.g
 
@@ -174,7 +170,7 @@ def quadrature_points(m, nx, nz):
         ("left", np.zeros_like(b), z0 + (zt-z0)*b, wb*(zt-z0), -1., 0.),
         ("right", np.full_like(b, L), z0+slope*L+(zt-z0-slope*L)*b, wb*(zt-z0-slope*L), 1., 0.),
         ("top", L*b, np.full_like(b, zt), wb*L, 0., 1.),
-        # n*ds/dx = (slope, -1): no missing inclined-boundary length factor.
+
         ("bed", L*b, z0+slope*L*b, wb*L, slope, -1.)]
     return interior, boundaries
 
@@ -259,7 +255,7 @@ def test_metrics(m, model, bundle, out, smoke=False):
     save_csv(out / "pressure_by_case_day.csv", pressure_rows)
     save_csv(out / "phreatic_by_case_day.csv", ph_rows)
 
-    # Uniform-area, fixed independent Sobol spatial points; same for all variants/seeds.
+
     uv = torch.quasirandom.SobolEngine(2, scramble=True, seed=719).draw(512 if smoke else 4096).double().numpy()
     h0, L, slope = m.Z_TOP-m.Z0_BED, m.DOMAIN_L, m.tan_theta
     area = L*(h0-.5*slope*L)
@@ -307,7 +303,7 @@ def gate_checks(m, original_g, kind, alpha):
     assert torch.all(g[1:] >= g[:-1]) and g.min() >= 0 and g.max() <= 1
     if kind == "exp" and alpha == .12:
         assert torch.allclose(g, original_g(model, s*m.Tend_of_v(vs), vs), atol=1e-7, rtol=1e-6)
-    # Test preservation of the initial field with a nonzero correction network.
+
     with torch.no_grad():
         model.net[-1].bias.fill_(.3)
         x = tensor(m, [1., 50., 200., 399.])
@@ -355,7 +351,11 @@ def worker(direction, kind, alpha, seed, smoke=False):
         raise RuntimeError(f'Refuse to overwrite existing trial weights: {out}')
     m, _ = load_source(direction)
     bundle = prepare(direction)
-    assert bundle["source_sha256"] == sha(SOURCE_DIR / f"hic_{direction}.py")
+    source_versions = {
+        "724e761c5a122e1b947e12a85c34032fd56754fd35769217d1af8c3553ad0042": "4a7a842acd791be14cfadbdb6c64f2f8537b1ee687361c7a8c323518b94789cf",
+        "96f8799eb4c20555039e47af5087a3285ddc3c98aa2d33066f33c9095f3d9243": "f4ff03602a3b452074540258f279d7782e330ebb06f65ff8afe92744bace384f"
+    }
+    assert source_versions[bundle["source_sha256"]] == sha(SOURCE_DIR / f"hic_{direction}.py")
     assert bundle["steady_sha256"] == sha(m.STEADY_CKPT_PATH)
     m.T_MAX = bundle["tmax"]
     original_g = install_switch(m, kind, alpha)
@@ -367,7 +367,7 @@ def worker(direction, kind, alpha, seed, smoke=False):
               "steady_sha256": bundle["steady_sha256"], "gpu": torch.cuda.get_device_name(),
               "pytorch": torch.__version__, "python": sys.version,
               "s50": alpha*math.log(2.), "data_bundle_sha256": sha(DATA / direction / f"{direction}.pt")}
-    # Include actual default hyperparameters as well as official-main overrides.
+
     effective = {k: p.default for k, p in inspect.signature(m.train_spacetime_causal).parameters.items()
                  if p.default is not inspect.Parameter.empty}
     effective.update(kwargs)
@@ -375,7 +375,7 @@ def worker(direction, kind, alpha, seed, smoke=False):
     save_json(out / "config.json", config)
     if smoke:
         kwargs.update(epochs=3, best_eval_every=0)
-    seed_all(seed)  # paired initialization and RNG start across the five variants
+    seed_all(seed)
     torch.backends.cudnn.benchmark = False
     started = time.perf_counter()
     with contextlib.redirect_stdout(ProgressStream(sys.stdout, out, config)):
@@ -384,7 +384,7 @@ def worker(direction, kind, alpha, seed, smoke=False):
     train_seconds = time.perf_counter()-started
     state = {k: val.detach().cpu() for k, val in model.state_dict().items()}
     torch.save({"model_state": state, "config": config, "T_MAX": m.T_MAX}, out / "model_with_config.pt")
-    # Verify saved/reloaded model prediction equivalence before evaluation.
+
     reloaded = m.PINN_SpaceTime(t1=m.T_MAX).to(m.device)
     reloaded.load_state_dict(torch.load(out / "model_with_config.pt", weights_only=False)["model_state"])
     with torch.no_grad():
@@ -437,7 +437,7 @@ def batch():
     ROOT.mkdir(exist_ok=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     lock = OUTPUT / "batch.lock"
-    # Exclusive creation prevents accidentally starting two GPU queues.
+
     with lock.open("x", encoding="utf-8") as f:
         f.write(str(os.getpid()))
     started = now()

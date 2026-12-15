@@ -1,23 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-PDE 残差区域化检测（上升工况版）
-================================
 
-目的：
-1. 不只看左前缘 x<=20m 的 PDE 残差；
-2. 重点检查左内侧“干燥舌”区域：
-   - 核心带： z ∈ [H(t,v), H(t,v)+5m]
-   - 次带  ： z ∈ [H(t,v)+5m, H(t,v)+10m]
-3. 同时给出：全场 / 前缘 / 干燥舌核心带 / 干燥舌次带 的
-   mean, p95, max |PDE residual|；
-4. 输出热力图 + 对比曲线 + CSV 汇总。
-
-使用前只需要修改下方四个路径：
-- MAIN_SCRIPT_PATH
-- STEADY_CKPT
-- BEST_CKPT
-- OUTPUT_DIR
-"""
 
 from __future__ import annotations
 
@@ -34,9 +16,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 
-# =====================================================================
-# ① 路径配置（请改成你本机当前上升工况的路径）
-# =====================================================================
+
 from pathlib import Path as _Path
 _RISE = _Path(__file__).resolve().parents[1]
 MAIN_SCRIPT_PATH = str((_RISE / 'model.py').resolve())
@@ -44,41 +24,37 @@ STEADY_CKPT = str((_RISE / '../../Steady/rise/steady.pt').resolve())
 BEST_CKPT = str((_RISE / 'best.pt').resolve())
 OUTPUT_DIR = str(_RISE.parents[2] / 'outputs/rise_physics' / _Path(__file__).stem)
 
-# =====================================================================
-# ② 配置
-# =====================================================================
+
 V_LIST  = [0.8, 1.1, 2.7, 3.5, 4.5,4.7]
 T_FRACS = [0.12, 0.25,0.50, 0.62, 0.75, 0.88, 1.00]
 
-# 区域定义
-X_FRONT_MAX = 20.0   # 前缘区：x ∈ [0, 20]
-X_DRY_MAX   = 40.0   # 干燥舌区：x ∈ [0, 40]
 
-# 干燥舌核心带：z ∈ [H, H+5m]
+X_FRONT_MAX = 20.0
+X_DRY_MAX   = 40.0
+
+
 DRY1_DZ_LOW  = 0.0
 DRY1_DZ_HIGH = 5.0
 
-# 干燥舌次带：z ∈ [H+5m, H+10m]
+
 DRY2_DZ_LOW  = 5.0
 DRY2_DZ_HIGH = 10.0
 
-# 避免紧贴 bed / top 边界采样
+
 BED_MARGIN = 1.0
 TOP_MARGIN = 1.0
 
-# 每个格子的采样点数
+
 N_GLOBAL = 3000
 N_FRONT  = 2000
 N_DRY1   = 2500
 N_DRY2   = 2500
 
-# 作图字体
+
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
 
-# =====================================================================
-# ③ 导入主模块
-# =====================================================================
+
 if not os.path.exists(MAIN_SCRIPT_PATH):
     raise FileNotFoundError(f"找不到主训练代码: {MAIN_SCRIPT_PATH}")
 
@@ -98,7 +74,6 @@ if os.path.exists(STEADY_CKPT):
 else:
     print(f'[WARN] 稳态模型路径找不到: {STEADY_CKPT}')
 
-# 主模块对象
 
 device         = _mod.device
 PINN_SpaceTime = _mod.PINN_SpaceTime
@@ -113,9 +88,7 @@ T_MAX          = float(_mod.T_MAX)
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# =====================================================================
-# ④ 加载模型
-# =====================================================================
+
 def load_model(ckpt_path: str):
     model = PINN_SpaceTime(
         width=128, depth=6, t0=0.0, t1=T_MAX,
@@ -130,15 +103,10 @@ def load_model(ckpt_path: str):
     print('[OK] 瞬态模型加载成功')
     return model
 
-# =====================================================================
-# ⑤ 时间：把相对进度映射成整数天
-# =====================================================================
+
 def frac_to_integer_day(frac: float, t_end: float):
-    """将相对进度 frac*t_end 映射为整数天。
-    采用 round 取最近整数天，并限制最小为 1 天；
-    上限采用 ceil(t_end)，这样终点状态不会被截掉。
-    返回：(day_int, t_eval_float)
-    """
+
+
     raw = float(frac) * float(t_end)
     day_int = int(round(raw))
     day_int = max(1, day_int)
@@ -146,9 +114,7 @@ def frac_to_integer_day(frac: float, t_end: float):
     day_int = min(day_int, day_max)
     return day_int, float(day_int)
 
-# =====================================================================
-# ⑥ 区域化 PDE 残差评估
-# =====================================================================
+
 def _region_abs_residual(model, x: torch.Tensor, z: torch.Tensor,
                          t: torch.Tensor, v: torch.Tensor) -> np.ndarray:
     x, z, t, v = make_leaf4(x, z, t, v, require_grad_v=False)
@@ -182,11 +148,8 @@ def eval_pde_front(model, v_val: float, t_val: float, n: int = N_FRONT,
 
 def eval_pde_dry_band(model, v_val: float, t_val: float, *, n: int,
                       x_max: float, dz_low: float, dz_high: float) -> Tuple[float, float, float]:
-    """
-    干燥舌带区：
-      x ∈ [0, x_max]
-      z ∈ [H(t,v)+dz_low, H(t,v)+dz_high]
-    """
+
+
     x = torch.rand(n, 1, device=device) * float(x_max)
     t = torch.full_like(x, float(t_val))
     v = torch.full_like(x, float(v_val))
@@ -214,9 +177,7 @@ def eval_pde_dry_band(model, v_val: float, t_val: float, *, n: int,
     res_np = _region_abs_residual(model, x, z, t, v)
     return float(np.mean(res_np)), float(np.percentile(res_np, 95)), float(np.max(res_np))
 
-# =====================================================================
-# ⑦ 批量计算矩阵
-# =====================================================================
+
 def compute_region_matrices(model) -> Dict[str, np.ndarray]:
     nv = len(V_LIST)
     nt = len(T_FRACS)
@@ -272,9 +233,7 @@ def compute_region_matrices(model) -> Dict[str, np.ndarray]:
 
     return mats
 
-# =====================================================================
-# ⑧ 绘图函数
-# =====================================================================
+
 def _plot_heatmap_grid(data_dict: Dict[str, np.ndarray], *, suffix: str, title: str, filename: str):
     labels = {
         'global': '全场',
@@ -308,7 +267,7 @@ def _plot_heatmap_grid(data_dict: Dict[str, np.ndarray], *, suffix: str, title: 
     plot_axes = np.array([[axes[0, 0], axes[0, 1]],
                           [axes[1, 0], axes[1, 1]]], dtype=object)
     cax = axes[:, 2]
-    # 合并最后一列作为统一 colorbar 轴
+
     for ax in cax[:-1]:
         ax.remove()
     cax = axes[1, 2]
@@ -399,9 +358,7 @@ def plot_region_curves(data_dict: Dict[str, np.ndarray]):
     plt.close()
     print(f'[图] 保存: {save_path}')
 
-# =====================================================================
-# ⑨ 保存 CSV
-# =====================================================================
+
 def save_csv(data_dict: Dict[str, np.ndarray]):
     rows = []
     for i, v_val in enumerate(V_LIST):
@@ -429,9 +386,7 @@ def save_csv(data_dict: Dict[str, np.ndarray]):
     df.to_csv(save_path, index=False, encoding='utf-8-sig')
     print(f'[CSV] 保存: {save_path}')
 
-# =====================================================================
-# ⑩ 控制台汇总打印
-# =====================================================================
+
 def print_summary(data_dict: Dict[str, np.ndarray]):
     print('\n' + '=' * 95)
     print('PDE 残差区域化汇总（mean，实际评估时间取整数天）')
@@ -448,9 +403,7 @@ def print_summary(data_dict: Dict[str, np.ndarray]):
             )
         print()
 
-# =====================================================================
-# ⑪ 主入口
-# =====================================================================
+
 if __name__ == '__main__':
     model = load_model(BEST_CKPT)
     mats = compute_region_matrices(model)

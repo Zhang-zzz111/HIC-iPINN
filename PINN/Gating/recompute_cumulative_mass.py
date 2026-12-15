@@ -1,9 +1,6 @@
-"""Read-only reevaluation of saved gates using the revised manuscript budget metric.
 
-The user explicitly selected unchanged training constitutive laws on 2026-11-09.
-No neural weights, training source, old results, or manuscript are modified.
-Outputs are written only into mass_balance_manuscript_20261109.
-"""
+
+
 from __future__ import annotations
 
 import argparse
@@ -26,7 +23,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = study.OUTPUT / "mass_balance_cumulative"
 SPEEDS = (.8, 2.7, 4.5, 4.7)
 PAPER_DAYS = {.8: 37., 2.7: 11., 4.5: 7., 4.7: 6.}
-# Bracket the narrow constitutive transitions in pressure-head coordinates.
+
 PSI_CUTS = np.array([-80., -40., -20., -10., -4., -2., -1., -.5,
                      -.2, -.05, 0., .05, .2, .5, 1., 2., 4., 10., 20., 40., 80.])
 X_BREAKS = np.array([0., 1., 2., 4., 8., 16., 32., 64., 128., 200.,
@@ -75,11 +72,8 @@ def gauss_intervals(lo, hi, order):
 
 
 def split_roots(m, model, x0, z0, x1, z1, t, v, probes):
-    """Find all sampled sign-change brackets of psi - each pressure-head cut.
 
-    Each row describes a straight line segment, parameterized by u in [0,1].
-    No monotonicity assumption is made. Probe refinement is part of quadrature QA.
-    """
+
     u = np.linspace(0., 1., probes+1)
     xx = x0[:, None] + (x1-x0)[:, None]*u
     zz = z0[:, None] + (z1-z0)[:, None]*u
@@ -96,7 +90,7 @@ def split_roots(m, model, x0, z0, x1, z1, t, v, probes):
     if len(rows):
         flo = field(m, model, x0[rows]+(x1-x0)[rows]*lo,
                     z0[rows]+(z1-z0)[rows]*lo, t, v).ravel()-targets
-        # Pressure-head cuts need sub-millimetre localization, not altered fields.
+
         for _ in range(17):
             mid = (lo+hi)/2.
             fm = field(m, model, x0[rows]+(x1-x0)[rows]*mid,
@@ -124,7 +118,7 @@ def piecewise_line_rule(roots, order, base_breaks):
 
 
 def spatial_budget(m, model, t, v, order=8, probes=32):
-    """Constitutive-interface-aware tensor quadrature; evaluate all four boundaries."""
+
     xq, wx = gauss_intervals(X_BREAKS[:-1], X_BREAKS[1:], order)
     xq, wx = xq.ravel(), wx.ravel()
     bed = float(m.Z0_BED) + float(m.tan_theta)*xq
@@ -212,7 +206,7 @@ def load_model(run_id):
 
 
 def verify():
-    # Test both absolute-after-integral and integral-of-absolute conventions.
+
     rows=[]
     for t,r in [(0.,1.),(1.,-1.),(2.,1.)]:
         rows.append({'t_days':t,'storage_rate_m2_d':r,'Q_left_m2_d':2.,
@@ -220,7 +214,7 @@ def verify():
     ans=cumulative(rows)
     assert ans['absolute_cumulative_net_imbalance_m2']==0.
     assert abs(ans['Mass_balance_dimensionless']-.2)<1e-12
-    # An unequal denominator makes mean instantaneous ratios incorrect.
+
     rr=[dict(rows[0]),dict(rows[1])]
     rr[0].update(storage_rate_m2_d=1.,Q_left_m2_d=0.,Q_right_m2_d=0.)
     rr[1].update(storage_rate_m2_d=1.,Q_left_m2_d=49.,Q_right_m2_d=-49.)
@@ -285,7 +279,7 @@ def case_eval(m,model,conf,run_id,speed):
                      'cached_time_and_rule_evaluations':len(cache),'updated_at':study.now()})
         return cache[key]
 
-    # Check quadrature on every scenario/model, including rapid early evolution.
+
     diagnostics=[]
     for s in [0.,.01,.03,.1,.25,.5,.75,1.]:
         a=point(s*end,8,32); b=point(s*end,12,64)
@@ -309,8 +303,8 @@ def case_eval(m,model,conf,run_id,speed):
                    if d['high_order']==order)<=1e-3
 
     def curve(n,horizon):
-        # A common base timeline keeps the old study horizon and manuscript
-        # endpoint results comparable. Exact requested endpoints are included.
+
+
         tt=[float(x) for x in np.linspace(0.,end,n+1) if x<horizon-1e-10]
         if horizon<=end:
             tt.append(float(horizon))
@@ -318,9 +312,8 @@ def case_eval(m,model,conf,run_id,speed):
         else:
             tt.append(float(end))
             rows=[point(t,order,probes) for t in tt]
-            # Network input and gate are clamped at t/T_end=1. The left and
-            # right derivative limits are retained as duplicate zero-width
-            # time entries, avoiding a spurious trapezoidal storage tail.
+
+
             post=dict(point(end+max(1e-4,end*1e-5),order,probes))
             post['t_days']=float(end)
             rows.extend([post,point(float(horizon),order,probes)])

@@ -1,33 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-左边界条件检测（上升工况版，整数天评估）
-======================================
 
-只做左边界专项检测，按 4 个指标：
-
-1) 淹没段 Dirichlet 误差
-   |psi - (H-z)|
-
-2) 未淹没段正压违规
-   ReLU(psi)
-
-3) 未淹没段内流违规
-   ReLU(-q_n_out), 其中 q_n_out = K(psi) * psi_x
-   （左边界外法向指向 -x 方向，q_n_out>0 表示向外流）
-
-4) 未淹没段通量幅值（归一化）
-   |q_n_out| / Ks
-
-说明：
-- 仍按 T_FRACS 遍历阶段，但实际评估时间改为“对应的整数天”。
-- 输出热力图 + CSV 汇总 + 终端打印。
-
-使用前只需要修改下方四个路径：
-- MAIN_SCRIPT_PATH
-- STEADY_CKPT
-- BEST_CKPT
-- OUTPUT_DIR
-"""
 
 from __future__ import annotations
 
@@ -48,31 +20,25 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 
-# =====================================================================
-# ① 路径配置
-# =====================================================================
+
 MAIN_SCRIPT_PATH = str(_PAPER_ROOT / 'outputs/PINN/Components/Soft-IC/rise/physical_checks')
 STEADY_CKPT      = str(_PAPER_ROOT / 'PINN/Steady/rise/steady.pt')
 BEST_CKPT        = str(_PAPER_ROOT / 'outputs/PINN/Components/Soft-IC/rise/physical_checks')
 OUTPUT_DIR       = str(_PAPER_ROOT / 'outputs/PINN/Components/Soft-IC/rise/physical_checks')
 
-# =====================================================================
-# ② 配置
-# =====================================================================
+
 V_LIST  = [0.8, 1.1, 2.7, 3.5, 4.5,4.7]
 T_FRACS = [0.12, 0.25,0.50, 0.62, 0.75, 0.88, 1.00]
 FORCE_ENDPOINT_RATE = 4.5
 FORCE_ENDPOINT_DAY = 7.0
 
-N_SUB = 2000   # 淹没段
-N_EXP = 2000   # 未淹没段
+N_SUB = 2000
+N_EXP = 2000
 
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei', 'DejaVu Sans']
 plt.rcParams['axes.unicode_minus'] = False
 
-# =====================================================================
-# ③ 导入主模块
-# =====================================================================
+
 if not os.path.exists(MAIN_SCRIPT_PATH):
     raise FileNotFoundError(f"找不到主训练代码: {MAIN_SCRIPT_PATH}")
 
@@ -107,9 +73,7 @@ Ks0            = float(VG.get('Ks', 1.0))
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-# =====================================================================
-# ④ 加载模型
-# =====================================================================
+
 def load_model(ckpt_path: str):
     model = PINN_SpaceTime(
         width=128, depth=6, t0=0.0, t1=T_MAX,
@@ -124,9 +88,7 @@ def load_model(ckpt_path: str):
     print('[OK] 瞬态模型加载成功')
     return model
 
-# =====================================================================
-# ⑤ 时间：相对进度 -> 整数天
-# =====================================================================
+
 def frac_to_integer_day(frac: float, t_end: float):
     raw = float(frac) * float(t_end)
     day_int = int(round(raw))
@@ -144,9 +106,7 @@ def frac_to_integer_day_for_v(frac: float, t_end: float, v_val: float):
         return int(round(FORCE_ENDPOINT_DAY)), float(FORCE_ENDPOINT_DAY)
     return frac_to_integer_day(frac, t_end)
 
-# =====================================================================
-# ⑥ 左边界 4 指标评估
-# =====================================================================
+
 def _summary(arr: np.ndarray):
     arr = np.asarray(arr, dtype=float).reshape(-1)
     arr = arr[np.isfinite(arr)]
@@ -214,7 +174,7 @@ def eval_left_exposed_inflow_violation(model, v_val: float, t_val: float, n: int
     with torch.enable_grad():
         psi, px, pz, pt = get_grads(model, x, z, t, v, create_graph=True)
         K = K_from_table(psi)
-        q_n_out = K * px   # 左边界外法向指向 -x
+        q_n_out = K * px
         metric = torch.relu(-q_n_out)
     arr = metric.detach().cpu().numpy().reshape(-1)
     return _summary(arr)
@@ -234,9 +194,7 @@ def eval_left_exposed_flux_mag(model, v_val: float, t_val: float, n: int = N_EXP
     arr = metric.detach().cpu().numpy().reshape(-1)
     return _summary(arr)
 
-# =====================================================================
-# ⑦ 批量计算
-# =====================================================================
+
 METRIC_KEYS = ['sub_dirichlet', 'exp_pos', 'exp_inflow', 'exp_fluxmag']
 METRIC_TITLES = {
     'sub_dirichlet': '左边界淹没段 |psi-(H-z)|',
@@ -290,9 +248,7 @@ def compute_boundary_matrices(model):
 
     return mean_mats, p95_mats, max_mats, t_day_int
 
-# =====================================================================
-# ⑧ 绘图
-# =====================================================================
+
 def _plot_metric_grid(mats: dict, *, title: str, save_path: str):
     nv = len(V_LIST)
     nt = len(T_FRACS)
@@ -337,9 +293,7 @@ def _plot_metric_grid(mats: dict, *, title: str, save_path: str):
     plt.close(fig)
     print(f'[图] 保存: {save_path}')
 
-# =====================================================================
-# ⑨ CSV 与打印
-# =====================================================================
+
 def save_csv(mean_mats: dict, p95_mats: dict, max_mats: dict, t_day_int: np.ndarray, save_path: str):
     rows = []
     for i, v_val in enumerate(V_LIST):
@@ -370,9 +324,7 @@ def print_summary(mean_mats: dict, t_day_int: np.ndarray):
             )
         print()
 
-# =====================================================================
-# ⑩ 主入口
-# =====================================================================
+
 if __name__ == '__main__':
     model = load_model(BEST_CKPT)
     mean_mats, p95_mats, max_mats, t_day_int = compute_boundary_matrices(model)

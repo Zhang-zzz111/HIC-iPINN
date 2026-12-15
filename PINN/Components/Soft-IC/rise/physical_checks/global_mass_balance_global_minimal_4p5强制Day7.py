@@ -1,26 +1,7 @@
 
 # -*- coding: utf-8 -*-
-"""
-独立的坡体整体质量守恒检测脚本（针对参数化瞬态 PINN，上升工况版）
 
-目的：
-1) 不改训练主程序，只复用主程序中的模型、几何、K(psi)、M(psi)、质量守恒定义；
-2) 对每个工况 v、每个评估时刻 t，计算积分形式的整体质量守恒：
-      ∫Ω M(psi) psi_t dΩ + ∫∂Ω q·n dΓ = 0
-3) 输出 Sdot / Qleft / Qright / Qtop / Qbed / MB_residual / MB_int；
-4) 给出各项绝对值占比，帮助判断“不守恒主要是谁造成的”；
-5) 在保留“瞬时检查”的同时，新增“全时段累计守恒”汇总，避免被单个最坏时刻一票否决：
-      E_signed = |∫ R(t) dt| / ∫ sum_abs_terms(t) dt
-      E_abs    =  ∫ |R(t)| dt / ∫ sum_abs_terms(t) dt
-   其中 R(t) = Sdot + Qleft + Qright + Qtop + Qbed
 
-你需要至少修改：
-- SOURCE_SCRIPT_PATH
-- BEST_CKPT_PATH
-- OUT_DIR
-可选：
-- STEADY_CKPT_OVERRIDE
-"""
 from __future__ import annotations
 
 from pathlib import Path as _PaperPath
@@ -38,64 +19,59 @@ import pandas as pd
 import torch
 import matplotlib.pyplot as plt
 
-# Suppress matplotlib glyph warnings if any non-ASCII text remains.
+
 warnings.filterwarnings(
     'ignore',
     message=r'Glyph .* missing from font',
     category=UserWarning,
 )
 
-# NumPy 2.x 中 np.trapz 已弃用；优先使用 np.trapezoid，兼容旧版本则回退到 np.trapz。
+
 _NP_TRAPEZOID = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
-# =============================================================================
-# 1) 配置区
-# =============================================================================
+
 SOURCE_SCRIPT_PATH = str(_PAPER_ROOT / 'outputs/PINN/Components/Soft-IC/rise/physical_checks')
 BEST_CKPT_PATH = str(_PAPER_ROOT / 'outputs/PINN/Components/Soft-IC/rise/physical_checks')
 STEADY_CKPT_OVERRIDE = str(_PAPER_ROOT / 'PINN/Steady/rise/steady.pt')
 OUT_DIR = str(_PAPER_ROOT / 'outputs/PINN/Components/Soft-IC/rise/physical_checks')
 
-# 上升工况（正号表示上升）
+
 V_LIST = [0.8,1.1, 2.7, 3.5, 4.5, 4.7]
 
-# 时间扫描模式
-TIME_MODE = "fractions"   # "fractions" / "all_integer_days" / "custom_days"
+
+TIME_MODE = "fractions"
 T_FRACS = [0.12, 0.25, 0.50, 0.62, 0.75, 0.88, 1.00]
 CUSTOM_DAYS = [0, 1, 3, 5, 8, 12, 16, 20, 24, 28, 30]
 
-# Only the 4.5 m/d endpoint is aligned to the agreed Day-7 endpoint.
+
 FORCE_ENDPOINT_RATE = 4.5
 FORCE_ENDPOINT_DAY = 7.0
 
-# 为了做“全时段累计守恒”，默认自动补上 t=0 与 t=T_end
+
 FORCE_INCLUDE_T0 = True
 FORCE_INCLUDE_TEND = True
 
-# Monte-Carlo 积分参数（调用主程序已有 transient_mass_balance_integral）
-MC_REPEATS = 5         # 重复次数；建议 3~10，越大越稳，越慢
-MC_N_INT = 4096        # 域内点数
-MC_N_BND = 1024        # 边界点数
+
+MC_REPEATS = 5
+MC_N_INT = 4096
+MC_N_BND = 1024
 MC_BASE_SEED = 2025
 
-# 可选：顺便评估 PDE 残差代理（不是整体守恒主指标）
+
 DO_MB_PROXY = False
 PROXY_N = 4096
 
-# 输出选项
+
 SAVE_HEATMAPS = False
 SAVE_SCENARIO_PLOTS = False
 PRINT_WORST_ROWS = False
 TOPK_WORST = 5
 
-# ---- 输出精简开关 ----
-PRINT_EACH_EVAL = False          # 是否打印每个评估时刻
-PRINT_SCENARIO_SUMMARY = True    # 是否打印每个工况的一行摘要
-IGNORE_T0_IN_CONSOLE = True      # 控制台摘要是否忽略 t0 对瞬时最差值的干扰
 
-# =============================================================================
-# 2) 工具函数
-# =============================================================================
+PRINT_EACH_EVAL = False
+PRINT_SCENARIO_SUMMARY = True
+IGNORE_T0_IN_CONSOLE = True
+
 
 def ensure_dir(path: str) -> None:
     os.makedirs(path, exist_ok=True)
@@ -245,7 +221,7 @@ def get_eval_schedule_for_v(mod, v_val: float) -> List[Dict[str, Any]]:
                 "day_like": int(day),
             })
 
-    # 为全时段累计守恒补齐起点 / 终点
+
     if FORCE_INCLUDE_T0 and not _has_time(schedule, 0.0):
         schedule.append({
             "eval_index": -1,
@@ -329,17 +305,14 @@ def plot_scenario_curve(df_scen: pd.DataFrame, value_col: str, out_png: str, tit
 
 
 def transient_mass_balance_integral_local(mod, model, t_val, v_val, n_int=4096, n_bnd=1024, eps=1e-12):
-    """本地积分形式质量守恒评估。
 
-    当主程序没有提供 transient_mass_balance_integral(...) 时，
-    使用与主程序口径一致的几何 / K(psi) / M(psi) / q 定义做本地回退。
-    """
+
     L = float(mod.DOMAIN_L)
     z0 = float(mod.Z0_BED)
     ztop = float(mod.Z_TOP)
     m = float(mod.tan_theta)
 
-    # ---------- 1) 域内储水变化项 ----------
+
     x = torch.rand(int(n_int), 1, device=mod.device, dtype=torch.float32) * L
     zb = mod.z_bed(x)
     h = ztop - zb
@@ -353,7 +326,7 @@ def transient_mass_balance_integral_local(mod, model, t_val, v_val, n_int=4096, 
     Mv = mod.vg_storage_M(psi)
     Sdot = L * torch.mean(h * (Mv * psi_t))
 
-    # ---------- 2) 左边界 ----------
+
     zL = torch.linspace(z0, ztop, int(n_bnd), device=mod.device, dtype=torch.float32).view(-1, 1)
     xL = torch.zeros_like(zL)
     tL = torch.full_like(xL, float(t_val))
@@ -365,7 +338,7 @@ def transient_mass_balance_integral_local(mod, model, t_val, v_val, n_int=4096, 
     qxL = -KL * psiL_x
     Qleft = (ztop - z0) * torch.mean(-qxL)
 
-    # ---------- 3) 右边界 ----------
+
     xR = torch.full((int(n_bnd), 1), L, device=mod.device, dtype=torch.float32)
     zR = torch.linspace(float(mod.z_bed(xR[:1]).item()), ztop, int(n_bnd), device=mod.device, dtype=torch.float32).view(-1, 1)
     tR = torch.full_like(xR, float(t_val))
@@ -378,7 +351,7 @@ def transient_mass_balance_integral_local(mod, model, t_val, v_val, n_int=4096, 
     hR = float(ztop - float(mod.z_bed(xR[:1]).item()))
     Qright = hR * torch.mean(qxR)
 
-    # ---------- 4) 顶边界 ----------
+
     xT = torch.rand(int(n_bnd), 1, device=mod.device, dtype=torch.float32) * L
     zT = torch.full_like(xT, ztop)
     tT = torch.full_like(xT, float(t_val))
@@ -390,7 +363,7 @@ def transient_mass_balance_integral_local(mod, model, t_val, v_val, n_int=4096, 
     qzT = -KT * (psiT_z + 1.0)
     Qtop = L * torch.mean(qzT)
 
-    # ---------- 5) 底边界 ----------
+
     xB = torch.rand(int(n_bnd), 1, device=mod.device, dtype=torch.float32) * L
     zB = mod.z_bed(xB)
     tB = torch.full_like(xB, float(t_val))
@@ -471,7 +444,7 @@ def eval_mass_balance_repeated(mod, model, t_eval: float, v_val: float, repeats:
         out[col] = float(df[col].mean())
         out[f"{col}_std"] = float(df[col].std(ddof=0)) if len(df) > 1 else 0.0
 
-    # 由均值重新组装整体残差与占比
+
     res = out["Sdot"] + out["Qleft"] + out["Qright"] + out["Qtop"] + out["Qbed"]
     abs_sum = abs(out["Sdot"]) + abs(out["Qleft"]) + abs(out["Qright"]) + abs(out["Qtop"]) + abs(out["Qbed"]) + 1e-12
     out["MB_residual"] = float(res)
@@ -492,23 +465,12 @@ def eval_mb_proxy(mod, model, t_eval: float, v_val: float) -> Dict[str, float]:
 
 
 def summarize_scenario_full_period(df_case: pd.DataFrame) -> Dict[str, float]:
-    """
-    对单个工况的全部评估时刻做全时段累计汇总。
 
-    E_signed:
-        |∫ R(t) dt| / ∫ sum_abs_terms(t) dt
-    E_abs:
-         ∫ |R(t)| dt / ∫ sum_abs_terms(t) dt
 
-    同时输出：
-    - 瞬时 MB_int_from_mean 的 max / p50 / p75 / p90 / end
-    - 各项累计通量：∫Sdot dt, ∫Qleft dt, ...
-    - 各项“累计绝对值占比”：∫|Qi|dt / ∫sum_abs_terms dt
-    """
     if df_case.empty:
         return {}
 
-    # 只取累计所需列，并按 t 排序；若同一 t 有重复，则取均值
+
     cols = [
         "t_eval", "Sdot", "Qleft", "Qright", "Qtop", "Qbed",
         "MB_residual", "sum_abs_terms", "MB_int_from_mean"
@@ -532,7 +494,7 @@ def summarize_scenario_full_period(df_case: pd.DataFrame) -> Dict[str, float]:
     out["t_end"] = float(t[-1]) if len(t) > 0 else np.nan
     out["duration"] = float(t[-1] - t[0]) if len(t) > 1 else 0.0
 
-    # 瞬时统计（不是全时段累计，只是辅助）
+
     out["MBint_max"] = float(np.nanmax(mbi)) if len(mbi) > 0 else np.nan
     out["MBint_p50"] = float(np.nanpercentile(mbi, 50)) if len(mbi) > 0 else np.nan
     out["MBint_p75"] = float(np.nanpercentile(mbi, 75)) if len(mbi) > 0 else np.nan
@@ -541,7 +503,7 @@ def summarize_scenario_full_period(df_case: pd.DataFrame) -> Dict[str, float]:
     out["MBint_tw_mean"] = float(_NP_TRAPEZOID(mbi, t) / max(t[-1] - t[0], 1e-12)) if len(t) > 1 else (float(mbi[0]) if len(mbi) == 1 else np.nan)
 
     if len(t) < 2:
-        # 点太少，无法做时间积分
+
         out["cum_residual_signed"] = np.nan
         out["cum_residual_abs"] = np.nan
         out["cum_abs_terms"] = np.nan
@@ -590,12 +552,8 @@ def summarize_scenario_full_period(df_case: pd.DataFrame) -> Dict[str, float]:
     return out
 
 
-# =============================================================================
-# 3) 主程序
-# =============================================================================
-
 def summarize_scenario_console(df_case: pd.DataFrame, ignore_t0: bool = True) -> Dict[str, float]:
-    """Return a compact scenario-level console summary."""
+
     out: Dict[str, float] = {}
     if df_case.empty:
         return out
@@ -677,7 +635,7 @@ def main() -> None:
     df.to_csv(summary_csv, index=False, encoding="utf-8-sig")
     print(f"\n[OK] summary 已保存: {summary_csv}")
 
-    # 最坏排序：以瞬时 MB_int_from_mean 为主
+
     rank_cols = [
         "rate_md", "v", "eval_tag", "t_eval", "t_over_Tend",
         "MB_residual", "sum_abs_terms", "MB_int", "MB_int_from_mean",
@@ -688,7 +646,7 @@ def main() -> None:
     ranking.to_csv(ranking_csv, index=False, encoding="utf-8-sig")
     print(f"[OK] ranking 已保存: {ranking_csv}")
 
-    # 新增：按工况汇总“全时段累计守恒”
+
     scenario_rows: List[Dict[str, float]] = []
     for v_val in V_LIST:
         sub = df[df["v"] == float(v_val)].copy()

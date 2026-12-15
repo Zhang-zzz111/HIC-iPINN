@@ -47,7 +47,7 @@ def save_json(path, data):
 
 
 def conductivity(suction, ks, a, n):
-    # Stable evaluation from the original reviewer 11 analysis.
+
     y = np.maximum(np.asarray(suction, dtype=float) / a, 1e-300)
     m = 1 - 1 / n
     log_sum = np.logaddexp(0, n * np.log(y))
@@ -70,7 +70,7 @@ def check_curves(curves, case):
     values = np.array([float(pt.get("Y")) for pt in points])
     np.testing.assert_allclose(suction, np.geomspace(1e-5, 1e5, 501), rtol=1e-12, atol=0)
     expected = conductivity(suction, ks, a, n)
-    # Tiny conductivities are sensitive to floating-point cancellation in the dry tail.
+
     np.testing.assert_allclose(values, expected, rtol=1e-8, atol=1e-18)
 
 
@@ -194,7 +194,7 @@ if __name__ == "__main__":
     parser.add_argument("--solver", type=Path, default=DEFAULT_SOLVER)
     parser.add_argument("--case", choices=["all", *CASES], default="all")
     args = parser.parse_args()
-    # Keep the explicit Windows host path so GeoCmd sees the same working directory.
+
     run_root = args.root.absolute()
     inputs = run_root / "inputs"
     if args.source and args.archive:

@@ -49,7 +49,7 @@ if len(report['transient'])==6:
             a.plot(f.x_m,f.COMSOL_own_initial_z_m,color='#d62728',ls='--',lw=1.6,label='COMSOL: own initial field')
             a.plot(f.x_m,f.HIC_iPINN_saved_z_m,color='#1f77b4',ls=':',lw=1.4,label='HIC-iPINN (saved prediction)')
             a.set_title(('Rise' if d=='rise' else 'Drawdown')+f': {rate:g} m/d, Day {rec["day"]}')
-            # Full spatial extent is retained; every column enters the MAE.
+
             a.set(xlim=(0,400),xlabel='Distance x (m)',ylabel='Phreatic elevation (m)')
             a.grid(alpha=.2)
             a.text(.97,.94 if d=='rise' else .04,f'COMSOL-GeoStudio MAE: {rec["COMSOL_GeoStudio_phreatic"]["mae_m"]:.4f} m',transform=a.transAxes,ha='right',va='top' if d=='rise' else 'bottom',fontsize=9,bbox={'facecolor':'white','edgecolor':'none','alpha':.9})

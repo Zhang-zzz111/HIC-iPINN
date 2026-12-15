@@ -1,4 +1,4 @@
-"""Train and evaluate HIC-iPINN with three random initialization and collocation seeds."""
+
 from __future__ import annotations
 import argparse, ast, contextlib, csv, hashlib, importlib.util, inspect, json, math
 import os, random, re, shutil, statistics, subprocess, sys, time, traceback, types, platform, html
@@ -13,8 +13,8 @@ import numpy as np
 import torch
 ROOT=Path(__file__).resolve().parent
 SPECS={}
-SPECS['rise']={'source':ROOT/'original_sources/rise.py','source_sha256':'724e761c5a122e1b947e12a85c34032fd56754fd35769217d1af8c3553ad0042','cache':ROOT/'inputs/rise_training.pt','test_cache':ROOT/'inputs/rise_test.pt','checkpoint':ROOT/'baseline/rise/best_route1.pt','checkpoint_sha256':'1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3','line_nx':401,'line_nz':801}
-SPECS['drawdown']={'source':ROOT/'original_sources/drawdown.py','source_sha256':'c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e','cache':ROOT/'inputs/drawdown_training.pt','test_cache':ROOT/'inputs/drawdown_test.pt','checkpoint':ROOT/'baseline/drawdown/best_route1.pt','checkpoint_sha256':'fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a','line_nx':201,'line_nz':401}
+SPECS['rise']={'source':ROOT/'original_sources/rise.py','source_sha256':'4a7a842acd791be14cfadbdb6c64f2f8537b1ee687361c7a8c323518b94789cf','cache':ROOT/'inputs/rise_training.pt','test_cache':ROOT/'inputs/rise_test.pt','checkpoint':ROOT/'baseline/rise/best_route1.pt','checkpoint_sha256':'1b4ea11aff72167ed2338c45286713a83ad711d890359663034a3f454387c6c3','line_nx':401,'line_nz':801}
+SPECS['drawdown']={'source':ROOT/'original_sources/drawdown.py','source_sha256':'00363586dbf2d6920075e7f88e3760fd0b1e9bffb8faaeb26c8d8fd4db515e70','cache':ROOT/'inputs/drawdown_training.pt','test_cache':ROOT/'inputs/drawdown_test.pt','checkpoint':ROOT/'baseline/drawdown/best_route1.pt','checkpoint_sha256':'fc4c31aec5006808c9136e5839782f76aab926b3ff3d3d71cfb1d8cf0ea12c0a','line_nx':201,'line_nz':401}
 SEEDS=(2025,2026,2027)
 METRICS=('pressure_MAE_m','pressure_RMSE_m','pressure_R2','phreatic_MAE_m','phreatic_RMSE_m')
 def now():return datetime.now().astimezone().isoformat(timespec='seconds')
@@ -47,7 +47,7 @@ def load_module(direction,seed):
     assert source.count('SEED = 2025')==1
     assert p.read_text(encoding='utf-8')==source.replace('SEED = 2025',f'SEED = {seed}',1)
     tree=ast.parse(p.read_text(encoding='utf-8'))
-    # Storage relocation only. Never execute original __main__ Excel paths.
+
     nodes=[n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='STEADY_CKPT_PATH' for t in n.targets)]
     assert len(nodes)==1
     nodes[0].value=ast.Constant(str(ROOT/'baseline'/direction/'steady_initial.pt'))
@@ -83,7 +83,7 @@ def audit():
             'cpu_threads':torch.get_num_threads()}
     if torch.__version__!=expected['torch'] or np.__version__!=expected['numpy']:
         print('[ENVIRONMENT WARNING] Versions differ from the original machine. See environment_reference.json.',flush=True)
-    # Verify bundled inputs and source bytes; all reads are inside this package.
+
     for item in read(ROOT/'payload_hashes.json')['files']:
         p=(ROOT/item['path']).resolve()
         assert p.is_relative_to(ROOT.resolve()) and p.is_file(),item['path']
@@ -225,7 +225,7 @@ def aggregate():
     save(ROOT/'results/aggregation_status.json',{'status':'complete' if complete else 'partial','completed_evaluations':len(rows),
          'expected_evaluations':6,'updated_at':now(),'n_seeds_expected':3})
 def controller():
-    audit()  # Validate source, data, configuration and local random probes before a fresh batch.
+    audit()
     lock=ROOT/'controller.lock'
     with lock.open('x',encoding='utf-8') as f:f.write(str(os.getpid()))
     jobs=[('evaluate',d,2025) for d in SPECS]
@@ -253,7 +253,7 @@ def controller():
     finally:lock.unlink(missing_ok=True)
 
 def export_tables():
-    """Publish exact-value tables; leave new seed cells missing until completed."""
+
     labels={'rise':'上升','drawdown':'下降'}
     headings={'pressure_MAE_m':'压力水头 MAE (m)','pressure_RMSE_m':'压力水头 RMSE (m)',
               'pressure_R2':'压力水头 R²','phreatic_MAE_m':'浸润线 MAE (m)','phreatic_RMSE_m':'浸润线 RMSE (m)'}
@@ -308,7 +308,7 @@ def export_tables():
     (ROOT/'results/final_tables.html').write_text(text,encoding='utf-8')
 
 def verify_baseline():
-    """Forward-only migration test; no optimizer or training invoked."""
+
     report=[]
     for d in SPECS:
         m=load_module(d,2025);m.T_MAX=float(frozen(d)['tmax'])

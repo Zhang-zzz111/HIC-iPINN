@@ -1,13 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Standalone steady Richards PINN to generate a physically-consistent initial field (t=0).
 
-Strategy: [Physics & Boundary First] -> [Data Fine-tuning]
-v6:
-- Stage 1: grouped losses consistent with the main training code, but field-data is disabled.
-- Stage 2: grouped losses follow the main training code: L_pde / L_bc / L_seep / L_data.
-- Global mass balance is removed from dynamic weighting and can only be added with a fixed coefficient.
-- Added SiLU activation and Linear Base Field to prevent PDE gradient explosion at initialization.
-"""
 
 import os
 import math
@@ -20,9 +12,7 @@ from torch.optim import Adam
 from torch.autograd import grad
 import pandas as pd
 
-# -------------------------
-# 1) Reproducibility + device
-# -------------------------
+
 SEED = 2025
 np.random.seed(SEED)
 torch.manual_seed(SEED)
@@ -33,15 +23,13 @@ print(f"[INFO] Using device: {device}")
 
 torch.set_default_dtype(torch.float32)
 
-# -------------------------
-# 2) Geometry / boundary constants
-# -------------------------
+
 DOMAIN_L = 400.0
 Z_TOP = 220.0
 Z0_BED = 120.0
 
-H_START = 175.0  # left reservoir at t=0
-H2 = 195.0  # far-field head at x=L
+H_START = 175.0
+H2 = 195.0
 
 THETA_DEG = 2.3
 THETA_RAD = THETA_DEG * math.pi / 180.0
@@ -50,15 +38,13 @@ SIN_THETA = math.sin(THETA_RAD)
 COS_THETA = math.cos(THETA_RAD)
 SEC_THETA = 1.0 / COS_THETA
 
-# -------------------------
-# 3) Physical / numerical constants
-# -------------------------
+
 PSI_RANGE = 80.0
 CLAMP_BC = 2.0 * PSI_RANGE
 
 VG = {
-    "Ks": 0.696,  # m/d
-    "a_kpa": 10.0,  # kPa
+    "Ks": 0.696,
+    "a_kpa": 10.0,
     "n": 2.0,
     "m": 0.5,
 }
@@ -70,15 +56,11 @@ SAT_BLEND_K = 30.0
 K_EPS = 1e-4
 CLAMP_QN = 10.0 * VG["Ks"]
 
-# --- dimensionless scaling ---
+
 PSI_SCALE = PSI_RANGE
 Q_SCALE = VG["Ks"]
 PDE_SCALE = DOMAIN_L / (VG["Ks"] + 1e-12)
 
-
-# -------------------------
-# 4) Geometry helpers + samplers
-# -------------------------
 
 def z_bed(x: torch.Tensor) -> torch.Tensor:
     return torch.full_like(x, float(Z0_BED)) + x * float(TAN_THETA)
@@ -107,7 +89,7 @@ def sample_interior(n: int, *, left_bias_ratio: float = 0.45, left_x_max: float 
 
 
 def sample_left_submerged(n: int):
-    """Full-height left-boundary sampler for Dirichlet psi(0,z)=H_START-z."""
+
     n = int(n)
     x = torch.zeros(n, 1, device=device)
     z0 = float(Z0_BED)
@@ -152,10 +134,6 @@ def sample_bed(n: int):
     return x.detach().requires_grad_(True), z.detach().requires_grad_(True)
 
 
-# -------------------------
-# 5) Analytical VG/Mualem K(psi)
-# -------------------------
-
 def vg_K_mualem(
         psi: torch.Tensor,
         *,
@@ -188,10 +166,6 @@ def vg_K_mualem(
     return float(Ks) * is_sat + (1.0 - is_sat) * K_unsat
 
 
-# -------------------------
-# 6) Model: hard far-field BC at x=L
-# -------------------------
-
 def _mlp2(width: int, depth: int) -> nn.Module:
     layers = [nn.Linear(2, width), nn.Tanh()]
     for _ in range(max(0, depth - 2)):
@@ -201,7 +175,7 @@ def _mlp2(width: int, depth: int) -> nn.Module:
 
 
 class SteadyRichardsPINN(nn.Module):
-    """psi(x,z) with hard constraint psi(L,z)=H2-z; left boundary is trained as full-height Dirichlet psi(0,z)=H_START-z."""
+
 
     def __init__(self, width: int = 128, depth: int = 6, *, zero_init_last: bool = True):
         super().__init__()
@@ -230,10 +204,6 @@ class SteadyRichardsPINN(nn.Module):
         psi = (float(H2) - z) + fac_right * delta
         return torch.clamp(psi, -CLAMP_BC, CLAMP_BC)
 
-
-# -------------------------
-# 7) Residuals & losses
-# -------------------------
 
 def grads_xz(model: nn.Module, x: torch.Tensor, z: torch.Tensor, *, create_graph: bool):
     psi = model(x, z)
@@ -281,7 +251,7 @@ def loss_left_dirichlet(model: nn.Module, n: int) -> torch.Tensor:
 
 
 def loss_left_seepage_face(model: nn.Module, n: int) -> torch.Tensor:
-    """Deprecated after full-left Dirichlet refactor; kept for compatibility and returns zero."""
+
     return torch.zeros((), device=device)
 
 
@@ -439,10 +409,6 @@ def loss_data_field(model: nn.Module, x_data: torch.Tensor, z_data: torch.Tensor
     return torch.mean(e_hat ** 2)
 
 
-# -------------------------
-# 8) Stable ReLoBRaLo (for stage-2)
-# -------------------------
-
 class ReLoBRaLoStable:
     def __init__(
             self,
@@ -495,10 +461,6 @@ class ReLoBRaLoStable:
         self.Lprev = L.clone()
         return self.lambdas
 
-
-# -------------------------
-# 9) Global mass balance via Gauss–Legendre
-# -------------------------
 
 def _gl_nodes_weights(n: int):
     n = int(n)
@@ -617,17 +579,13 @@ def loss_global_mass_balance(model: nn.Module, *, n_gl: int = 64) -> torch.Tenso
     return (Qnet / Qref) ** 2
 
 
-# -------------------------
-# 10) Training (curriculum + optional GMB penalty)
-# -------------------------
-
 def train_steady_ic(
         *,
         epochs: int = 12000,
         lr_stage1: float = 3e-4,
         lr_stage2: float = 1e-4,
 
-        # 🚀 延长物理训练期，让物理规律有足够的时间消化
+
         stage1_epochs: int = 2500,
 
         n_pde: int = 6000,
@@ -642,7 +600,7 @@ def train_steady_ic(
         ckpt_path: str = "checkpoints_route111111/steady_init_t0_fullLeftD175.pt",
         print_every: int = 200,
 
-        # 分组内静态权重：与主训练代码保持一致
+
         w1_pde: float = 1.0,
         w1_D: float = 20.0,
         w1_seep: float = 10.0,
@@ -669,7 +627,7 @@ def train_steady_ic(
     model.train()
     opt = Adam(model.parameters(), lr=float(lr_stage1))
 
-    # 引入 Cosine 退火，压榨 Stage 2 极限精度
+
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=(epochs - stage1_epochs), eta_min=1e-6)
 
     balancer = None
@@ -707,7 +665,7 @@ def train_steady_ic(
                 use_gmb_loss_stage2 or w_gmb_fixed_stage1 > 0 or w_gmb_fixed_stage2 > 0) else None
 
         if ep <= int(stage1_epochs):
-            # ----- Stage-1: full-left Dirichlet; grouped losses are L_pde / L_bc / L_data, with data off -----
+
             L_pde = float(w1_pde) * lpde
             L_bc = float(w1_D) * lD + float(w1_bed) * lbed + float(w1_top) * ltop
             L_data = 0.0 * ldata
@@ -725,7 +683,7 @@ def train_steady_ic(
             }
 
         else:
-            # ----- Stage-2: dynamic balancing over L_pde / L_bc / L_data -----
+
             if ep == int(stage1_epochs) + 1:
                 for pg in opt.param_groups:
                     pg["lr"] = float(lr_stage2)
@@ -778,7 +736,7 @@ def train_steady_ic(
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=float(grad_clip))
         opt.step()
 
-        # 🚀 改进：Stage 2 激活平滑学习率衰减
+
         if ep > int(stage1_epochs):
             scheduler.step()
 

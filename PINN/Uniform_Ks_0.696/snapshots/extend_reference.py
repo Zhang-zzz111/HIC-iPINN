@@ -1,4 +1,4 @@
-"""Extend only the published Ks=0.696 reference histories for the Day 7 snapshot."""
+
 import csv
 import os
 from pathlib import Path

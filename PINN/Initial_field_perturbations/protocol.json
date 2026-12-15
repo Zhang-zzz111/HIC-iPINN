@@ -32,7 +32,7 @@
   "models": {
     "drawdown": {
       "source": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\sources\\corrected\\hic.py",
-      "source_sha256": "c72d2f1bc0852e2122775ed4de64200f1a6193ad59aae86a94e5557d5db1900e",
+      "source_sha256": "00363586dbf2d6920075e7f88e3760fd0b1e9bffb8faaeb26c8d8fd4db515e70",
       "initial_path": "G:\\UBZ\\Journal of Hydrology\\HIC-iPINN_完整互补残差_20261111\\old_checkpoints\\steady_initial.pt",
       "initial_sha256": "d278a06266a34e5597f299f448809abdaaf838800ffecb4f513a3bcafe0afd5f",
       "hyperparameters": {
@@ -194,11 +194,11 @@
         }
       ],
       "initial_grid_sha256": "8916933e55e2f53f636028c0bc36613865a927608ce8c8ac79e3a0cc6359ca76",
-      "extrapolation_sha256": "4ea8da45dd628f7c7392d6b52d5f04f21b855ddbe6e41f22a29a3ec449026a16"
+      "extrapolation_sha256": "4603544f378614c8546790bf047a3973ceca6a69f9206964b7fd5ae65ee0697f"
     },
     "rise": {
       "source": "G:\\Software\\Pycharm\\Project1\\提交版程序\\上升\\修改vgpinn外推.py",
-      "source_sha256": "125d3199283ef28fcdf368099e6ccfe48043e1ffe7649a5cfde8f2107d0084dd",
+      "source_sha256": "6a778fe07e8ec2c4d54641b20bf14755ea8665edfa2df3dc849bc15fa7196731",
       "initial_path": "G:\\Software\\Pycharm\\Project1\\3.24上升\\修改VG函数\\初始浸润场\\steady_init_t0_fullLeftzubnzgg.pt",
       "initial_sha256": "5366a83bb13e302c068ceb7097ac482b4a0d72294ff027aacf7cfe24dc189da8",
       "hyperparameters": {

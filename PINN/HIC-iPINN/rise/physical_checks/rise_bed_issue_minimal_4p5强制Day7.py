@@ -39,7 +39,7 @@ def main():
     outdir.mkdir(parents=True, exist_ok=True)
 
     device = mod.mod.device if hasattr(mod, "mod") else None
-    # Follow original initialization path exactly.
+
     main_mod = mod._load_module(mod.MAIN_SCRIPT_PATH)
     device = main_mod.device if hasattr(main_mod, "device") else torch.device("cuda" if torch.cuda.is_available() else "cpu")
     mod._override_steady_if_needed(main_mod, mod.STEADY_CKPT_OVERRIDE, device)

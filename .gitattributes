@@ -1,0 +1,4 @@
+PINN/Random_seeds/original_sources/*.py text eol=lf
+PINN/Random_seeds/sources/*/*.py text eol=lf
+PINN/Gating/sources/*.py text eol=lf
+PINN/Initial_field_perturbations/sources/*.py text eol=lf

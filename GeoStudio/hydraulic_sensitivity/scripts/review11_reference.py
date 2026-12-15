@@ -1,4 +1,4 @@
-"""Independent GeoStudio reference generation for reviewer 11; no training here."""
+
 from pathlib import Path
 from datetime import datetime
 import argparse, copy, csv, hashlib, json, math, os, re, subprocess, time
@@ -81,7 +81,7 @@ def prepare(group, ks_scale=1., rates=(2.7,)):
             cap = math.floor(30/rate_ids[aid]+1e-9)
             assert int(a.findtext("TimeIncrements/Duration")) == cap
             assert len(a.findall("TimeIncrements/TimeSteps/TimeStep")) == cap
-    # Scale the active tabulated conductivity, preserving its original shape.
+
     if ks_scale != 1:
         for pt in root.findall("Functions/Material/Hydraulic/KFns/KFn/Points/Point"):
             if pt.get("Y"):
@@ -157,7 +157,7 @@ def run_and_audit(group, ks_scale=1., rates=(2.7,)):
             if day:
                 with (folderday/"iteration.csv").open(encoding="utf-8-sig",newline="") as f: iters=list(csv.DictReader(f))
                 assert int(iters[-1]["PressureHeadUnconvNodes"])==0,(group,day,iters[-1])
-                # Fixed right head and submerged left head, including bottom corners.
+
                 assert abs(total[grid[:,1]==400][0]-195)<1e-6
                 assert abs(total[0]-(175-a["rate_m_d"]*day))<1e-6
         field=np.array(heads)

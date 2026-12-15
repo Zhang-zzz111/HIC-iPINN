@@ -1,5 +1,5 @@
-// Deterministic smooth Ks heterogeneity for reviewer 11 supplementary cases.
-// Native interface follows the official GeoStudio Add-Ins SDK; no GUI required.
+
+
 using System;
 public class Review11SpatialVGM : Gsi.Function {
  public double Ks=0.58, A=10.0, N=2.0, Sigma=0.0, Norm=1.0;

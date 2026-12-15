@@ -1,9 +1,6 @@
-"""Supplementary, internally consistent VG-Mualem reference family.
 
-The archived project used an older separately estimated K table. This family
-has its own uniform control, so changes of K-table convention are not counted
-as parameter sensitivity. The archived source is never modified.
-"""
+
+
 import argparse, json, re, xml.etree.ElementTree as ET
 import numpy as np
 import review11_reference as base
@@ -60,7 +57,7 @@ def prepare(case, rates=(2.7,)):
 def run(case):
     prepare(case)
     base.run_and_audit(case)
-    # Verify the material values actually exported by the native solver.
+
     import pandas as pd
     ks,a,n=CASES[case]
     df=pd.read_csv(base.ROOT/'solver'/case/'drawdown_2p7/011/gauss.csv')

@@ -172,7 +172,7 @@ def _scan_rate_directories(root: Path) -> dict[float, Path]:
 
 
 def _load_prediction_phreatic(src, config: DirectionConfig) -> dict[float, dict[int, Any]]:
-    """Parse both `上升0.8.csv` and `库水位上升0.8md.csv` naming styles."""
+
     result: dict[float, dict[int, Any]] = {}
     for root, is_amplitude in (
         (config.prediction_phreatic_root, False),
@@ -242,7 +242,7 @@ class DataBundle:
 
 
 def _filter_prediction_horizon(bundle: DataBundle, config: DirectionConfig) -> None:
-    """Match the manuscript test times; only 4.5 m/d includes Day-7 amplitude extrapolation."""
+
     for rate in config.prediction_rates:
         max_day = 7 if abs(rate - 4.5) <= 1e-9 else int(math.floor(30.0 / rate))
         if rate in bundle.prediction_field:
@@ -329,7 +329,7 @@ def build_data_bundle(src, config: DirectionConfig) -> DataBundle:
         if rate in pred_dirs:
             merged.update(src.build_field_cache_from_excels(str(pred_dirs[rate]), validate_total_head=True))
         if rate in amp_dirs:
-            # Only 4.5 m/d Day7 is the designated amplitude-extrapolation case.
+
             amplitude = src.build_field_cache_from_excels(str(amp_dirs[rate]), validate_total_head=True)
             for day, value in amplitude.items():
                 day = int(day)
@@ -356,7 +356,7 @@ def build_data_bundle(src, config: DirectionConfig) -> DataBundle:
 
 
 def load_or_build_data_bundle(src, config: DirectionConfig) -> DataBundle:
-    """Cache parsed Excel/CSV arrays; never caches model predictions or test tuning."""
+
     cache_path = HERE / "data_cache" / f"{config.direction}_bundle_v8_clean_ic.pkl"
     cache_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -374,7 +374,7 @@ def load_or_build_data_bundle(src, config: DirectionConfig) -> DataBundle:
         try:
             with cache_path.open("rb") as stream:
                 bundle = pickle.load(stream)
-            # Older parsed caches may predate the robust prediction-file name parser.
+
             missing = [rate for rate in config.prediction_rates if rate not in bundle.prediction_phreatic]
             if missing:
                 repaired = _load_prediction_phreatic(src, config)
@@ -402,12 +402,8 @@ def _sorted_days(cache: dict[int, Any] | None) -> list[int]:
 
 def validation_days_and_weights(src, config: DirectionConfig, bundle: DataBundle, rate: float,
                                 *, s_range=(0.0, 1.0)) -> tuple[list[int], list[float], dict[str, Any]]:
-    """Return the exact direction-specific validation protocol used by HIC-iPINN.
 
-    Rise uses every available validation day with late-time weight ``1+s^2``.
-    Drawdown uses the nearest available days to relative progress 0.1/0.5/0.9
-    with equal day weights. Rates are averaged equally in both directions.
-    """
+
     available = []
     for day in _sorted_days(bundle.validation_field.get(float(rate))):
         progress = abs(float(rate)) * float(day) / 30.0
@@ -451,7 +447,7 @@ def validation_days_and_weights(src, config: DirectionConfig, bundle: DataBundle
 
 def build_comparison_protocol(src, config: DirectionConfig, bundle: DataBundle,
                               evaluation_seed: int = DEFAULT_EVALUATION_SEED) -> dict[str, Any]:
-    """Build a machine-readable record of every data and evaluation choice."""
+
     validation: dict[str, Any] = {}
     for rate in config.validation_rates:
         _, _, details = validation_days_and_weights(src, config, bundle, float(rate))
@@ -582,7 +578,7 @@ def build_comparison_protocol(src, config: DirectionConfig, bundle: DataBundle,
 
 def validate_comparison_protocol(src, config: DirectionConfig, bundle: DataBundle,
                                  evaluation_seed: int = DEFAULT_EVALUATION_SEED) -> dict[str, Any]:
-    """Fail before training if the frozen data/evaluation protocol is inconsistent."""
+
     expected_train = {float(rate) for rate in config.train_rates}
     expected_val = {float(rate) for rate in config.validation_rates}
     expected_pred = {float(rate) for rate in config.prediction_rates}
@@ -672,7 +668,7 @@ def _make_mlp(width: int, depth: int) -> nn.Sequential:
 
 
 class DirectHeadNet(nn.Module):
-    """Unconstrained direct complete-pressure-head predictor for one subdomain."""
+
 
     def __init__(self, src, direction: str, width: int = 64, depth: int = 6):
         super().__init__()
@@ -685,7 +681,7 @@ class DirectHeadNet(nn.Module):
         zs = 2.0 * (z - float(self.src.Z0_BED)) / (float(self.src.Z_TOP - self.src.Z0_BED)) - 1.0
         t_end = 30.0 / (torch.abs(v) + 1e-12)
         progress = t / t_end
-        # Do not clamp: the 4.5 m/d Day-7 case must remain a true amplitude extrapolation.
+
         ts = 2.0 * progress - 1.0
         vs = 2.0 * (v - float(self.src.V_MIN)) / float(self.src.V_MAX - self.src.V_MIN) - 1.0
         return torch.cat((xs, zs, ts, vs), dim=1)
@@ -731,7 +727,7 @@ class TemporalXPINN(nn.Module):
 
     def forward(self, x, z, t, v):
         s = self.progress(t, v)
-        result = self.networks[-1](x, z, t, v)  # routes s>1 to last net for true extrapolation
+        result = self.networks[-1](x, z, t, v)
         for index in range(len(self.networks) - 2, -1, -1):
             interface = self.windows[index + 1]
             earlier = self.networks[index](x, z, t, v)
@@ -751,7 +747,7 @@ def parameter_count(model: nn.Module) -> int:
 
 def _sample_points(src, n: int, *, s_range=(0.0, 1.0),
                    x_range: tuple[float, float] | None = None, boundary: str | None = None):
-    """Sample the physically valid parametric domain using progress s=|v|t/30."""
+
     n = int(n)
     v = float(src.V_MIN) + torch.rand(n, 1, device=src.device) * float(src.V_MAX - src.V_MIN)
     s_lo, s_hi = map(float, s_range)
@@ -808,7 +804,7 @@ def _xpinn_pde_loss(model, src, kind: str, n_total: int):
 
 
 def _sample_initial_loss(model, src, bundle: DataBundle, n=2048):
-    """Use one sparse Day-0 pressure snapshot as ordinary rate-independent data."""
+
     arrays = [np.asarray(bundle.initial_field[index], dtype=np.float32).reshape(-1) for index in range(3)]
     count = int(arrays[0].size)
     if count == 0:
@@ -923,7 +919,7 @@ def _jump_summary(values: list[torch.Tensor]) -> dict[str, float]:
 
 
 def interface_jump_metrics(model, src, kind: str, n_per_interface: int = 256) -> dict[str, Any]:
-    """Audit adjacent raw subnetworks, independently of the symmetric interface router."""
+
     head_jumps: list[torch.Tensor] = []
     residual_jumps: list[torch.Tensor] = []
     flux_jumps: list[torch.Tensor] = []
@@ -972,7 +968,7 @@ def interface_jump_metrics(model, src, kind: str, n_per_interface: int = 256) ->
 
 
 def _training_schedule(epoch: int, direction: str) -> dict[str, float | int]:
-    """Direction-matched HIC curriculum shared by both XPINN baselines."""
+
     direction = str(direction).lower().strip()
     if direction not in {"rise", "drawdown"}:
         raise ValueError("direction must be 'rise' or 'drawdown'")
@@ -1033,7 +1029,7 @@ def _training_schedule(epoch: int, direction: str) -> dict[str, float | int]:
 
 
 def _rise_field_kwargs(hard_idx, hard_ratio: float) -> dict[str, Any]:
-    """Final rise-HIC supervised sampler, shared unchanged by both XPINNs."""
+
     return {
         "huber_delta": 1.0,
         "psi_band": 2.0,
@@ -1148,7 +1144,7 @@ def _data_loss(model, src, config: DirectionConfig, bundle: DataBundle, *,
 def validation_score(model, src, config: DirectionConfig, bundle: DataBundle, *,
                      s_range=(0.0, 1.0), return_details: bool = False,
                      smoke: bool = False):
-    """Select by pressure MAE while reporting phreatic MAE on the same validation dates."""
+
     pressure_by_rate = []
     phreatic_by_rate = []
     details: dict[str, Any] = {}
@@ -1293,8 +1289,8 @@ def _train_xpinn(src, config: DirectionConfig, bundle: DataBundle, output_dir: P
         model.train()
         optimizer.zero_grad(set_to_none=True)
         _set_lr(optimizer, epoch, epochs)
-        # Smoke mode exercises the fully active supervised-data branch instead of
-        # spending all four integration-test steps inside the formal data-delay phase.
+
+
         schedule_epoch = TIME_CURRICULUM_RAMP_EPOCHS if smoke else epoch
         schedule = _training_schedule(schedule_epoch, config.direction)
         pde = _xpinn_pde_loss(model, src, kind, n_pde)
@@ -1353,9 +1349,8 @@ def _train_xpinn(src, config: DirectionConfig, bundle: DataBundle, output_dir: P
             time_eligible = bool(
                 float(schedule["t_cap"]) >= 30.0 * BEST_UPDATE_MIN_TCAP_FRAC - 1e-12
             )
-            # Interface jumps are method diagnostics, not a hidden checkpoint gate.
-            # The shared validation metric selects the baseline once the time
-            # curriculum has reached the predeclared coverage threshold.
+
+
             eligible_for_best = bool(smoke or time_eligible)
             aggregate = validation_details.get("aggregate", {})
             row = {
@@ -1432,8 +1427,8 @@ def _write_prediction_summaries(rows: list[dict[str, Any]], output_dir: Path) ->
         name for name in ("pressure_mae", "pressure_rmse", "phreatic_mae", "phreatic_rmse")
         if name in frame.columns
     ]
-    # Common-range summaries exclude the known initial state and keep the
-    # designated 4.5 m/d Day7 amplitude extrapolation separate.
+
+
     amplitude_mask = ((frame["rate_m_per_d"] - 4.5).abs() <= 1e-9) & (frame["day"] == 7)
     common = frame[(frame["day"] > 0) & ~amplitude_mask].copy()
     if not common.empty:
@@ -1463,7 +1458,7 @@ def evaluate_prediction_sets(model, src, config: DirectionConfig, bundle: DataBu
     amp_dirs = _scan_rate_directories(config.amplitude_field_root)
 
     def day_files(rate: float) -> dict[int, Path]:
-        """Use normal files except for the designated 4.5 m/d Day7 amplitude case."""
+
         files: dict[int, Path] = {}
         for root, is_amplitude in ((pred_dirs.get(rate), False), (amp_dirs.get(rate), True)):
             if root is None:
@@ -1587,7 +1582,7 @@ def _domain_points(src, n: int, t_value: float, v_value: float, *, x_max: float 
 
 
 def _mass_balance_integral(model, src, t_value: float, v_value: float, n_int: int, n_bnd: int):
-    """Integral storage/flux closure; same definition as the submitted drawdown code."""
+
     grad = torch.autograd.grad
     L, z0, ztop, slope = map(float, (src.DOMAIN_L, src.Z0_BED, src.Z_TOP, src.tan_theta))
     x, z, t, v = _domain_points(src, n_int, t_value, v_value)
@@ -1636,7 +1631,7 @@ def _mass_balance_integral(model, src, t_value: float, v_value: float, n_int: in
 
 def physical_consistency_metrics(model, src, config: DirectionConfig, *, t_value: float, v_value: float,
                                  n_domain: int = 4096, n_boundary: int = 1024):
-    """Independent physics diagnostics; none of these values is used to select checkpoints."""
+
     with torch.enable_grad():
         x, z, t, v = _domain_points(src, n_domain, t_value, v_value)
         residual = src.pde_residual(model, x, z, t, v)
@@ -1693,10 +1688,10 @@ def run(direction: str, kind: str, *, epochs: int | None = None, seed: int = 202
                                     "n_field": 16, "field_rates_per_epoch": 1,
                                     "phreatic_rates_per_epoch": 1, "phreatic_days_per_rate": 1})
     src = load_source(config)
-    # Frozen source imports set a legacy seed. Reapply the requested run seed so
-    # different experiment seeds truly change initialization and sampling.
+
+
     seed_everything(seed)
-    # Data and model computations must use the same numerical precision as HIC-iPINN.
+
     torch.set_default_dtype(torch.float32)
     bundle = load_or_build_data_bundle(src, config)
     output_dir = Path(output) if output else HERE / "runs" / f"{kind}_{direction}_seed{seed}"

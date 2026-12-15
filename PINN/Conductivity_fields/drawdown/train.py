@@ -1,9 +1,6 @@
-"""Audited reviewer-11 HIC-iPINN training; all outputs are isolated.
 
-Reference generation must pass before any initial-field fitting or training.
-The transient architecture, complete seepage-face residual, schedules and
-validation selection are inherited from the frozen 2026-11-11 source.
-"""
+
+
 from pathlib import Path
 import argparse, ast, copy, importlib.util, inspect, json, math, os, random, re, subprocess, sys, time, traceback
 os.environ.setdefault('MPLBACKEND','Agg')
@@ -50,7 +47,7 @@ def mesh_index():
 
 
 def display_line(grid,elements,psi):
-    """Same 8-triangle Q1 display subdivision as the verified native extractor."""
+
     c=np.column_stack([grid[:,1:],psi])[elements]
     c=c[(c[:,:,2].min(axis=1)<=0)&(c[:,:,2].max(axis=1)>=0)]
     ring=np.empty((len(c),8,3));ring[:,::2]=c;ring[:,1::2]=(c+np.roll(c,-1,axis=1))/2
@@ -171,10 +168,10 @@ def fit_initial(label):
         if epoch in (2000,5000):
             for g in opt.param_groups:g['lr']*=.2
     assert best_state is not None;model.load_state_dict(best_state)
-    # LBFGS refines only the known t=0 field; no transient/test labels are used.
+
     if best>.00495:
-        # Double precision prevents small head corrections from disappearing
-        # in the line search of an already accurate, warm-started steady model.
+
+
         model.double();xd,zd,yd=x.double(),z.double(),y.double();calls=[0]
         mask=xd[:,0]<400.;fac=(400.-xd[mask])/400.
         target_delta=(yd[mask]-(195.-zd[mask]))/fac
@@ -183,8 +180,8 @@ def fit_initial(label):
         inputs_net=torch.cat([2*xd[mask]/400.-1.,2*(zd[mask]-120.)/100.-1.],dim=1)
         refinement_best=best
         refinement_state=copy.deepcopy(model.state_dict())
-        # Fit the equivalent pre-tanh target to condition the known-field
-        # regression; the architecture and its exact right boundary stay intact.
+
+
         for stage in range(8):
             use_head_loss=refinement_best<.01
             opt2=torch.optim.LBFGS(model.parameters(),lr=1.,max_iter=2500,history_size=60,line_search_fn='strong_wolfe',tolerance_grad=1e-10,tolerance_change=1e-12)
@@ -259,7 +256,7 @@ def K_from_table(psi: torch.Tensor, x: torch.Tensor, z: torch.Tensor) -> torch.T
     tree=ast.parse(source)
     calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='K_from_table']
     assert len(calls)==9 and all(len(n.args)==3 for n in calls)
-    # Do not include the original stand-alone output/export entry point.
+
     main=next(n for n in tree.body if isinstance(n,ast.If) and '__name__' in ast.unparse(n.test))
     source='\n'.join(source.splitlines()[:main.lineno-1])+'\n'
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -347,7 +344,7 @@ def worker(label,smoke=False):
     started=time.monotonic();model,_=m.train_spacetime_causal(**kw)
     best=dest/'checkpoints/best_route1.pt';checkpoint=torch.load(best,map_location=m.device,weights_only=False)
     model.load_state_dict(checkpoint['model_state']);model.eval()
-    # Smoke tests do not inspect the unseen transient test data.
+
     results=None if smoke else evaluate(m,model,label,dest)
     base.save(dest/'completed.json',{'case':label,'status':'SMOKE_PASS' if smoke else 'COMPLETE','finished_at':base.now(),
               'seconds':time.monotonic()-started,'selected_epoch':checkpoint.get('epoch'),

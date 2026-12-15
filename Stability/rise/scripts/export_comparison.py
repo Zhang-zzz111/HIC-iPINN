@@ -1,4 +1,4 @@
-"""Export the three new rise cases and the unchanged drawdown comparison."""
+
 from pathlib import Path
 import json
 import shutil

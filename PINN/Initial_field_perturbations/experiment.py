@@ -1,8 +1,6 @@
-"""Paired initial-field sensitivity experiment. Evaluate manuscript endpoints only.
 
-Run with the DL311 environment. Original source files are never edited.
-prepare -> audit -> smoke -> reuse_baselines -> launch (four perturbed runs only).
-"""
+
+
 from __future__ import annotations
 import argparse
 import ast
@@ -214,7 +212,7 @@ def audit():
             xx = np.concatenate((np.zeros(81),np.full(81,400.),xb,xb))
             zz = np.concatenate((np.linspace(zb[0],220,81),np.linspace(zb[-1],220,81),zb,np.full(81,220.)))
             bx = tensor(m,xx,True)
-            # Compute exact torch geometry, avoiding a double-to-float boundary offset.
+
             bz = tensor(m,zz,True)
             with torch.no_grad(): bz[162:243].copy_(m.z_bed(bx[162:243]))
             d = initial.perturbation(bx,bz)
@@ -227,7 +225,7 @@ def audit():
             with torch.no_grad():
                 t0err=float((model(x,z,torch.zeros_like(x),torch.ones_like(x)*(1 if direction=='rise' else -1))-initial(x,z)).abs().max())
             assert t0err==0.
-            # Exercise derivatives needed by the original PDE, including noise curvature.
+
             qx=tensor(m,np.linspace(1,399,48),True)
             qz=(m.z_bed(qx).detach()+20.).requires_grad_(True)
             qt=torch.ones_like(qx).requires_grad_(True)
@@ -337,8 +335,8 @@ def worker(direction,level,smoke=False):
     model,_=m.train_spacetime_causal(**kwargs)
     torch.cuda.synchronize()
     if smoke:
-        # Original selection intentionally starts only after the time curriculum.
-        # Two-step QA therefore checks the current state, without changing that rule.
+
+
         ck=dict(model_state=model.state_dict(),epoch=kwargs['epochs'],score=None)
         torch.save(ck,out/'smoke_final.pt')
     else:
@@ -378,8 +376,8 @@ def summarize():
 
 
 def batch():
-    # This study depends only on HIC-iPINN. Other models neither block the
-    # experiment nor contribute results. Existing unrelated jobs are untouched.
+
+
     for direction in ('drawdown','rise'):
         baseline=read(OUTPUT/'runs'/tag(direction,0.)/'completed.json')
         assert baseline['optimizer_updates']==0

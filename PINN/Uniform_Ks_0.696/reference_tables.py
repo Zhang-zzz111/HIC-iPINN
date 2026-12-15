@@ -1,4 +1,4 @@
-"""Lossless conversion between readable SEEP/W tables and the training arrays."""
+
 import argparse
 import json
 from pathlib import Path
@@ -38,7 +38,7 @@ def convert(direction, export=False, verify_dir=None):
                 labels=['node_id']+[f'day{day}_total_head_m' for day in ref['day']]
                 np.savetxt(table,np.column_stack((ids,h.T)),fmt=['%d']+['%.5f']*len(h),delimiter=',',
                            header=','.join(labels),comments='')
-        # Re-read every public CSV during export, using the same procedure end users run.
+
         data=np.loadtxt(table,delimiter=',',skiprows=1,ndmin=2)
         assert np.array_equal(ids,data[:,0])
         psi=np.ascontiguousarray(data[:,1:].T-z)

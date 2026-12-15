@@ -1,4 +1,4 @@
-"""Export the new SEEP/W fields in the formats read by the original training code."""
+
 import argparse
 import csv
 import importlib.util
@@ -52,7 +52,7 @@ def quads(direction, ids):
 
 
 def contour(els, x, z, psi):
-    """Identical eight-triangle native display subdivision used in the baseline exports."""
+
     p = psi[els]
     crossed = els[(p.min(axis=1) <= 0) & (p.max(axis=1) >= 0)]
     corners = np.column_stack((x, z, psi))[crossed]

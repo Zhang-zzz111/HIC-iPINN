@@ -1,4 +1,4 @@
-"""Read solved fields and audit GeoStudio inputs; never solve/train or change references."""
+
 from pathlib import Path
 import hashlib,json,sys
 import numpy as np

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Auto-compact version (no blank lines).
+
 from __future__ import annotations
 
 from pathlib import Path as _PaperPath
@@ -42,43 +42,35 @@ H_END = float(H_START) - float(DRAWDOWN_DH)
 if H_END < float(Z0_BED):
     raise ValueError(f"H_END={H_END} < Z0_BED={float(Z0_BED)}. Drawdown too large for this geometry.")
 H2 = 195.0
-# =====================================================================
-# 多工况（Parametric）全局变量
-# =====================================================================
+
+
 T_MAX = 30.0
-V_MIN = -4.5  # 最快下降速率 (m/d)
-V_MAX = -1.0  # 最慢下降速率 (m/d) —— 本次只训练 1.0~5.0m/d（即 v∈[-5,-1]）
+V_MIN = -4.5
+V_MAX = -1.0
 
-SEEPFACE_DIR_START_TCAP_FRAC = 0.60  # start seepage-face Dirichlet ramp when t_cap >= frac*T_MAX
+SEEPFACE_DIR_START_TCAP_FRAC = 0.60
 
 
-# 【兼容补丁】用于画图和测试时，默认假装当前是在算哪个工况
-
-H_EXTRAP_DH = 36.0   # 允许外推到下降35米
+H_EXTRAP_DH = 36.0
 
 def Hres_of_t_v(t: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
-    """真实的多工况动态库水位计算（预测外推版）"""
+
     H = float(H_START) + v * t
     H_lo = float(H_START) - float(H_EXTRAP_DH)
     return torch.clamp(H, min=H_lo, max=float(H_START))
 
 
 def Hres_of_t(t: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
-    """动态库水位：兼容旧名字，但必须显式传入工况 v (m/d)."""
+
     return Hres_of_t_v(t, v)
 
 
-# =======================
-# Time scaling helpers (per-scenario timeline)
-# =======================
 _DELTAH = float(H_START) - float(H_END)
 
 
 def Tend_of_v(v: torch.Tensor) -> torch.Tensor:
-    """End time (days) for a drawdown scenario v<0 to reach H_END from H_START.
 
-    Uses physical drawdown distance (H_START - H_END) and |v|.
-    """
+
     vv = torch.abs(v.to(device=device, dtype=torch.float32))
     return torch.clamp(torch.full_like(vv, _DELTAH) / (vv + 1e-12), min=1e-6)
 
@@ -104,22 +96,17 @@ class SteadyRichardsPINN(nn.Module):
         xs = 2.0 * (x - self.x0) / (self.x1 - self.x0 + 1e-12) - 1.0
         zs = 2.0 * (z - self.z0) / (self.z1 - self.z0 + 1e-12) - 1.0
         N = self.net(torch.cat([xs, zs], dim=1))
-        delta = PSI_RANGE * torch.tanh(N)  # PSI_RANGE = 80.0·
+        delta = PSI_RANGE * torch.tanh(N)
         fac_right = (self.x1 - x) / (self.x1 - self.x0 + 1e-12)
         psi = (float(H2) - z) + fac_right * delta
         return torch.clamp(psi, -CLAMP_BC, CLAMP_BC)
 
 
-# =====================================================================
-# =====================================================================
-# 纯 MLP 消融版：不使用任何预训练稳态初始场
-# =====================================================================
 STEADY_IC_MODEL = None
 STEADY_CKPT_PATH = None
 print('[INFO] Strict pure-MLP baseline: no steady initial field, no physics training strategy.')
 
 
-# =====================================================================
 def z_top(x: torch.Tensor) -> torch.Tensor:
     return torch.full_like(x, float(Z_TOP))
 
@@ -140,9 +127,6 @@ Ss = 1e-06
 M_FLOOR = 1e-10
 
 
-# -------------------------------------------------------------------
-# [修改] 使用与稳态完全一致的解析平滑 VG-Mualem 模型，保证绝对的数值连续性
-# -------------------------------------------------------------------
 def vg_K_mualem(psi: torch.Tensor,
                 Ks: float = VG['Ks'],
                 a_kpa: float = VG['a_kpa'],
@@ -172,7 +156,6 @@ def vg_K_mualem(psi: torch.Tensor,
     return float(Ks) * is_sat + (1.0 - is_sat) * K_unsat
 
 
-# 为了兼容你后面代码里调用的 K_from_table 函数名，加一个简单的重定向：
 def K_from_table(psi: torch.Tensor) -> torch.Tensor:
     return vg_K_mualem(psi)
 
@@ -233,7 +216,7 @@ ACTIVE_ZONE = 50.0
 BIAS_RATIO = 0.7
 WT_BAND = 10.0
 WT_RATIO = 0.5
-LEFT_BAND = 20.0       # 【修改】从 12m 扩大到 20m，确保渗流面全段都在加密采样带内
+LEFT_BAND = 20.0
 LEFT_BAND_RATIO = 0.8
 
 
@@ -288,25 +271,23 @@ def make_leaf4(x, z, t, v, require_grad_v: bool = True):
 
 def sample_t_day_given_v(n: int, t0: float, t1: float, v: torch.Tensor, end_ratio: float = 0.8,
                          bias_power: float = 1.0):
-    """Sample physical time t in [t0, min(t1, T_end(v))] with end-mass at scenario end.
 
-    This avoids sampling beyond the fast-case duration (which would collapse to s=1 after normalization).
-    """
+
     n = int(n)
     t0, t1 = (float(t0), float(t1))
     if n <= 0:
         return torch.zeros(0, 1, device=device)
     v = v.to(device=device, dtype=torch.float32)
-    t_end = Tend_of_v(v)  # (n,1)
+    t_end = Tend_of_v(v)
     t_hi = torch.minimum(torch.full_like(t_end, t1), t_end)
     t_lo = torch.full_like(t_end, t0)
     t_hi = torch.maximum(t_hi, t_lo)
 
-    # base random samples
+
     u = torch.rand(n, 1, device=device).pow(float(bias_power))
     t = t_lo + u * (t_hi - t_lo)
 
-    # put a fraction exactly at scenario end (or t1 if smaller)
+
     n_end = int(n * float(end_ratio))
     if n_end > 0:
         idx_end = torch.randperm(n, device=device)[:n_end]
@@ -316,12 +297,7 @@ def sample_t_day_given_v(n: int, t0: float, t1: float, v: torch.Tensor, end_rati
 
 def sample_interior_day_parametric(n, t0, t1, focus_line=None, end_ratio=0.8, bias_power=1.0, v=None,
                                    require_grad_v: bool = True):
-    """Interior sampling with physics-informed focus band near the expected phreatic curve.
 
-    Key improvements:
-      - Uses per-scenario time cap: t ∈ [t0, min(t1, T_end(v))]
-      - When focus_line is None, focuses z around analytic curve H(x; H1(t,v)) to enrich ψ≈0 region.
-    """
 
     n = int(n)
     if v is None:
@@ -334,13 +310,13 @@ def sample_interior_day_parametric(n, t0, t1, focus_line=None, end_ratio=0.8, bi
     n_focus = int(n * WT_RATIO)
     n_uni = n - n_focus
 
-    # Uniform interior points
+
     x_u = get_biased_x(n_uni)
     zb_u = z_bed(x_u)
     zt_u = z_top(x_u)
     z_u = zb_u + torch.rand(n_uni, 1, device=device) * (zt_u - zb_u)
 
-    # Focus band points near expected phreatic curve (ψ≈0 region)
+
     x_f = get_biased_x(n_focus)
     t_f = t[:n_focus]
     v_f = v[:n_focus]
@@ -351,7 +327,7 @@ def sample_interior_day_parametric(n, t0, t1, focus_line=None, end_ratio=0.8, bi
         zk = zk.view(-1).to(device=device, dtype=torch.float32)
         z_center = interp1d_torch(x_f, xk, zk)
     else:
-        # Physics-informed centerline: analytic phreatic curve driven by reservoir head H1(t;v)
+
         H1_t = Hres_of_t_v(t_f, v_f)
         z_center = curve_H_given_H1(x_f, H1_t)
 
@@ -360,7 +336,7 @@ def sample_interior_day_parametric(n, t0, t1, focus_line=None, end_ratio=0.8, bi
     z_f = z_center + (2.0 * torch.rand(n_focus, 1, device=device) - 1.0) * WT_BAND
     z_f = torch.max(torch.min(z_f, zt_f), zb_f)
 
-    # Assemble and shuffle
+
     x = torch.cat([x_u, x_f], dim=0)
     z = torch.cat([z_u, z_f], dim=0)
     t_full = torch.cat([t[n_focus:], t_f], dim=0) if n_uni > 0 else t_f
@@ -404,7 +380,7 @@ def sample_interior_day(n, t0, t1, focus_line=None, end_ratio=0.8, bias_power=1.
         zk = zk.view(-1).to(device=device, dtype=torch.float32)
         z_center = interp1d_torch(x_f, xk, zk)
     else:
-        # 当没有给 focus_line 时，不再依赖某个“默认工况水位”，改用几何中线做采样聚焦
+
         z_center = 0.5 * (z_bed(x_f) + z_top(x_f))
     zb_f = z_bed(x_f)
     zt_f = z_top(x_f)
@@ -484,34 +460,11 @@ def end_weight(t, t0, t1, power=2.0):
 
 
 def end_weight_parametric(t: torch.Tensor, t0: float, t1: float, v: torch.Tensor, power: float = 2.0, mid_w: float = 0.4) -> torch.Tensor:
-    """Causal/end-of-window weight for parametric cases, with mid-time bell compensation.
 
-    The original end_weight(t,t0,t1) assumes every sample shares the same t1.
-    In the parametric setting, each sample has its own effective horizon t_hi=min(t1, Tend(v)).
-    If we keep using the global t1, fast-drawdown samples (large |v|) get systematically down-weighted
-    once t_cap grows beyond their Tend(v). This function fixes that by using per-sample t_hi.
 
-    [MODIFIED] Added mid-time bell term to compensate for under-weighting of mid-period samples.
-    The bell peaks at s=0.5 (mid-scenario) with magnitude mid_w, and vanishes at s=0 and s=1.
-    Final weight = s^power + mid_w * 4*s*(1-s)
-
-    Example weights with power=2.0, mid_w=0.4 for v=-4.8 m/d (T_end≈6.25d):
-        Day 1 (s=0.16): old=0.026  new=0.240
-        Day 3 (s=0.48): old=0.230  new=0.611
-        Day 4 (s=0.64): old=0.410  new=0.776
-        Day 6 (s=0.96): old=0.920  new=0.997
-
-    Args:
-        t:      time tensor
-        t0:     window start
-        t1:     window end (global cap)
-        v:      drawdown rate tensor (m/d, negative)
-        power:  exponent for end-bias term (default 2.0)
-        mid_w:  bell intensity for mid-time compensation (default 0.4, range 0.3~0.5)
-    """
     if t1 <= t0:
         return torch.ones_like(t)
-    # per-sample upper bound
+
     with torch.no_grad():
         t_end = Tend_of_v(v)
     t1_t = torch.full_like(t, float(t1))
@@ -520,8 +473,8 @@ def end_weight_parametric(t: torch.Tensor, t0: float, t1: float, v: torch.Tensor
     s = (t - float(t0)) / denom
     s = torch.clamp(s, 0.0, 1.0)
     w_end = s.pow(float(power))
-    w_mid = 4.0 * s * (1.0 - s)  # bell peak at s=0.5
-    return w_end + float(mid_w) * w_mid  # combined weight
+    w_mid = 4.0 * s * (1.0 - s)
+    return w_end + float(mid_w) * w_mid
 
 
 PSI_RANGE = 80.0
@@ -534,7 +487,7 @@ def smoothstep01(s: torch.Tensor) -> torch.Tensor:
 
 
 def _mlp3(width: int, depth: int) -> nn.Module:
-    # 输入层变成了 4 维：x, z, t, v
+
     layers = [nn.Linear(4, width), nn.Tanh()]
     for _ in range(max(0, depth - 2)):
         layers += [nn.Linear(width, width), nn.Tanh()]
@@ -557,12 +510,8 @@ class PINN_SpaceTime(nn.Module):
         self.register_buffer('tt1', torch.tensor(self.t1))
 
     def forward(self, x: torch.Tensor, z: torch.Tensor, t: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
-        """True pure-MLP baseline: direct regression ψ(x,z,t,v).
 
-        No physics loss, no initial-field prior, no hard gate g(t),
-        no per-scenario time-progress scaling, no curriculum-time strategy.
-        Only standard global input normalization is kept.
-        """
+
         if v is None:
             raise ValueError('Pure MLP requires explicit v (m/d). Pass v in model(x,z,t,v).')
 
@@ -584,17 +533,17 @@ PDE_SCALE = 400.0
 
 
 def get_grads(model, x, z, t, v, create_graph=True):
-    # 【新增】传入了第四维 v
+
     psi = model(x, z, t, v)
     psi_x = grad(psi.sum(), x, create_graph=create_graph)[0]
     psi_z = grad(psi.sum(), z, create_graph=create_graph)[0]
     psi_t = grad(psi.sum(), t, create_graph=create_graph)[0]
-    # 注意：PDE 方程本身没有对 v 的偏导数要求，所以不需要求 psi_v
+
     return (psi, psi_x, psi_z, psi_t)
 
 
 def pde_residual(model, x, z, t, v):
-    # 【新增】将 v 传递给 get_grads
+
     psi, px, pz, pt = get_grads(model, x, z, t, v, create_graph=True)
     K = K_from_table(psi)
     M = vg_storage_M(psi)
@@ -606,10 +555,8 @@ def pde_residual(model, x, z, t, v):
 
 
 def eval_mass_balance_proxy(model, x, z, t, v):
-    """轻量版瞬态质量守恒代理指标（不进 loss，仅评估用）。
-    MB_proxy = mean|M(ψ)·ψ_t + ∂q_x/∂x + ∂q_z/∂z|
-    即 PDE 残差的绝对值统计量。
-    """
+
+
     res = pde_residual(model, x, z, t, v)
     return {
         'mb_mean': float(res.abs().mean().detach().cpu()),
@@ -618,21 +565,14 @@ def eval_mass_balance_proxy(model, x, z, t, v):
 
 
 def transient_mass_balance_integral(model, t_val, v_val, n_int=2048, n_bnd=512, eps=1e-12):
-    """积分形式瞬态质量守恒监测指标（仅评估用，不进 loss）。
 
-    形式：
-        ∫Ω M(psi) psi_t dΩ + ∫∂Ω q·n dΓ = 0
 
-    返回：
-        Sdot, Qleft, Qright, Qtop, Qbed, MB_int
-    其中 MB_int 是归一化后的整体失衡量，越小越好。
-    """
     L = float(DOMAIN_L)
     z0 = float(Z0_BED)
     ztop = float(Z_TOP)
     m = float(tan_theta)
 
-    # ---------- 1) 域内储水变化项 ----------
+
     x = torch.rand(int(n_int), 1, device=device, dtype=torch.float32) * L
     zb = z_bed(x)
     h = ztop - zb
@@ -646,7 +586,7 @@ def transient_mass_balance_integral(model, t_val, v_val, n_int=2048, n_bnd=512, 
     Mv = vg_storage_M(psi)
     Sdot = L * torch.mean(h * (Mv * psi_t))
 
-    # ---------- 2) 左边界 ----------
+
     zL = torch.linspace(z0, ztop, int(n_bnd), device=device, dtype=torch.float32).view(-1, 1)
     xL = torch.zeros_like(zL)
     tL = torch.full_like(xL, float(t_val))
@@ -656,9 +596,9 @@ def transient_mass_balance_integral(model, t_val, v_val, n_int=2048, n_bnd=512, 
     psiL_x = grad(psiL.sum(), xL, create_graph=False)[0]
     KL = K_from_table(psiL)
     qxL = -KL * psiL_x
-    Qleft = (ztop - z0) * torch.mean(-qxL)  # n = (-1, 0)
+    Qleft = (ztop - z0) * torch.mean(-qxL)
 
-    # ---------- 3) 右边界 ----------
+
     xR = torch.full((int(n_bnd), 1), L, device=device, dtype=torch.float32)
     zR = torch.linspace(float(z_bed(xR[:1]).item()), ztop, int(n_bnd), device=device, dtype=torch.float32).view(-1, 1)
     tR = torch.full_like(xR, float(t_val))
@@ -669,9 +609,9 @@ def transient_mass_balance_integral(model, t_val, v_val, n_int=2048, n_bnd=512, 
     KR = K_from_table(psiR)
     qxR = -KR * psiR_x
     hR = float(ztop - float(z_bed(xR[:1]).item()))
-    Qright = hR * torch.mean(qxR)  # n = (+1, 0)
+    Qright = hR * torch.mean(qxR)
 
-    # ---------- 4) 顶边界 ----------
+
     xT = torch.rand(int(n_bnd), 1, device=device, dtype=torch.float32) * L
     zT = torch.full_like(xT, ztop)
     tT = torch.full_like(xT, float(t_val))
@@ -681,9 +621,9 @@ def transient_mass_balance_integral(model, t_val, v_val, n_int=2048, n_bnd=512, 
     psiT_z = grad(psiT.sum(), zT, create_graph=False)[0]
     KT = K_from_table(psiT)
     qzT = -KT * (psiT_z + 1.0)
-    Qtop = L * torch.mean(qzT)  # n = (0, +1)
+    Qtop = L * torch.mean(qzT)
 
-    # ---------- 5) 底边界 ----------
+
     xB = torch.rand(int(n_bnd), 1, device=device, dtype=torch.float32) * L
     zB = z_bed(xB)
     tB = torch.full_like(xB, float(t_val))
@@ -694,7 +634,7 @@ def transient_mass_balance_integral(model, t_val, v_val, n_int=2048, n_bnd=512, 
     KB = K_from_table(psiB)
     qxB = -KB * psiB_x
     qzB = -KB * (psiB_z + 1.0)
-    # 底边界 outward normal * ds/dx = (m, -1)
+
     Qbed = L * torch.mean(m * qxB - qzB)
 
     res = Sdot + Qleft + Qright + Qtop + Qbed
@@ -730,14 +670,14 @@ def loss_pde_day(model, n, t0, t1, focus_line=None, rar_buffer=None, rar_ratio=0
             x, z, t, v = sample_interior_day_parametric(n, t0, t1, focus_line=focus_line, end_ratio=end_ratio,
                                                         bias_power=bias_power, v=None, require_grad_v=True)
         else:
-            # 取出 RAR buffer 中的 4 个特征
+
             xr, zr, tr, vr = pack[0], pack[1], pack[2], pack[3]
 
-            # 随机采样普通点，并配上随机 v
+
             xu, zu, tu, vu = sample_interior_day_parametric(n_rand, t0, t1, focus_line=focus_line, end_ratio=end_ratio,
                                                             bias_power=bias_power, v=None, require_grad_v=True)
 
-            # 将困难点和普通点拼接
+
             x = torch.cat([xu, xr], dim=0)
             z = torch.cat([zu, zr], dim=0)
             t = torch.cat([tu, tr], dim=0)
@@ -765,7 +705,7 @@ def loss_pde_fixed_t(model, n, t_fixed, focus_line=None):
 
 def loss_right_dirichlet(model, n, t0, t1, end_ratio=0.8, bias_power=1.0, w_power=2.0):
     x, z, t = sample_boundary_day(n, 'right', t0, t1, end_ratio=end_ratio, bias_power=bias_power)
-    v = V_MIN + torch.rand_like(x) * (V_MAX - V_MIN)  # 【新增】
+    v = V_MIN + torch.rand_like(x) * (V_MAX - V_MIN)
     psi = model(x, z, t, v)
     e = psi - (H2 - z)
     w = end_weight_parametric(t, t0, t1, v, power=w_power)
@@ -777,11 +717,8 @@ def loss_right_dirichlet_fixed_t(model, n, t_fixed): return loss_right_dirichlet
 
 
 def loss_v_smooth_day(model, n, t0, t1, *, mode: str = 'curvature', end_ratio=0.8, bias_power=1.0):
-    """Encourage smoothness in the v-direction for the parametric PINN.
-    mode:
-      - 'curvature' : penalize d2psi/dv2 (preferred: smooth but not flat)
-      - 'grad'      : penalize dpsi/dv
-    """
+
+
     n = int(n)
     if n <= 0:
         return torch.tensor(0.0, device=device)
@@ -799,10 +736,10 @@ def loss_v_smooth_day(model, n, t0, t1, *, mode: str = 'curvature', end_ratio=0.
 def loss_left_submerged_dirichlet(model, n, t0, t1, end_ratio=0.8, bias_power=1.0, w_power=2.0):
     n = int(n)
     x = torch.zeros(n, 1, device=device)
-    v = V_MIN + torch.rand(int(n), 1, device=device) * (V_MAX - V_MIN)  # random scenario
+    v = V_MIN + torch.rand(int(n), 1, device=device) * (V_MAX - V_MIN)
     t = sample_t_day_given_v(int(n), t0, t1, v, end_ratio=end_ratio, bias_power=bias_power)
 
-    H = Hres_of_t_v(t, v)  # 【关键】基于工况动态算出每根水柱的真实水位
+    H = Hres_of_t_v(t, v)
     zb, zt = (z_bed(x), z_top(x))
     z_hi = torch.max(torch.min(H, zt), zb)
     z = zb + torch.rand(n, 1, device=device) * (z_hi - zb + 1e-12)
@@ -817,7 +754,7 @@ def loss_left_submerged_dirichlet(model, n, t0, t1, end_ratio=0.8, bias_power=1.
 @torch.no_grad()
 @torch.no_grad()
 def monitor_right_bc_mean_abs(model, n=512, t_eval=0.0, v_val: float = -3.0):
-    """右边界定水头误差监控。注意必须显式给工况 v_val。"""
+
     x = torch.full((int(n), 1), float(DOMAIN_L), device=device)
     zb = z_bed(x)
     zt = z_top(x)
@@ -837,14 +774,14 @@ def loss_left_submerged_dirichlet_fixed_t(model, n, t_fixed): return loss_left_s
 def loss_left_seepage_face(model, n, t0, t1, end_ratio=0.8, bias_power=1.0, w_power=2.0):
     n = int(n)
     x = torch.zeros(n, 1, device=device)
-    v = V_MIN + torch.rand(int(n), 1, device=device) * (V_MAX - V_MIN)  # random scenario
+    v = V_MIN + torch.rand(int(n), 1, device=device) * (V_MAX - V_MIN)
     t = sample_t_day_given_v(int(n), t0, t1, v, end_ratio=end_ratio, bias_power=bias_power)
 
-    H = Hres_of_t_v(t, v)  # 【关键】
+    H = Hres_of_t_v(t, v)
     zb, zt = (z_bed(x), z_top(x))
     zmin = torch.max(H, zb)
 
-    # 在水面以上的干区(暴露区)采样 z
+
     n_band = int(n * LEFT_BAND_RATIO)
     n_uni = n - n_band
     z_band = H[:n_band] + torch.rand(n_band, 1, device=device) * LEFT_BAND
@@ -858,14 +795,9 @@ def loss_left_seepage_face(model, n, t0, t1, end_ratio=0.8, bias_power=1.0, w_po
 
     psi, px, pz, _ = get_grads(model, x, z, t, v, create_graph=True)
     K = K_from_table(psi)
-    qn_raw = torch.clamp(K * px, -CLAMP_QN, CLAMP_QN)  # left boundary outward normal is -x, so qn = -qx = K*psi_x
+    qn_raw = torch.clamp(K * px, -CLAMP_QN, CLAMP_QN)
 
-    # [修改] 用两个独立的单边惩罚替换 Fischer-Burmeister 互补条件：
-    #   渗流面物理条件需要 ψ≤0 和 qn≥0 同时满足，FB 耦合公式实践中
-    #   容易两个条件都“差不多满足”但都没有精确满足，导致渗流面段 ψ
-    #   不能真正压到 0。分开惩罚可以让每个条件独立收敛到精确满足。
-    #   L_p: 惩罚 ψ > 0（不允许正压出现在暴露段）
-    #   L_q: 惩罚 qn < 0（不允许反向内流）
+
     L_p = F.relu(psi) ** 2
     L_q = F.relu(-qn_raw) ** 2
 
@@ -879,7 +811,7 @@ def loss_left_seepage_face_fixed_t(model, n, t_fixed): return loss_left_seepage_
 
 def loss_top_noflow_flux(model, n, t0, t1, end_ratio=0.8, bias_power=1.0, w_power=2.0):
     x, z, t = sample_boundary_day(n, 'top', t0, t1, end_ratio=end_ratio, bias_power=bias_power)
-    v = V_MIN + torch.rand_like(x) * (V_MAX - V_MIN)  # 【新增】
+    v = V_MIN + torch.rand_like(x) * (V_MAX - V_MIN)
     psi, px, pz, _ = get_grads(model, x, z, t, v, create_graph=True)
     K = K_from_table(psi)
     qz = -K * (pz + 1.0)
@@ -946,7 +878,7 @@ def loss_left_seepageface_dirichlet_segment_fixed_t(model, phreatic_cache, *, da
     qn = K * px
     lqn = torch.relu(float(qn_tol) - qn) ** 2
     loss = torch.mean(lpsi + lqn)
-    # Explicit outlet-point anchor at (x=x0, z=z_exit_ref): stabilize left-end prediction
+
     xe = torch.full((1, 1), float(x0), device=device)
     ze = torch.full((1, 1), float(z_exit_ref), device=device)
     te = torch.full((1, 1), float(day), device=device)
@@ -973,7 +905,7 @@ def loss_left_seepageface_dirichlet_segment_fixed_t(model, phreatic_cache, *, da
 
 def loss_bed_noflow_flux(model, n, t0, t1, end_ratio=0.8, bias_power=1.0, w_power=2.0):
     x, z, t = sample_boundary_day(n, 'bed', t0, t1, end_ratio=end_ratio, bias_power=bias_power)
-    v = V_MIN + torch.rand_like(x) * (V_MAX - V_MIN)  # 【新增】
+    v = V_MIN + torch.rand_like(x) * (V_MAX - V_MIN)
     psi = model(x, z, t, v)
     r = bed_no_flow_residual(psi, x, z, bed_dzdx_fn)
     w = end_weight_parametric(t, t0, t1, v, power=w_power)
@@ -1004,18 +936,8 @@ def _parse_day_value(v):
 
 
 def _clean_phreatic_xy(xs: np.ndarray, zs: np.ndarray, *, left_x_tol: float = 1e-3) -> tuple[np.ndarray, np.ndarray]:
-    """Clean phreatic polyline points.
 
-    GeoStudio with “潜在渗流面” often outputs a *vertical segment* at the left boundary (x≈0),
-    i.e. many points share the same minimal x. For our purpose, ONLY the highest point at x=0
-    is the outlet; the rest should not be treated as part of the phreatic curve z(x).
 
-    Rules:
-    - Drop NaN/inf.
-    - Let x0 = min(x). For points with |x-x0|<=left_x_tol, keep ONLY the one with max z.
-    - Sort by x.
-    - Drop duplicate x (rounded) by keeping max z.
-    """
     xs = np.asarray(xs, dtype=float).reshape(-1)
     zs = np.asarray(zs, dtype=float).reshape(-1)
     mask = np.isfinite(xs) & np.isfinite(zs)
@@ -1024,7 +946,7 @@ def _clean_phreatic_xy(xs: np.ndarray, zs: np.ndarray, *, left_x_tol: float = 1e
     if xs.size <= 1:
         return xs, zs
 
-    # Left boundary vertical segment -> keep only highest z at minimal x
+
     x0 = float(xs.min())
     idx0 = np.where(np.abs(xs - x0) <= float(left_x_tol))[0]
     if idx0.size >= 2:
@@ -1035,12 +957,12 @@ def _clean_phreatic_xy(xs: np.ndarray, zs: np.ndarray, *, left_x_tol: float = 1e
         xs = xs[keep];
         zs = zs[keep]
 
-    # sort by x
+
     order = np.argsort(xs)
     xs = xs[order];
     zs = zs[order]
 
-    # drop duplicate x by keeping max z (conservative for seepage face)
+
     if xs.size >= 2:
         x_round = np.round(xs, 8)
         uniq = {}
@@ -1055,7 +977,7 @@ def _clean_phreatic_xy(xs: np.ndarray, zs: np.ndarray, *, left_x_tol: float = 1e
 
 
 def _resample_uniform_x(xs: np.ndarray, zs: np.ndarray, *, n: int = 401) -> tuple[np.ndarray, np.ndarray]:
-    """Resample a phreatic polyline onto uniform x-grid (for plotting), assuming xs is sorted."""
+
     xs = np.asarray(xs, dtype=float).reshape(-1)
     zs = np.asarray(zs, dtype=float).reshape(-1)
     if xs.size <= 2 or xs.size != zs.size:
@@ -1064,7 +986,7 @@ def _resample_uniform_x(xs: np.ndarray, zs: np.ndarray, *, n: int = 401) -> tupl
     if xmax - xmin < 1e-9:
         return xs, zs
     x_u = np.linspace(xmin, xmax, int(n))
-    # np.interp requires increasing xs
+
     z_u = np.interp(x_u, xs, zs)
     return x_u, z_u
 
@@ -1255,7 +1177,7 @@ def sample_phreatic_points_from_cache(cache: dict, day: int, n: int, *, left_x_m
 
 def loss_data_phreatic_fixed_t(model, cache: dict, day: int, n: int, *, v_val: float, left_x_max: float | None = 25.0,
                                left_ratio: float = 0.4, force_front_k: int = 0):
-    """浸润线数据约束（psi=0）。必须显式指定该数据对应的工况 v_val。"""
+
     pack = sample_phreatic_points_from_cache(cache, day=day, n=n, left_x_max=left_x_max, left_ratio=left_ratio,
                                              force_front_k=int(force_front_k))
     if pack is None:
@@ -1440,22 +1362,14 @@ def build_field_cache_from_excels(path_or_glob: str, *, sheet_name=0, x_col: str
     return cache
 
 
-
-
 def sparsify_field_cache_by_xz(cache: dict, *, x_targets=(5.0, 10.0, 20.0, 40.0, 100.0, 200.0, 300.0, 380.0),
                                x_tol: float = 3.0, z_mode: str = 'fraction',
                                z_fracs=(0.2, 0.5, 0.8), z_abs=None,
                                front_x_threshold: float = 40.0,
                                front_zero_offsets=(8.0, 5.0, 3.0, 1.0, 0.0, -1.0, -3.0, -5.0, -10.0, -20.0),
                                front_z_fracs=(0.1, 0.3, 0.5, 0.7, 0.85, 0.95)):
-    """将 full-field cache 稀疏化为少量监测点缓存。
 
-    返回格式保持 {day: (x_np, z_np, psi_np, psi_scale)} 不变，便于复用后续训练逻辑。
-    x 采用“目标位置附近匹配”而非精确相等；每个 x 只保留少量 z 点，避免整列监督。
 
-    对左前缘（x <= front_x_threshold）采用“围绕 psi≈0 自由面附近 + 更深部一点”的布点策略，
-    以增强对左前缘自由面过渡区的约束；其余位置仍采用分位点稀疏取样。
-    """
     if cache is None:
         return {}
     out = {}
@@ -1479,7 +1393,7 @@ def sparsify_field_cache_by_xz(cache: dict, *, x_targets=(5.0, 10.0, 20.0, 40.0,
         for xt in x_targets:
             band_idx = np.where(np.abs(x_np - xt) <= x_tol)[0]
             if band_idx.size == 0:
-                # 若容差内没有点，则回退到全局最近点，避免该 x 完全失联
+
                 j = int(np.argmin(np.abs(x_np - xt)))
                 band_idx = np.array([j], dtype=int)
 
@@ -1495,14 +1409,14 @@ def sparsify_field_cache_by_xz(cache: dict, *, x_targets=(5.0, 10.0, 20.0, 40.0,
 
             chosen_local = []
             if float(xt) <= front_x_threshold and band_idx.size >= 2:
-                # ---- A) 浸润线附近密集采样 ----
+
                 j_zero = int(np.argmin(np.abs(psib)))
                 z_zero = float(zb[j_zero])
                 z_targets = [np.clip(z_zero + dz, zmin, zmax) for dz in front_zero_offsets]
                 for zt in z_targets:
                     j_local = int(np.argmin(np.abs(zb - float(zt))))
                     chosen_local.append(int(j_local))
-                # ---- B) 全列骨架点：覆盖淹没段到非饱和段 ----
+
                 for fr in front_z_fracs:
                     zt = zmin + float(fr) * (zmax - zmin)
                     j_local = int(np.argmin(np.abs(zb - float(zt))))
@@ -1516,7 +1430,7 @@ def sparsify_field_cache_by_xz(cache: dict, *, x_targets=(5.0, 10.0, 20.0, 40.0,
                     j_local = int(np.argmin(np.abs(zb - float(zt))))
                     chosen_local.append(int(j_local))
 
-            # 去重，避免多个 z_target 命中同一点
+
             chosen_local = sorted(set(chosen_local))
             keep_idx.extend([int(band_idx[jj]) for jj in chosen_local])
 
@@ -1639,10 +1553,10 @@ def loss_data_field_fixed_t(model, cache: dict, day: int, v_val: float, n: int, 
         return None
     x, z, t, psi_obs = pack
 
-    # 【新增】为这批数据生成统一的工况张量 v
+
     v = torch.full_like(x, float(v_val))
 
-    # 【升维】传入 4 维特征！
+
     psi_pred = model(x, z, t, v)
 
     e = psi_pred - psi_obs
@@ -1654,7 +1568,7 @@ def loss_data_field_fixed_t(model, cache: dict, day: int, v_val: float, n: int, 
 
 def loss_monotone_dpsidz(model, n: int, t0: float, t1: float, *, focus_line=None, end_ratio: float = 0.8,
                          bias_power: float = 1.0):
-    """单调性约束：希望 dpsi/dz <= 0（否则出现不合理的向上增压）。对 v 也随机采样。"""
+
     x, z, t = sample_interior_day(int(n), float(t0), float(t1), focus_line=focus_line, end_ratio=float(end_ratio),
                                   bias_power=float(bias_power))
     v = float(V_MIN) + torch.rand_like(x) * (float(V_MAX) - float(V_MIN))
@@ -1664,11 +1578,7 @@ def loss_monotone_dpsidz(model, n: int, t0: float, t1: float, *, focus_line=None
 
 
 class RARBufferDay:
-    """Residual-based Adaptive Refinement (RAR) buffer for parametric PINN.
 
-    Stores hard interior points (x,z,t,v) with a score (|residual|) and allows
-    sampling them back during PDE training.
-    """
 
     def __init__(self, max_size: int = 20000):
         self.max_size = int(max_size)
@@ -1682,7 +1592,7 @@ class RARBufferDay:
         return 0 if self.x is None else int(self.x.shape[0])
 
     def add(self, x, z, t, v, score):
-        # store on CPU to save GPU memory
+
         x = x.detach().cpu().float().view(-1, 1)
         z = z.detach().cpu().float().view(-1, 1)
         t = t.detach().cpu().float().view(-1, 1)
@@ -1698,7 +1608,7 @@ class RARBufferDay:
             self.v = torch.cat([self.v, v], dim=0)
             self.s = torch.cat([self.s, score], dim=0)
 
-        # keep top-k by score if exceed max_size
+
         if self.x.shape[0] > self.max_size:
             s_flat = self.s.view(-1)
             topk = torch.topk(s_flat, k=self.max_size, largest=True).indices
@@ -1735,12 +1645,12 @@ def update_rar_buffer_day(model, t0, t1, rar_buf: RARBufferDay, focus_line=None,
         x, z, t, v = sample_interior_day_parametric(candidates, t0, t1, focus_line=focus_line, end_ratio=0.0,
                                                     bias_power=1.0, v=None, require_grad_v=True)
 
-        res = pde_residual(model, x, z, t, v)  # <--- 传入 v
+        res = pde_residual(model, x, z, t, v)
         score = res.abs().view(-1)
         k = min(int(add), score.numel())
         if k > 0:
             topk = torch.topk(score, k=k, largest=True).indices
-            # 把困难点的 4 个坐标都存进去！
+
             rar_buf.add(x[topk], z[topk], t[topk], v[topk], score[topk].view(-1, 1))
     model.train()
 
@@ -1923,14 +1833,8 @@ def phreatic_by_vertical_scan(model, t_val, v_val: float, nx=401, nz=801, x_eps=
 @torch.no_grad()
 def find_left_exit_z_root_search(model, t_val: float, v_val: float, *, nz: int = 801, psi_level: float = 0.0,
                                  z_top_val: float | None = None, max_iter: int = 30):
-    """Find exit point on x=0 by 1D root search in z: solve psi(0,z,t;v)=psi_level.
 
-    Strategy:
-      1) Scan z-grid, find sign-change brackets (psi-psi_level changes sign).
-         Choose the *highest* bracket (largest z) and bisection-refine.
-      2) If no sign-change exists, fallback to the z with minimal |psi-psi_level|.
-    Returns: (z_start, z_exit, mode) where mode in {'root','closest'}.
-    """
+
     model.eval()
     t_t = torch.tensor([[float(t_val)]], device=device, dtype=torch.float32)
     v_t = torch.tensor([[float(v_val)]], device=device, dtype=torch.float32)
@@ -1947,22 +1851,22 @@ def find_left_exit_z_root_search(model, t_val: float, v_val: float, *, nz: int =
     s = (psi - float(psi_level)).detach().cpu().numpy()
     z_np = z_grid.view(-1).detach().cpu().numpy()
 
-    # Find brackets where s changes sign (or hits zero)
+
     prod = s[:-1] * s[1:]
     idxs = np.where(prod <= 0.0)[0]
     if idxs.size > 0:
-        # Choose highest bracket
+
         best_i = int(idxs[np.argmax(np.maximum(z_np[idxs], z_np[idxs + 1]))])
         zL, zR = float(z_np[best_i]), float(z_np[best_i + 1])
         sL, sR = float(s[best_i]), float(s[best_i + 1])
 
-        # If one endpoint is exactly root
+
         if abs(sL) < 1e-12:
             return z_start, zL, 'root'
         if abs(sR) < 1e-12:
             return z_start, zR, 'root'
 
-        # Bisection refinement
+
         for _ in range(int(max_iter)):
             zM = 0.5 * (zL + zR)
             xm = torch.tensor([[0.0]], device=device, dtype=torch.float32)
@@ -1970,37 +1874,24 @@ def find_left_exit_z_root_search(model, t_val: float, v_val: float, *, nz: int =
             tm = torch.tensor([[float(t_val)]], device=device, dtype=torch.float32)
             vm = torch.tensor([[float(v_val)]], device=device, dtype=torch.float32)
             sm = float((model(xm, zm, tm, vm) - float(psi_level)).item())
-            # keep bracket [zL,zR] with sign change
+
             if sL * sm <= 0.0:
                 zR, sR = zM, sm
             else:
                 zL, sL = zM, sm
-            if abs(zR - zL) < 1e-3:  # 1 mm in z
+            if abs(zR - zL) < 1e-3:
                 break
         return z_start, 0.5 * (zL + zR), 'root'
 
-    # Fallback: closest to psi_level
+
     best = int(np.argmin(np.abs(s)))
     return z_start, float(z_np[best]), 'closest'
 
 
 def predict_left_seepage_face_segment(model, t_val: float, v_val: float, *, nz: int = 801, psi_tol: float = 0.001,
                                       use_qn: bool = False, qn_tol: float = 0.0):
-    """Predict left-boundary seepage-face segment [z_start, z_exit] at x=0.
 
-    NOTE (important for GeoStudio “潜在渗流面”对比):
-      - 在潜在渗流面问题里，x=0 处往往存在一段“渗流面”区间，其物理条件是 psi≈0 且外法向出流 qn>=0，
-        上方则转为无流且 psi<0。
-      - PINN 预测很难把 psi 精确压到 0，因此如果用严格的 psi==0 根搜索，会把出口点误判到更低处，
-        导致“浸润线/出口点”出现数米误差（但实际 psi 误差可能只有 0.1~0.3m）。
 
-    这里提供两级策略：
-      1) 若 psi_tol>0：在 x=0, z∈[z_start, Z_TOP] 上扫描，取与底部连续的 |psi-psi_level|<=psi_tol 段的最高 z 作为出口点。
-         （可选 use_qn=True 进一步要求 qn>=qn_tol）
-      2) 若找不到连续段，则退化为原来的根搜索/closest-to-zero 策略。
-
-    Returns (z_start, z_exit, x_seg, z_seg) where segment is vertical at x=0.
-    """
     model.eval()
     t_t = torch.tensor([[float(t_val)]], device=device, dtype=torch.float32)
     v_t = torch.tensor([[float(v_val)]], device=device, dtype=torch.float32)
@@ -2017,14 +1908,14 @@ def predict_left_seepage_face_segment(model, t_val: float, v_val: float, *, nz: 
     psi_level = 0.0
     tol = float(abs(psi_tol))
 
-    # --- evaluate psi (and optionally qn) along the left boundary line ---
+
     if bool(use_qn):
         with torch.enable_grad():
             xg = x_grid.detach().requires_grad_(True)
             zg = z_grid.detach().requires_grad_(True)
             tg = t_grid.detach()
             vg = v_grid.detach()
-            psi = model(xg, zg, tg, vg)  # (nz,1)
+            psi = model(xg, zg, tg, vg)
             psi_x = torch.autograd.grad(psi.sum(), xg, create_graph=False, retain_graph=False)[0]
             K = K_from_table(psi.detach())
             qn = torch.clamp(K * psi_x, -CLAMP_QN, CLAMP_QN).view(-1)
@@ -2037,13 +1928,13 @@ def predict_left_seepage_face_segment(model, t_val: float, v_val: float, *, nz: 
 
     z_np = z_grid.view(-1).cpu().numpy()
 
-    # Smooth psi a bit (helps with tiny oscillations from the network)
+
     try:
         psi_s = _moving_average_np(psi_np, 5)
     except Exception:
         psi_s = psi_np
 
-    # --- Strategy 1: tolerant contiguous segment detection (recommended) ---
+
     if tol > 0.0 and psi_s.size >= 2:
         dev = np.abs(psi_s - float(psi_level))
         mask = dev <= tol
@@ -2054,12 +1945,12 @@ def predict_left_seepage_face_segment(model, t_val: float, v_val: float, *, nz: 
             idx_true = np.where(mask)[0]
             start_idx = int(idx_true[0])
 
-            # We expect seepage face to start very close to z_start; if not, likely no seepage-face segment.
-            max_start = max(2, int(0.05 * (len(z_np) - 1)))  # within first 5% of samples
+
+            max_start = max(2, int(0.05 * (len(z_np) - 1)))
             if start_idx <= max_start:
                 last_good = None
                 gaps = 0
-                gap_allow = 2  # allow a couple of false points due to noise
+                gap_allow = 2
 
                 for i in range(start_idx, len(z_np)):
                     if bool(mask[i]):
@@ -2077,15 +1968,15 @@ def predict_left_seepage_face_segment(model, t_val: float, v_val: float, *, nz: 
                         z_seg = np.array([float(z_start), float(z_exit)], dtype=np.float64)
                         return (float(z_start), float(z_exit), x_seg, z_seg)
 
-    # --- Strategy 2: fallback to previous root/closest logic ---
+
     z_exit = float(z_start)
     if not bool(use_qn):
-        # Root-search (preferred), fallback to closest-to-zero if no sign change exists.
+
         z_start2, z_exit2, _mode = find_left_exit_z_root_search(model, float(t_val), float(v_val), nz=int(nz),
                                                                 psi_level=float(psi_level))
         z_start, z_exit = float(z_start2), float(z_exit2)
     else:
-        # Use already computed arrays (psi_np, qn_np, z_np) to bracket root under qn constraint.
+
         s = psi_np - float(psi_level)
         mask = (qn_np >= float(qn_tol)) if qn_np is not None else np.ones_like(s, dtype=bool)
         if np.any(mask):
@@ -2170,7 +2061,7 @@ def predict_phreatic_line(model, t_val: float, v_val: float, nx=401, nz=801, met
             z_exit = float(left_exit_override_z)
         else:
             tol = float(psi_eps if left_exit_psi_tol is None else left_exit_psi_tol)
-            # For PINN outputs, enforce a practical minimum tolerance for seepage-face outlet detection
+
             tol = float(max(tol, 0.25))
             z_start, z_exit, x_seg, z_seg = predict_left_seepage_face_segment(model, float(t_val), float(v_val),
                                                                               nz=max(200, int(nz)), psi_tol=tol,
@@ -2230,17 +2121,8 @@ def _safe_line_metrics(x_pred, y_pred, x_ref, y_ref):
 
 def export_phreatic_pred_vs_true_to_excel(model, ph_cache: dict, *, day: int, v_val: float, out_xlsx: str,
                                           n_x: int = 401, n_z: int = 801, method: str = 'scan'):
-    """Write a per-point phreatic comparison table (true vs predicted).
 
-    Rows follow the *true* phreatic polyline points for the given day (after cleaning x=0 vertical segment).
-    Adds columns:
-      - z_true
-      - z_pred (interpolated from predicted polyline)
-      - err = z_pred - z_true
-      - abs_err
 
-    Returns: dict with metrics and max-error point.
-    """
     day = int(day)
     if ph_cache is None or day not in ph_cache:
         return None
@@ -2277,7 +2159,7 @@ def export_phreatic_pred_vs_true_to_excel(model, ph_cache: dict, *, day: int, v_
     max_info = {'x': float(x_eval[j]), 'z_true': float(z_true[j]), 'z_pred': float(z_pred[j]), 'err': float(err[j]),
                 'abs_err': float(abs_err[j])}
 
-    # Metrics consistent with _safe_line_metrics
+
     mae = float(np.mean(abs_err))
     rmse = float(np.sqrt(np.mean(err ** 2)))
     max_abs = float(np.max(abs_err))
@@ -2628,8 +2510,8 @@ def plot_cloud_and_phreatic(model, t_val=25.0, v_val: float = -3.0, nx=240, nz=1
     method0 = str(method).lower().strip()
     xp_main, zp_main = predict_phreatic_line(model, t_val=float(t_val), v_val=float(v_val), nx=401, nz=801,
                                              method=method0, psi_level=float(psi_level), se_level=float(se_level),
-                                             add_left_exit_point=True,   # [修改] 开启前缘锚点
-                                             left_exit_use_qn=True,     # [修改] 联合 qn 判断
+                                             add_left_exit_point=True,
+                                             left_exit_use_qn=True,
                                              left_exit_qn_tol=0.0,
                                              left_exit_guard=True)
     xp_se = zp_se = None
@@ -2645,7 +2527,7 @@ def plot_cloud_and_phreatic(model, t_val=25.0, v_val: float = -3.0, nx=240, nz=1
     if bool(add_left_seepage_face):
         tol_sf = float(0.001 if left_seepage_psi_tol is None else left_seepage_psi_tol)
         z_start_sf, z_exit_sf, x_sf, z_sf = predict_left_seepage_face_segment(model, float(t_val), float(v_val), nz=801,
-                                                                              psi_tol=tol_sf, use_qn=True, qn_tol=0.0)  # [修改] 开启 qn 联合判断
+                                                                              psi_tol=tol_sf, use_qn=True, qn_tol=0.0)
     plt.figure(figsize=(12, 5))
     levels = np.linspace(np.min(P), np.max(P), 80)
     cf = plt.contourf(X, Z, P, levels=levels, cmap='jet', extend='both')
@@ -2691,7 +2573,7 @@ def plot_cloud_and_phreatic(model, t_val=25.0, v_val: float = -3.0, nx=240, nz=1
             zs_true = zs_true[order]
         xs_true, zs_true = _clean_phreatic_xy(xs_true, zs_true, left_x_tol=1e-3)
 
-        # --- compute max vertical error against predicted phreatic (for annotation) ---
+
         try:
             if xp_main is not None and zp_main is not None and xs_true.size > 1:
                 _xp = np.asarray(xp_main, dtype=float).reshape(-1)
@@ -2715,7 +2597,7 @@ def plot_cloud_and_phreatic(model, t_val=25.0, v_val: float = -3.0, nx=240, nz=1
                         z_t = float(z_true_eval[j]);
                         z_p = float(z_pred_eval[j]);
                         e_m = float(err[j])
-                        # mark on figure: vertical segment + star + text
+
                         plt.plot([x_m, x_m], [z_t, z_p], color='w', linewidth=2.0, alpha=0.9, zorder=9)
                         plt.plot([x_m, x_m], [z_t, z_p], color='k', linewidth=1.0, alpha=0.65, zorder=9)
                         plt.scatter([x_m], [0.5 * (z_t + z_p)], c='m', s=120, marker='*', zorder=10)
@@ -2795,9 +2677,6 @@ def export_predicted_phreatic_to_excel(model, day: int, v_val: float, x_ref, out
     return df
 
 
-# =====================================================================
-# [新增] 预测工况评估工具：追加 Excel 预测列 + 读取真值浸润线
-# =====================================================================
 def infer_day_from_filename(name: str) -> int | None:
     s = os.path.basename(str(name))
     m = re.search(r'(?:day|DAY|Day)\s*([0-9]+)', s)
@@ -2843,7 +2722,7 @@ def _pick_col(df: pd.DataFrame, candidates: list[str]) -> str | None:
         key = str(c).strip().lower()
         if key in cols:
             return cols[key]
-    # 宽松匹配
+
     for c in df.columns:
         lc = str(c).strip().lower()
         for pat in candidates:
@@ -2857,9 +2736,8 @@ def append_pinn_prediction_to_pressure_head_excel(model, in_xlsx: str, out_xlsx:
                                                   sheet_name=0,
                                                   pred_col: str = 'PINN_Prediction', err_col: str = 'Absolute_Error',
                                                   write_abs_error: bool = False, batch_size: int = 16384) -> dict:
-    """读取原始压力水头 Excel，在末尾追加 PINN 预测列（以及可选误差列），并保存为新 Excel。
-    返回：包含 out_xlsx、点数、以及 MAE/RMSE/MAX/R2 等评估指标（若有真值列）。
-    """
+
+
     if not os.path.exists(in_xlsx):
         raise FileNotFoundError(in_xlsx)
     df = pd.read_excel(in_xlsx, sheet_name=sheet_name)
@@ -2905,11 +2783,8 @@ def append_pinn_prediction_to_pressure_head_excel(model, in_xlsx: str, out_xlsx:
 
 
 def build_phreatic_cache_from_table(path: str) -> dict[int, tuple[np.ndarray, np.ndarray]]:
-    """从 CSV/XLSX 读取真值浸润线：返回 {day: (x_array, z_array)}。
-    支持两类输入：
-      1) 单文件包含 day 列（推荐）
-      2) 单文件不含 day：则从文件名推断 day（如 Day10.xlsx）
-    """
+
+
     if path is None:
         return {}
     if not os.path.exists(path):
@@ -2952,7 +2827,7 @@ def build_phreatic_cache_from_table(path: str) -> dict[int, tuple[np.ndarray, np
 
 
 def _parse_v_from_name(name: str) -> float | None:
-    """Parse drawdown rate from file/folder name; return negative v."""
+
     if name is None:
         return None
     s = str(name)
@@ -2974,7 +2849,7 @@ def _parse_v_from_name(name: str) -> float | None:
 def build_phreatic_cache_multi_from_folder(phreatic_root_dir: str, *, restrict_vs: list[float] | None = None,
                                            verbose: bool = True) -> dict[
     float, dict[int, tuple[np.ndarray, np.ndarray]]]:
-    """Build {v: {day: (x,z)}} from a folder (recursive)."""
+
     if phreatic_root_dir is None:
         return {}
     if not os.path.isdir(phreatic_root_dir):
@@ -3023,7 +2898,7 @@ def build_phreatic_cache_multi_from_folder(phreatic_root_dir: str, *, restrict_v
 
 
 def auto_find_case_dir(parent_dir: str, v_val: float) -> str | None:
-    """在 parent_dir 下自动寻找包含 |v| 字符串的子文件夹，用于你把预测工况数据放在同一训练根目录下的场景。"""
+
     if parent_dir is None or (not os.path.isdir(parent_dir)):
         return None
     key = f'{abs(float(v_val)):g}'
@@ -3042,9 +2917,8 @@ def auto_build_multi_v_paths(parent_dir: str,
                              v_max: float | None = None,
                              include_vs: list[float] | None = None,
                              exclude_vs: list[float] | None = None) -> dict[float, str]:
-    """Auto-scan case directories and build {v: case_dir}.
-    Parse folder name by dir_regex to get |v| (positive), then return v = -|v|.
-    """
+
+
     if parent_dir is None or (not os.path.isdir(parent_dir)):
         return {}
     rx = re.compile(str(dir_regex))
@@ -3092,14 +2966,7 @@ def auto_build_multi_v_paths(parent_dir: str,
 
 
 class ReLoBRaLo:
-    """Relative Loss Balancing with Random Lookback (ReLoBRaLo).
-    Paper eq.(11): https://arxiv.org/pdf/2110.09813
-    This class returns non-negative weights (sum=m) for m loss components.
-    Notes:
-      - We compute weights from *detached* loss values (no grad through weights).
-      - rho_prob = E[rho] in the paper (choose close to 1, e.g. 0.99~0.9999).
-      - Optional clamp/projection: keep λ in [lam_min, lam_max] while preserving sum(λ)=m.
-    """
+
 
     def __init__(self, num_losses: int, *, alpha: float = 0.999, rho_prob: float = 0.999, tau: float = 1.0,
                  eps: float = 1e-8, lam_min: float | None = 0.2, lam_max: float | None = 5.0,
@@ -3138,7 +3005,7 @@ class ReLoBRaLo:
         w = lam.clone()
         w = torch.where(torch.isfinite(w), w, torch.ones_like(w))
         w = torch.clamp(w, lo, hi)
-        # Iterative water-filling to satisfy sum(w)=total under bounds.
+
         for _ in range(64):
             diff = total - float(torch.sum(w).item())
             if abs(diff) <= 1e-6:
@@ -3220,7 +3087,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                            relobralo_warmup: int = 0, relobralo_print_every: int = 100, w_vsmooth: float = 0.0,
                            n_vsmooth: int = 512, vsmooth_mode: str = 'curvature', vsmooth_start_epoch: int = 0,
                            preloaded_field_cache: dict = None, preloaded_val_field_cache: dict = None):
-    # ------------------ 新增的拦截代码 ------------------
+
     field_cache = None
     eval_field_cache = None
     if preloaded_field_cache is not None:
@@ -3229,7 +3096,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
     if preloaded_val_field_cache is not None:
         eval_field_cache = preloaded_val_field_cache
         print(f"[INFO] 成功接收独立验证集数据字典！共计 {len(eval_field_cache)} 个降水工况。")
-    # ----------------------------------------------------
+
     epochs = int(epochs)
     n_pde = int(n_pde)
     n_bc = int(n_bc)
@@ -3238,13 +3105,13 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
     if ckpt_dir is not None:
         os.makedirs(ckpt_dir, exist_ok=True)
 
-    phreatic_cache = None  # two-level {v: {day: (x,z)}}
+    phreatic_cache = None
     global PHREATIC_SEEPFACE_CACHE
     PHREATIC_SEEPFACE_CACHE = None
     if use_data_constraint:
         if preloaded_phreatic_cache is not None:
             phreatic_cache = preloaded_phreatic_cache
-            # Safety guard: even for preloaded cache, only keep the requested training Vs.
+
             if phreatic_restrict_vs is not None:
                 try:
                     _restrict_vs = [float(v) for v in phreatic_restrict_vs]
@@ -3258,7 +3125,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                 vlist = sorted([float(k) for k in phreatic_cache.keys()])
             except Exception:
                 vlist = []
-            # Cap phreatic days per v (ignore extra days beyond drawdown end)
+
             try:
                 for _vv in list(phreatic_cache.keys()):
                     _tcap = int(math.floor(float(_DELTAH) / max(1e-12, abs(float(_vv)))))
@@ -3272,7 +3139,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
             try:
                 phreatic_cache = build_phreatic_cache_multi_from_folder(phreatic_root_dir,
                                                                         restrict_vs=phreatic_restrict_vs, verbose=True)
-                # Cap phreatic days to the configured drawdown end time (ignore extra files; no manual cleanup needed)
+
                 try:
                     for _vv in list(phreatic_cache.keys()):
                         _tcap = int(math.floor(float(_DELTAH) / max(1e-12, abs(float(_vv)))))
@@ -3351,7 +3218,6 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
     relobralo = ReLoBRaLo(6, alpha=float(relobralo_alpha), rho_prob=float(relobralo_rho), tau=float(relobralo_tau),
                           eps=float(relobralo_eps), lam_min=0.2, lam_max=5.0, device=device,
                           dtype=torch.float32) if bool(use_relobralo) else None
-
 
 
     def _default_val_days():
@@ -3585,11 +3451,11 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
             print(f"{tag} Ep{ep_:6d} score={float(score):.4e} (best={best_score:.4e} @Ep{best_epoch}) t_cap={float(t_cap_eval):.2f} | MBmean={metrics.get('mb_mean', float('nan')):.3e} MBp95={metrics.get('mb_p95', float('nan')):.3e} MBint={metrics.get('MBint', float('nan')):.3e}")
         return metrics
 
-    # ---- A/C) Training-phase state ----
-    full_time_epoch = None  # first epoch when t_cap reaches T_MAX (or very close)
-    seep_dir_start_epoch = None  # first epoch when t_cap reaches SEEPFACE_DIR_START_TCAP_FRAC*T_MAX
-    BEST_UPDATE_MIN_TCAP_FRAC = 0.98  # only update BEST when t_cap >= frac*T_MAX
-    SEEPFACE_DIR_RAMP_EPOCHS = 2000  # C) ramp seepage-face Dirichlet weight after full-time is reached
+
+    full_time_epoch = None
+    seep_dir_start_epoch = None
+    BEST_UPDATE_MIN_TCAP_FRAC = 0.98
+    SEEPFACE_DIR_RAMP_EPOCHS = 2000
     physics_pde_on = float(w_pde) > 0.0
     physics_leftD_on = float(w_leftD) > 0.0
     physics_seep_on = float(w_seep) > 0.0
@@ -3601,7 +3467,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
     for ep in range(1, epochs + 1):
         opt.zero_grad(set_to_none=True)
         t_cap, end_ratio, bias_p, w_power = time_curriculum(ep)
-        # ---- B) Day sampling cap follows current t_cap (avoid using future-day data) ----
+
         if full_time_epoch is None and float(t_cap) >= float(T_MAX) - 1e-6:
             full_time_epoch = int(ep)
 
@@ -3695,7 +3561,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                                          bias_power=bias_p)
         chosen_phreatic_days = None
         ldata = zero
-        chosen_phreatic_pairs = None  # list[(v, day)]
+        chosen_phreatic_pairs = None
         if use_data_constraint and phreatic_cache is not None and (float(w_data) > 0.0):
             v_keys = list(phreatic_cache.keys())
             if len(v_keys) > 0:
@@ -3706,7 +3572,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                 pairs = []
                 for vv in chosen_vs:
                     day_keys = sorted(phreatic_cache[vv].keys())
-                    # B) only use days within current curriculum window
+
                     day_keys = [int(dd) for dd in day_keys if int(dd) <= int(day_cap)]
                     if len(day_keys) == 0:
                         continue
@@ -3724,7 +3590,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                 if len(acc) > 0:
                     ldata = torch.mean(torch.stack(acc))
         lseep_dir = zero
-        # ---- C) Seepage-face Dirichlet segment weight: start at 0, ramp after full-time is reached ----
+
         w_seepface_dir_eff = 0.0
         if phreatic_cache is not None and float(w_seepface_dir) > 0.0 and (seep_dir_start_epoch is not None):
             sdir = float(
@@ -3742,7 +3608,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                     pairs = []
                     for vv in chosen_vs:
                         day_keys = sorted(phreatic_cache[vv].keys())
-                        # B) only use days within current curriculum window
+
                         day_keys = [int(dd) for dd in day_keys if int(dd) <= int(day_cap)]
                         if len(day_keys) == 0:
                             continue
@@ -3763,12 +3629,12 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
             if len(acc) > 0:
                 lseep_dir = torch.mean(torch.stack(acc))
         lfield = zero
-        # 【修改】现在的 field_cache 是一个两层字典: {v_val: {day: data}}
+
         if use_field_constraint and field_cache is not None and (float(w_field) > 0.0):
             v_keys = list(field_cache.keys())
             if len(v_keys) > 0:
                 acc = []
-                # 每次 epoch 随机挑几个工况来训练（field_vs_per_epoch<=0 表示全挑）
+
                 chosen_vs = list(v_keys)
                 np.random.shuffle(chosen_vs)
                 k_vs = int(field_vs_per_epoch) if field_vs_per_epoch is not None else 0
@@ -3779,13 +3645,13 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                 for v_val in chosen_vs:
                     v_cache = field_cache[v_val]
                     days = sorted(v_cache.keys())
-                    # B) only use days within current curriculum window
+
                     days = [int(dd) for dd in days if int(dd) <= int(day_cap)]
                     if len(days) > 0:
                         k = int(max(1, field_days_per_epoch))
                         chosen_days = list(np.random.choice(days, size=k, replace=True))
                         for d in chosen_days:
-                            # 注意：传入了 v_val
+
                             li = loss_data_field_fixed_t(model, v_cache, day=int(d), v_val=float(v_val), n=int(n_field),
                                                          huber_delta=float(field_huber_delta),
                                                          psi_band=float(field_psi_band),
@@ -3797,7 +3663,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
                                 acc.append(li)
                 if len(acc) > 0:
                     lfield = torch.mean(torch.stack(acc))
-        # v-direction smoothness regularizer (helps generalization to unseen v like -2.5)
+
         lvs = torch.tensor(0.0, device=device)
         if (float(w_vsmooth) > 0.0) and (int(n_vsmooth) > 0) and (ep >= int(vsmooth_start_epoch)):
             lvs = loss_v_smooth_day(model, int(n_vsmooth), t0, t1, mode=str(vsmooth_mode), end_ratio=end_ratio,
@@ -3807,7 +3673,7 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
         fac_seep = float(seep_fac(ep))
         fac_data = float(data_fac(ep))
 
-        # ------------------ Assemble loss (ReLoBRaLo / fixed weights) ------------------
+
         L_pde = float(w_pde) * fac_pde * lpde
         L_bc = float(w_leftD) * lsub + float(w_bed) * lbed + float(w_top) * ltop
         L_seep = fac_seep * (float(w_seep) * lseep + float(w_seepface_dir_eff) * lseep_dir)
@@ -3848,25 +3714,20 @@ def train_spacetime_causal(*, epochs: int = 20000, lr: float = 0.0003, lr_stage1
 
 
 if __name__ == '__main__':
-    # ===================== 预测工况（训练集中没有） =====================
-    # 例如：-2.5 m/d 不在训练集中，这才是“真正的预测/泛化”。
-    # V_PRED 变量已移除：批量预测模式会自动扫描预测工况文件夹
 
-    # ===================== 训练集工况（有数据） =====================
-    # 方式A（小数据量）：手动列出训练工况：键为下降速率 v (m/d)，值为该速率下每天 Excel 的文件夹路径
+
     manual_multi_v_paths = {
         -5.0: str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降5.0md'),
         -3.0: str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降3.0md'),
         -1.0: str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据/库水位下降1.0md'),
     }
 
-    # 方式B（推荐用于 2.0~5.0、0.1 步长的大批量工况）：自动扫描训练根目录下的子文件夹
-    # 你只需要把工况文件夹按类似“库水位下降2.1md/Day*.xlsx”放到 TRAIN_CASES_ROOT 下即可自动加入训练。
+
     AUTO_SCAN_TRAIN_CASES = True
     TRAIN_CASES_ROOT = str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/压力水头数据')
     TRAIN_CASE_DIR_REGEX =  r"库水位下降\s*([0-9]+(?:\.[0-9]+)?)\s*md"
-    TRAIN_INCLUDE_VS = None  # 自动扫描全部工况，再按 EXPLICIT_TRAIN_VS / EXPLICIT_VAL_VS 显式划分
-    TRAIN_EXCLUDE_VS = []  # 如有需要，在此列表中排除特定工况以防数据泄漏（如 [-3.3]）
+    TRAIN_INCLUDE_VS = None
+    TRAIN_EXCLUDE_VS = []
 
     multi_v_paths = manual_multi_v_paths
     if bool(AUTO_SCAN_TRAIN_CASES):
@@ -3879,15 +3740,13 @@ if __name__ == '__main__':
         else:
             print("[WARN] Auto-scan found 0 training cases, fall back to manual_multi_v_paths.")
 
-    # 注意：预测工况不应混入训练集（在 TRAIN_EXCLUDE_VS 中排除）
 
-    # ===================== (可选) 训练阶段：浸润线数据约束（多工况，从一个文件夹读取） =====================
-    USE_PHREATIC_CONSTRAINT = True  # 纯MLP基线：不使用浸润线约束
+    USE_PHREATIC_CONSTRAINT = True
     PHREATIC_ROOT_DIR = str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/训练及验证数据/浸润线数据')
 
-    # ===================== 监督数据划分配置（按工况 v 显式划分，避免同工况泄漏） =====================
-    EXPLICIT_TRAIN_VS = [-1.0, -2.0, -3.0]  # 训练集：1.0/2.0/3.0 m/d
-    EXPLICIT_VAL_VS = [-1.5, -2.5]  # 验证集：1.5/2.5 m/d
+
+    EXPLICIT_TRAIN_VS = [-1.0, -2.0, -3.0]
+    EXPLICIT_VAL_VS = [-1.5, -2.5]
     all_vs_found = sorted([float(v) for v in multi_v_paths.keys()])
     train_vs = [float(v) for v in EXPLICIT_TRAIN_VS if any(abs(float(vv) - float(v)) <= 1e-6 for vv in all_vs_found)]
     val_vs = [float(v) for v in EXPLICIT_VAL_VS if any(abs(float(vv) - float(v)) <= 1e-6 for vv in all_vs_found)]
@@ -3906,33 +3765,32 @@ if __name__ == '__main__':
     print(f"[INFO] Train Vs={sorted(train_v_paths.keys())}")
     print(f"[INFO] Val   Vs={sorted(val_v_paths.keys())}")
     print(f"[INFO] Test  Vs={sorted(test_v_paths.keys())}")
-    PHREATIC_TRAIN_VS = sorted([float(v) for v in train_v_paths.keys()])  # 只允许训练工况进入浸润线约束
+    PHREATIC_TRAIN_VS = sorted([float(v) for v in train_v_paths.keys()])
 
-    # ===================== Full-field settings =====================
+
     FIELD_X_TARGETS = (1.0, 3.0, 5.0, 8.0, 12.0, 16.0, 20.0, 30.0, 40.0, 60.0, 100.0, 200.0, 300.0, 380.0)
     FIELD_X_TOL = 3.0
     FIELD_Z_FRACS = (0.15, 0.35, 0.55, 0.75, 0.9)
 
-    # ===================== 稀疏采样配置 =====================
-    # 每个训练工况只取几天（前/中/后），模拟真实工程中有限的监测时间
-    SPARSE_DAY_FRACS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)  # ~12天（含Day0）
-    SPARSE_POINTS = True  # 每天只取少量监测点（而非全场数据）
+
+    SPARSE_DAY_FRACS = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+    SPARSE_POINTS = True
 
     def _select_sparse_days(cache_v: dict, v_val: float, day_fracs=SPARSE_DAY_FRACS) -> dict:
-        """从全量缓存中只保留前/中/后几天，模拟稀疏时间采样"""
+
         if cache_v is None or len(cache_v) == 0:
             return cache_v
         all_days = sorted(cache_v.keys())
         if len(all_days) <= len(day_fracs):
-            return cache_v  # 天数本来就少，全保留
+            return cache_v
         t_end = max(all_days)
         selected = set()
         for frac in day_fracs:
             target = int(round(frac * t_end))
-            # 找最接近的可用天
+
             best = min(all_days, key=lambda d: abs(d - target))
             selected.add(best)
-        # 始终保留 Day0（初始条件）
+
         if 0 in cache_v:
             selected.add(0)
         out = {d: cache_v[d] for d in sorted(selected) if d in cache_v}
@@ -3952,14 +3810,14 @@ if __name__ == '__main__':
                 path, sheet_name=0, filename_day_regex=r'day\s*([0-9]+)',
                 value_is_total_head=False, value_is_kpa=False, validate_total_head=True
             )
-            # 1) 截断超出下降时间的天数
+
             t_end_cap = int(math.floor(float(_DELTAH) / max(1e-12, abs(float(v_val)))))
             if cache_v:
                 cache_v = {int(d): cache_v[int(d)] for d in cache_v.keys() if int(d) <= t_end_cap}
-            # 2) 稀疏天数选择（只保留前/中/后几天）
+
             if sparse_days and cache_v:
                 cache_v = _select_sparse_days(cache_v, v_val)
-            # 3) 稀疏空间点（每天只取少量监测位置）
+
             if sparse_monitor and cache_v:
                 cache_v = sparsify_field_cache_by_xz(
                     cache_v,
@@ -3973,15 +3831,15 @@ if __name__ == '__main__':
                 max_day = max(max_day, max(cache_v.keys()))
         return out, int(max_day)
 
-    # 训练集：稀疏天数 + 稀疏监测点
+
     print("\n===== 训练集（稀疏采样）=====")
     preloaded_cache, train_max_day = _build_cache_from_paths(
         train_v_paths, sparse_monitor=SPARSE_POINTS, sparse_days=True)
-    # 验证集：保留全量数据（公平评估）
+
     print("\n===== 验证集（全量数据）=====")
     preloaded_val_cache, val_max_day = _build_cache_from_paths(
         val_v_paths, sparse_monitor=False, sparse_days=False)
-    # 测试集
+
     preloaded_test_cache, test_max_day = _build_cache_from_paths(
         test_v_paths, sparse_monitor=False, sparse_days=False)
     global_max_day = max(int(train_max_day), int(val_max_day), int(test_max_day),
@@ -3989,22 +3847,22 @@ if __name__ == '__main__':
     T_MAX = float(global_max_day)
     print(f"\n[INFO] 自动推断全局时间窗口 T_MAX = {T_MAX} 天（train/val/test union）\n")
 
-    # ===================== 预加载浸润线数据（稀疏天数）=====================
+
     preloaded_phreatic = None
     if USE_PHREATIC_CONSTRAINT and os.path.isdir(PHREATIC_ROOT_DIR):
         print("\n===== 浸润线数据（稀疏采样）=====")
         try:
             _ph_full = build_phreatic_cache_multi_from_folder(
                 PHREATIC_ROOT_DIR, restrict_vs=PHREATIC_TRAIN_VS, verbose=True)
-            # 对浸润线也做稀疏天数选择（和压力水头一样的策略）
+
             preloaded_phreatic = {}
             for _vv, _vcache in _ph_full.items():
                 if _vcache is None or len(_vcache) == 0:
                     continue
-                # 先截断超出下降时间的天数
+
                 _tcap = int(math.floor(float(_DELTAH) / max(1e-12, abs(float(_vv)))))
                 _vcache = {int(d): _vcache[int(d)] for d in _vcache.keys() if int(d) <= _tcap}
-                # 再稀疏选天
+
                 _vcache = _select_sparse_days(_vcache, _vv)
                 if _vcache and len(_vcache) > 0:
                     preloaded_phreatic[float(_vv)] = _vcache
@@ -4023,10 +3881,8 @@ if __name__ == '__main__':
     ckpt_dir = os.path.join(OUTPUT_ROOT_DIR, 'checkpoints')
     os.makedirs(ckpt_dir, exist_ok=True)
 
-    # ===================== 开始训练（只用训练集数据约束） =====================
-    # ===================== 训练 or 直接加载 best checkpoint =====================
-    # 如果你已经训练过并且 checkpoints_parametric/best_route1.pt 存在，默认会直接加载并进入预测阶段（避免重复训练）。
-    FORCE_TRAIN = False  # 纯MLP消融实验必须重新训练，不能复用带框架先验的旧checkpoint
+
+    FORCE_TRAIN = False
     best_path = os.path.join(ckpt_dir, 'best_route1.pt')
     if (not FORCE_TRAIN) and os.path.exists(best_path):
         print(f"[INFO] Found best checkpoint: {best_path}. Skip training and load for prediction.")
@@ -4054,16 +3910,11 @@ if __name__ == '__main__':
             early_stop_min_epochs=6000,
             early_stop_min_delta=0.0,
         )
-        model.eval()  # 训练完进入预测阶段
+        model.eval()
 
     print("\n[OK] 纯MLP多工况（训练集）联合训练结束。下面开始对未见工况做预测。\n")
 
-    # =========================================================================
-    # 批量遍历预测工况：自动识别"库水位下降xxmd"，批量导出压力水头/浸润线/成图
-    # （融合自 联合工况成图预测.py，逻辑保持一致）
-    # =========================================================================
 
-    # ---------- 预测配置（请修改为你的实际路径） ----------
     PHREATIC_CSV_DIR = str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/外推距离数据/浸润线数据')
     PRESSURE_ROOT_DIR_PRED = str(_PAPER_ROOT / 'GeoStudio/fields/drawdown/瞬态渗流场/外推距离数据/压力水头数据')
     WRITE_ABS_ERROR_COL = False
@@ -4087,16 +3938,16 @@ if __name__ == '__main__':
     FIG_SE_LEVEL = 0.99
     FIG_ADD_SCAN_LINE = False
 
-    # ---------- 辅助函数（从联合工况成图预测.py融入） ----------
+
     def _parse_case_info_from_name(name: str):
-        """从文件/文件夹名中解析出 (direction, rate_token)"""
+
         s = str(name)
         pats = [
             ("drawdown", r"库水位\s*下降\s*([0-9]+(?:\.[0-9]+)?)\s*md"),
             ("rising",   r"库水位\s*上升\s*([0-9]+(?:\.[0-9]+)?)\s*md"),
             ("drawdown", r"下降\s*([0-9]+(?:\.[0-9]+)?)\s*md"),
             ("rising",   r"上升\s*([0-9]+(?:\.[0-9]+)?)\s*md"),
-            ("drawdown", r"下降\s*([0-9]+(?:\.[0-9]+)?)"),  # ← 加这一行
+            ("drawdown", r"下降\s*([0-9]+(?:\.[0-9]+)?)"),
             ("rising", r"上升\s*([0-9]+(?:\.[0-9]+)?)"),
         ]
         for direction, pat in pats:
@@ -4219,7 +4070,7 @@ if __name__ == '__main__':
     def ensure_dir(p):
         os.makedirs(p, exist_ok=True)
 
-    # ---------- 开始批量预测 ----------
+
     drawdown_dh = float(DRAWDOWN_DH)
     ph_files = discover_phreatic_files_pred(PHREATIC_CSV_DIR)
     pr_dirs = discover_pressure_case_dirs_pred(PRESSURE_ROOT_DIR_PRED)
@@ -4238,15 +4089,6 @@ if __name__ == '__main__':
 
     ensure_dir(OUTPUT_ROOT_DIR)
 
-    # =====================================================================
-    # 数据接口说明（供外部调用 / 二次开发）：
-    #   - 预测压力水头：
-    #     psi = model(x_tensor, z_tensor, t_tensor, v_tensor)
-    #     或调用 append_pinn_prediction_to_pressure_head_excel() 批量写 Excel
-    #   - 预测浸润线：
-    #     xp, zp = predict_phreatic_line(model, t_val=天数, v_val=速率)
-    #     或调用 export_predicted_phreatic_to_excel() 写 Excel
-    # =====================================================================
 
     for direction, vk in keys:
         v_abs = float(vk)
@@ -4267,7 +4109,7 @@ if __name__ == '__main__':
         ph_path = ph_files[(direction, vk)]
         pr_dir = pr_dirs[(direction, vk)]
 
-        # 构建真值浸润线缓存（用于对比成图）
+
         true_ph_cache = {}
         try:
             true_ph_cache = build_phreatic_cache_from_table(ph_path)
@@ -4306,7 +4148,7 @@ if __name__ == '__main__':
 
         days = [d for d, _ in day_xlsx_list]
 
-        # ---- A) 批量导出压力水头预测 Excel ----
+
         pressure_metrics = []
         for day, in_xlsx in day_xlsx_list:
             out_xlsx = os.path.join(out_pressure_dir, f"Day{day}_with_pred.xlsx")
@@ -4333,7 +4175,7 @@ if __name__ == '__main__':
             except Exception as e:
                 print(f"[WARN] Write pressure metrics csv failed: {e}")
 
-        # ---- B) 批量导出浸润线预测 Excel ----
+
         try:
             xref_by_day, xref_global = read_xref_by_day_from_phreatic_file(ph_path)
         except Exception as e:
@@ -4355,7 +4197,7 @@ if __name__ == '__main__':
             except Exception as e:
                 print(f"[WARN] Phreatic export failed Day{day}: {e}")
 
-            # ---- C) 批量成图（复用 plot_cloud_and_phreatic） ----
+
             if bool(DRAW_FIGURES) and (int(day) % int(max(1, FIG_EVERY_N_DAYS)) == 0):
                 try:
                     true_line = None

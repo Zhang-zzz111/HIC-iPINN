@@ -13,7 +13,7 @@ SOLVER = Path(os.environ.get("GEOSTUDIO_GEOCMD",r"G:\Software\GEO-SLOPE\GeoStudi
 BASE_KS = 0.58
 NEW_KS = 0.696
 RATIO = NEW_KS / BASE_KS
-# Integers are tenths of a metre per day. Training and validation match the final scripts.
+
 RATES = tuple(range(8, 48))
 TRAIN = (10, 20, 30)
 VALID = (15, 25)

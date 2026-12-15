@@ -1,4 +1,4 @@
-"""Run the original HIC-iPINN programs with newly solved, isolated inputs."""
+
 import argparse
 import ast
 import contextlib
@@ -37,8 +37,8 @@ def prepare_source(direction):
         original = path.read_text(encoding='utf-8-sig')
         code, n = re.subn(r"""(['"]Ks['"]\s*:\s*)0\.58\b""", lambda m: m[1]+str(NEW_KS), original)
         assert n==1
-        # Both transient programs carry this table. It is active in rise. In drawdown
-        # the original K_from_table dispatcher calls analytical VG-Mualem instead.
+
+
         if stage=='transient':
             start = code.index('_GEO_K_TABLE_MPD = torch.tensor([')+len('_GEO_K_TABLE_MPD = torch.tensor([')
             end = code.index(']',start)
@@ -48,8 +48,8 @@ def prepare_source(direction):
             scaled = re.sub(r'\d+(?:\.\d*)?(?:[eE][-+]?\d+)?',lambda m:format(float(m[0])*RATIO,'.17g'),raw)
             assert ast.literal_eval('['+scaled+']') == [float(v)*RATIO for v in original_values]
             code = code[:start]+scaled+code[end:]
-        # Full function and class bodies, including derivatives, loss, BCs, sampling,
-        # data selection, optimizer and checkpoint selection, must remain identical.
+
+
         def bodies(s):
             return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body
                     if isinstance(n,(ast.ClassDef,ast.FunctionDef))}
@@ -123,8 +123,8 @@ class Progress:
 
 
 def wait_checked_references(direction):
-    # All inputs are obtained from fresh native solves. Test labels are never passed
-    # to either optimizer or to model selection.
+
+
     for _ in range(300):
         if all((ROOT/'geostudio'/d/'checked'/'v4p7.json').is_file() and
                len(list((ROOT/'geostudio'/d/'checked').glob('*.json')))==41 for d in DIRECTIONS):
@@ -152,8 +152,8 @@ def train(direction,stage):
     steady_weight=work/'steady_initial.pt'
     module,main=load_program(source,'case_'+stage+'_'+direction,steady_weight if stage=='transient' else None)
     assert abs(float(module.VG['Ks'])-NEW_KS)<1e-12
-    # The steady-state PDE has no storage term. Water-content endpoints belong
-    # to the transient program and the SEEP/W retention function.
+
+
     if stage=='transient':
         assert module.VG['theta_s']==.45 and module.VG['theta_r']==.08
     method=json.loads((source.parent/'baseline_method.json').read_text(encoding='utf-8-sig'))
@@ -245,8 +245,8 @@ if __name__=='__main__':
         prepare_source(args.direction)
     elif args.stage=='both':
         train(args.direction,'steady')
-        # An independent interpreter resets the Python, NumPy and CUDA RNGs exactly
-        # as in the original two-stage execution.
+
+
         import subprocess
         subprocess.run([sys.executable,'-B','-u',str(Path(__file__)),'transient',args.direction],check=True)
     else:

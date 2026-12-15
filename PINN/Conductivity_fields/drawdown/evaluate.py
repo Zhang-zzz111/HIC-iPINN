@@ -1,4 +1,4 @@
-"""Scientific tables/figures for reviewer 11, generated from audited outputs."""
+
 from pathlib import Path
 import argparse,csv,json,math
 import numpy as np

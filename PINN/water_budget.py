@@ -1,4 +1,4 @@
-"""Spatial quadrature for Darcy discharge and storage, and integration over time."""
+
 import math
 
 import numpy as np
@@ -53,11 +53,8 @@ def gauss_intervals(lo, hi, order):
 
 
 def split_roots(m, model, x0, z0, x1, z1, t, v, probes):
-    """Find all sampled sign-change brackets of psi - each pressure-head cut.
 
-    Each row describes a straight line segment, parameterized by u in [0,1].
-    No monotonicity assumption is made. Probe refinement is part of quadrature QA.
-    """
+
     u = np.linspace(0., 1., probes+1)
     xx = x0[:, None] + (x1-x0)[:, None]*u
     zz = z0[:, None] + (z1-z0)[:, None]*u
@@ -74,7 +71,7 @@ def split_roots(m, model, x0, z0, x1, z1, t, v, probes):
     if len(rows):
         flo = field(m, model, x0[rows]+(x1-x0)[rows]*lo,
                     z0[rows]+(z1-z0)[rows]*lo, t, v).ravel()-targets
-        # Pressure-head cuts need sub-millimetre localization, not altered fields.
+
         for _ in range(17):
             mid = (lo+hi)/2.
             fm = field(m, model, x0[rows]+(x1-x0)[rows]*mid,
@@ -102,7 +99,7 @@ def piecewise_line_rule(roots, order, base_breaks):
 
 
 def spatial_budget(m, model, t, v, order=8, probes=32):
-    """Constitutive-interface-aware tensor quadrature; evaluate all four boundaries."""
+
     xq, wx = gauss_intervals(X_BREAKS[:-1], X_BREAKS[1:], order)
     xq, wx = xq.ravel(), wx.ravel()
     bed = float(m.Z0_BED) + float(m.tan_theta)*xq

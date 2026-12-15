@@ -1,4 +1,4 @@
-"""Smooth, deterministic spatial Ks fields and hidden native GeoStudio runs."""
+
 from pathlib import Path
 import argparse,itertools,json,math,subprocess,xml.etree.ElementTree as ET
 import numpy as np
@@ -26,11 +26,11 @@ def gauss_mesh():
             dsx=signs[:,0]*(1+eta*signs[:,1])/4
             dse=signs[:,1]*(1+xi*signs[:,0])/4
             weights.append(abs(np.linalg.det(np.column_stack([dsx@q,dse@q]))))
-    # Determine and verify the native quadrature numbering using its own field.
+
     control=base.ROOT/'solver/vg_uniform'
     node=pd.read_csv(control/'drawdown_2p7/011/node.csv').set_index('Node')
     head=np.array([[node.loc[i,'TotalHead']-coords[i][1] for i in ids] for ids in nid])
-    calc=head@shapes.T*9.807  # Native GeoStudio water unit weight, verified from exported PWP/head.
+    calc=head@shapes.T*9.807
     native=pd.read_csv(control/'drawdown_2p7/011/gauss.csv').PoreWaterPressure.to_numpy().reshape(-1,4)
     perms=list(itertools.permutations(range(4)))
     perm=min(perms,key=lambda p:np.mean(abs(calc[:,p]-native)))
@@ -80,9 +80,7 @@ def make_field():
 def compile_addin(field, cv):
     vals=lambda v:','.join(format(float(x),'.17g') for x in v)
     waves=np.array(field['wave_vectors'])
-    code='''// Deterministic smooth Ks heterogeneity for reviewer 11 supplementary cases.
-// Native interface follows the official GeoStudio Add-Ins SDK; no GUI required.
-using System;
+    code='''using System;
 internal static class FieldData {
  internal static readonly double[] Kx={KX};
  internal static readonly double[] Kz={KZ};

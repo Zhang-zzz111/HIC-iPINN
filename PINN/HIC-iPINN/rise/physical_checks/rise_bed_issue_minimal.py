@@ -13,9 +13,6 @@ import torch
 import matplotlib.pyplot as plt
 
 
-# ============================================================
-# User paths: modify these four if needed
-# ============================================================
 from pathlib import Path as _Path
 _RISE = _Path(__file__).resolve().parents[1]
 MAIN_SCRIPT_PATH = str((_RISE / 'model.py').resolve())
@@ -24,31 +21,24 @@ STEADY_CKPT_OVERRIDE = str((_RISE / '../../Steady/rise/steady.pt').resolve())
 OUTDIR = str(_RISE.parents[2] / 'outputs/rise_physics' / _Path(__file__).stem)
 
 
-# ============================================================
-# Diagnosis controls
-# ============================================================
-# Positive rise rates (m/d)
 V_LIST = [0.8,1.1, 2.7, 3.5, 4.5, 4.7]
 FRACS = [0.12, 0.25, 0.50, 0.62, 0.75, 0.88, 1.00]
 
 NX_BED = 401
 NZ_LEFT = 301
 LEFT_WINDOW_XMAX = 50.0
-CLAMP_QN_ABS = None  # e.g. 50.0 if you want display-only clipping
+CLAMP_QN_ABS = None
 SAVE_PROFILE_FOR_EACH_CASE = True
 
-# 输出精简控制
-PRINT_PER_TIME_ROWS = True          # 逐时刻仍打印，但只保留关键指标
-PRINT_KEY_SUMMARY = True            # 每个工况打印 1 行关键摘要
-SAVE_RANKING_TABLES = True          # 仍保存 csv 排名表，终端不展开大段表格
-SAVE_HEATMAPS = True                # 仍保存少量热力图
+
+PRINT_PER_TIME_ROWS = True
+PRINT_KEY_SUMMARY = True
+SAVE_RANKING_TABLES = True
+SAVE_HEATMAPS = True
 
 plt.rcParams["axes.unicode_minus"] = False
 
 
-# ============================================================
-# Helpers
-# ============================================================
 def _load_module(module_path: str):
     print("[INFO] 导入主程序 ...")
     spec = importlib.util.spec_from_file_location("pinn_src", module_path)
@@ -148,7 +138,7 @@ def _left_outward_qn(mod, model, x: torch.Tensor, z: torch.Tensor, t: torch.Tens
     psi = model(x, z, t, v)
     psi_x = torch.autograd.grad(psi.sum(), x, retain_graph=True, create_graph=False)[0]
     K = mod.K_from_table(psi)
-    # outward normal at left boundary is (-1, 0), so q·n = K * psi_x
+
     qn = K * psi_x
     return qn
 
@@ -316,8 +306,6 @@ def _make_heatmap(outdir: Path, df: pd.DataFrame, value_col: str, title: str, fi
     fig.tight_layout()
     fig.savefig(fig_dir / filename, dpi=180)
     plt.close(fig)
-
-
 
 
 def _build_scenario_summary(df: pd.DataFrame) -> pd.DataFrame:

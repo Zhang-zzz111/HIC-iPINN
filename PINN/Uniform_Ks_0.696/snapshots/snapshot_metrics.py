@@ -1,4 +1,4 @@
-"""Snapshot errors for the two validation-selected Ks=0.696, seed 2025 checkpoints."""
+
 import ast
 import csv
 import json

@@ -1,4 +1,4 @@
-"""Independent time-step diagnostic; never replaces the archived references."""
+
 from pathlib import Path
 import json
 import subprocess

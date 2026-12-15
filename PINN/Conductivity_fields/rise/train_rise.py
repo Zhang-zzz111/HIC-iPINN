@@ -264,7 +264,7 @@ def fit_steady(root, case):
     assert best_state is not None
     model.load_state_dict(best_state)
 
-    # Match the optional precision refinement used in the original drawdown experiment.
+
     if best > .00495:
         model.double()
         xd, zd, yd = x.double(), z.double(), y.double()

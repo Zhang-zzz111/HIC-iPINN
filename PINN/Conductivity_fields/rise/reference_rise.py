@@ -266,7 +266,7 @@ def material_check(root, path, pressure, grid, elems, case):
     assert abs(mean - .58) < 1e-10 and abs(observed_cv - cv) < 1e-10
     s = np.maximum(-actual_pwp.ravel(), 0)
     se = 1 / np.sqrt(1 + (s / 10)**2)
-    # Stable equivalent to 1 - s / sqrt(a**2+s**2).
+
     hyp = np.hypot(10., s)
     mualem = 100. / (hyp * (hyp + s))
     expected_k = ks * np.sqrt(se) * mualem**2

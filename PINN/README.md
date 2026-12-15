@@ -26,3 +26,5 @@ For the baseline training scripts, extract the two [GeoStudio reference-field pa
 | Initial-field perturbations | Extract `initial-field-perturbation-inputs.zip` in `Initial_field_perturbations/`. The `prepare`, `audit` and `reuse_baselines` actions use the packaged training tensors, initial fields and transient checkpoints. |
 
 The [experiment input index](DATA.md) lists the corresponding downloads.
+
+[Online inference measurements and offline costs](Benchmark/)

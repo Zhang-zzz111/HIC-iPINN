@@ -25,8 +25,8 @@ def build(path,method='Janbu',dry=True,rate=0.8,day=37,field='GeoStudio',face_ep
     mat=elem(cx,'RegionUsesMaterials',Len='1');elem(mat,'RegionUsesMaterial',ID='1',UsesID='3')
     for tag in ['Coordinates','GeometryItems','Materials','Functions']:
         root.append(copy.deepcopy(source.find(tag)))
-    # Trial numerical treatment of vertical release faces; must be verified
-    # against the exact original block before any scientific result is reported.
+
+
     for p in root.find('GeometryItems/Points'):
         if p.get('ID')=='1':p.set('X',str(400-face_epsilon))
         if p.get('ID')=='2':p.set('X',str(face_epsilon))

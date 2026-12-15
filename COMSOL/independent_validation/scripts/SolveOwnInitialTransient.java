@@ -2,7 +2,7 @@ import com.comsol.model.*;
 import com.comsol.model.util.*;
 import java.util.*;
 
-/** Six transient checks initialized only from independently converged COMSOL steady solutions. */
+
 public class SolveOwnInitialTransient {
  static final String ROOT="G:/Software/Pycharm/Project1/\u63d0\u4ea4\u7248\u7a0b\u5e8f/comsol\u6a21\u62df";
  static final String OUT=ROOT+"/independent_initial_20261111";
@@ -42,7 +42,7 @@ public class SolveOwnInitialTransient {
   String inflow="rho_w*("+qin+")";
   m.component("comp1").common("nodalBoundary").set("weakExpression","atlocal(0,"+inflow+")*test(atlocal(0,p))/2+atlocal(1,"+inflow+")*test(atlocal(1,p))/2");
   m.component("comp1").common("nodalBoundary").label("Moving reservoir: submerged head, exposed no-flow or one-way seepage");
-  // Preserve a runnable steady study and disable the transient-only weak terms there.
+
   m.study("stdSteady").feature("stat").set("useadvanceddisable",true);
   m.study("stdSteady").feature("stat").set("disabledcommon",new String[]{"nodalMass","nodalBoundary"});
   m.study().create("stdTransient");

@@ -1,4 +1,4 @@
-"""Recompute prescribed-plane FoS, keeping frozen hydraulic fields read-only."""
+
 from pathlib import Path
 from datetime import datetime, timezone
 import copy, hashlib, json, math, shutil, subprocess, sys, zipfile
@@ -13,8 +13,8 @@ RUN = OUT / 'slopew'
 SOLVER = Path(r'G:\Software\GEO-SLOPE\GeoStudio 8\Bin\GeoCmd.exe')
 GAMMA, GW, BULK_PHI = 18.5, 9.807, 15.0
 K0 = 1 - math.sin(math.radians(BULK_PHI))
-# Values are chosen as idealized scenarios before the new results are computed.
-# The reference retains the previous friction angle rather than fitting a FoS.
+
+
 VARIANTS = [
     dict(key='reference', ci=0.0, delta=15.0, K=K0, status='reference: rough unbonded interface; far-field at-rest stress'),
     dict(key='delta_10', ci=0.0, delta=10.0, K=K0, status='interface-friction sensitivity only'),
@@ -36,8 +36,8 @@ def boundary_forces(level, K):
     zl, zr, top, hr = 120.0, 136.06566, 220.0, 195.0
     pl = 0.5 * GW * max(level-zl, 0)**2
     pr = 0.5 * GW * (hr-zr)**2
-    # Effective vertical stress ignores suction above the water table.
-    # Right total horizontal traction = K*sigma_v_effective + u_positive.
+
+
     def effective_horizontal(z):
         return K * (GAMMA*(top-z) - GW*max(hr-z, 0))
     force, moment = 0.0, 0.0

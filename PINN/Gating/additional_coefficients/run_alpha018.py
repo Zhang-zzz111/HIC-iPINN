@@ -1,8 +1,6 @@
-"""Isolated alpha=0.18 extension of the completed Appendix D sensitivity study.
 
-Reuse the exact scientific trainer, frozen inputs, and cumulative-budget evaluator.
-Only the exponential gate's alpha changes. No previous run is overwritten.
-"""
+
+
 from __future__ import annotations
 
 import argparse
